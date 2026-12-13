@@ -68,7 +68,8 @@ return [
                     'timer' => ['event' => 'EVENT_SPELL_TOUCH_OF_INSIGNIFICANCE', 'first' => 322, 'firstNote' => 'after phase 2 starts'],
                 ],
                 [
-                    'spell' => 71363, 'name' => 'Vengeful Shade', 'important' => true,
+                    // 71426 is the summon the combat log shows (and what DBM keys its timer on); the script casts 71363, which is not logged.
+                    'spell' => 71426, 'name' => 'Vengeful Shade', 'important' => true,
                     'text' => 'One shade (two on 25-player, three on 25-player heroic) appears, picks a player after 2 s and explodes when it reaches that player. Run from your shade; it disappears after 30 s.',
                     'timer' => ['event' => 'EVENT_SPELL_SUMMON_SHADE', 'first' => 323, 'firstNote' => 'after phase 2 starts'],
                 ],

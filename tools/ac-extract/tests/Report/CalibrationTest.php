@@ -163,6 +163,54 @@ final class CalibrationTest extends TestCase
         self::assertSame('ok', self::row($onTime, '25N', '70000')['verdict'], 'within the stage tolerance');
     }
 
+    public function testALateFirstCastIsNormalAnEarlyOneIsNot(): void
+    {
+        // Script: first Gas Spore after 20-25 s. The boss finishes another cast first.
+        $late = Calibration::analyse([self::pull('10N', [69278 => ['Gas Spore', ['SPELL_CAST_SUCCESS' => [self::BOSS => [26.4]]]]])], self::journal());
+        self::assertSame('ok', self::row($late, '10N', '69278')['verdict']);
+
+        $tooLate = Calibration::analyse([self::pull('10N', [69278 => ['Gas Spore', ['SPELL_CAST_SUCCESS' => [self::BOSS => [26.6]]]]])], self::journal());
+        self::assertSame('DIFFERS (first)', self::row($tooLate, '10N', '69278')['verdict']);
+
+        $early = Calibration::analyse([self::pull('10N', [69278 => ['Gas Spore', ['SPELL_CAST_SUCCESS' => [self::BOSS => [19.4]]]]])], self::journal());
+        self::assertSame('DIFFERS (first)', self::row($early, '10N', '69278')['verdict']);
+    }
+
+    public function testASkippedCastIsNotALongInterval(): void
+    {
+        // Script: Gastric Bloat every 15-17.5 s. One cast did not happen (gap of 32 s).
+        $analysis = Calibration::analyse([self::pull('10N', [
+            72219 => ['Gastric Bloat', ['SPELL_CAST_SUCCESS' => [self::BOSS => [13.0, 29.0, 61.0, 77.5]]]],
+        ])], self::journal());
+        $row = self::row($analysis, '10N', '72219');
+
+        self::assertSame(1, $row['skipped']);
+        self::assertEquals(['min' => 16.0, 'median' => 16.25, 'max' => 16.5, 'n' => 2], $row['cd']);
+        self::assertSame('ok', $row['verdict']);
+        self::assertArrayNotHasKey('gaps', $row);
+        self::assertStringContainsString('| 16 / 16.3 / 16.5 (2) +1 skipped | 15-17.5 | ok |', Calibration::render(['name' => 'Festergut'], $analysis, true));
+
+        // The measured values that go into the journal leave the skipped gap out as well.
+        self::assertEquals(16.5, Calibration::export('festergut', $analysis)['difficulties']['10N']['abilities']['72219']['cd']['max']);
+    }
+
+    public function testGapsThatAreNoMultipleOrHaveNoOrdinaryGapNextToThemStillDiffer(): void
+    {
+        // 24 s is neither 15-17.5 s nor twice that.
+        $odd = Calibration::analyse([self::pull('10N', [
+            72219 => ['Gastric Bloat', ['SPELL_CAST_SUCCESS' => [self::BOSS => [13.0, 37.0, 61.0]]]],
+        ])], self::journal());
+        self::assertSame(0, self::row($odd, '10N', '72219')['skipped']);
+        self::assertSame('DIFFERS (interval)', self::row($odd, '10N', '72219')['verdict']);
+
+        // Always twice the script interval: that is a different timer, not a skipped cast.
+        $double = Calibration::analyse([self::pull('10N', [
+            72219 => ['Gastric Bloat', ['SPELL_CAST_SUCCESS' => [self::BOSS => [13.0, 45.0, 77.0]]]],
+        ])], self::journal());
+        self::assertSame(0, self::row($double, '10N', '72219')['skipped']);
+        self::assertSame('DIFFERS (interval)', self::row($double, '10N', '72219')['verdict']);
+    }
+
     public function testFallsBackToTheSpellName(): void
     {
         // the journal names the debuff, the log only shows the cast with another id

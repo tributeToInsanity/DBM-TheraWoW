@@ -70,6 +70,30 @@ final class EncounterParserTest extends TestCase
         }
     }
 
+    public function testCombatLogJustBeforeThePullLineBelongsToThePull(): void
+    {
+        $log = T::name('2026-12-13', '20:00:00');
+        $parser = new EncounterParser();
+        foreach ([
+            T::cast(9.0, 'SPELL_CAST_SUCCESS', 1, 'Trash Bolt'), // a second before the pull: not part of it
+            T::cast(9.6, 'SPELL_AURA_APPLIED', 70842, 'Mana Barrier'), // put up on engage
+            T::cast(10.2, 'SPELL_CAST_START', 69195, 'Pungent Blight'), // after the pull, before DBM noticed it
+            T::line(10.5, 'DBM_Pull', 'Festergut#0.5#false#100'),
+            T::cast(12, 'SPELL_CAST_START', 69195, 'Pungent Blight'),
+            T::line(60, 'DBM_Kill', 'Festergut'),
+            T::cast(99.8, 'SPELL_AURA_APPLIED', 70842, 'Mana Barrier'),
+            T::line(100, 'DBM_Pull', 'Festergut#0#false#100'),
+        ] as $line) {
+            $parser->line($log, $line);
+        }
+        [$first, $second] = $parser->encounters();
+
+        self::assertSame([70842, 69195], array_keys($first['spells']));
+        self::assertSame([T::BOSS => [0.0]], $first['spells'][70842]['events']['SPELL_AURA_APPLIED'], 'never before the pull');
+        self::assertSame([T::BOSS => [0.2, 2.0]], $first['spells'][69195]['events']['SPELL_CAST_START']);
+        self::assertSame([70842], array_keys($second['spells']), 'lines of the first pull are not replayed');
+    }
+
     public function testDescribeLog(): void
     {
         self::assertSame(

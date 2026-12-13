@@ -5,4 +5,15 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/src/autoload.php';
 
+// File times in the output should be local time, like the clock Transcriptor
+// writes into its log names. PHP's own setting is often a fixed UTC from the
+// distribution's php.ini, so the system's zone is used where it can be found.
+$zone = getenv('TZ') ?: (is_readable('/etc/timezone') ? trim((string) file_get_contents('/etc/timezone')) : '');
+if ($zone === '' && is_link('/etc/localtime') && preg_match('~zoneinfo/(.+)$~', (string) readlink('/etc/localtime'), $m)) {
+    $zone = $m[1];
+}
+if ($zone !== '' && in_array($zone, timezone_identifiers_list(), true)) {
+    date_default_timezone_set($zone);
+}
+
 exit((new AcExtract\App(dirname(__DIR__)))->run(array_slice($argv, 1)));

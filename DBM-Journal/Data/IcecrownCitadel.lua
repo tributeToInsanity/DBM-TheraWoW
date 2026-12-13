@@ -275,7 +275,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 							},
 						},
 						{
-							spellId = 71363,
+							spellId = 71426,
 							name = "Vengeful Shade",
 							roles = {},
 							important = true,

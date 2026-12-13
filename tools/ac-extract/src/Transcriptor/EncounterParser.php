@@ -10,6 +10,10 @@ namespace AcExtract\Transcriptor;
  * An encounter runs from a "[DBM_Pull] <mod>#<delay>#..." line to the matching
  * "[DBM_Kill]" or "[DBM_Wipe]" line; Transcriptor writes those from DBM's
  * callbacks. Times are seconds after the pull (line time minus DBM's delay).
+ * DBM notices a pull a moment after it happened, so the combat log lines of
+ * the last seconds before the pull line are kept and those that fall into
+ * the fight (or up to LEAD_IN before it, for what the boss does on engage)
+ * are counted as well.
  *
  * Combat log lines of this Transcriptor version (3.3.5a) are
  *
@@ -22,6 +26,12 @@ final class EncounterParser
 {
     public const EVENTS = ['SPELL_CAST_START', 'SPELL_CAST_SUCCESS', 'SPELL_SUMMON', 'SPELL_AURA_APPLIED'];
 
+    /** Seconds before the pull that still belong to it: engage auras land just before DBM's pull line. */
+    private const LEAD_IN = 0.5;
+
+    /** Seconds of combat log kept while no encounter runs; longer than any pull delay DBM reports. */
+    private const KEEP = 10.0;
+
     /** @var list<array<string,mixed>> */
     private array $encounters = [];
 
@@ -30,6 +40,9 @@ final class EncounterParser
 
     private ?string $log = null;
 
+    /** @var list<array{float,string}> combat log lines seen while no encounter runs: [time, text] */
+    private array $recent = [];
+
     private float $lastTime = 0.0;
 
     public function line(string $log, string $line): void
@@ -37,6 +50,7 @@ final class EncounterParser
         if ($log !== $this->log) {
             $this->close('open');
             $this->log = $log;
+            $this->recent = [];
         }
         if (!preg_match('/^<(-?\d+(?:\.\d+)?) [\d:]+> \[([^\]]+)\] (.*)$/s', $line, $m)) {
             return;
@@ -47,6 +61,11 @@ final class EncounterParser
         if ($type === 'CLEU') {
             if ($this->current !== null) {
                 $this->combatLog($time, $m[3]);
+            } else {
+                $this->recent[] = [$time, $m[3]];
+                while ($this->recent[0][0] < $time - self::KEEP) {
+                    array_shift($this->recent);
+                }
             }
 
             return;
@@ -62,6 +81,12 @@ final class EncounterParser
                 'stages' => [],
                 'spells' => [],
             ] + self::describeLog($log);
+            foreach ($this->recent as [$earlier, $text]) {
+                if ($earlier >= $this->current['start'] - self::LEAD_IN) {
+                    $this->combatLog($earlier, $text);
+                }
+            }
+            $this->recent = [];
         } elseif (($type === 'DBM_Kill' || $type === 'DBM_Wipe') && $this->current !== null && $fields[0] === $this->current['mod']) {
             $this->close($type === 'DBM_Kill' ? 'kill' : 'wipe');
         } elseif ($type === 'DBM_SetStage' && $this->current !== null && $fields[0] === $this->current['mod']) {
@@ -111,7 +136,7 @@ final class EncounterParser
         $spell = &$this->current['spells'][(int) $spellId];
         $spell ??= ['name' => $f[$at + 5] ?? '', 'npcs' => [], 'events' => []];
         $spell['npcs'][$npcId] = $f[$at + 1] ?? '';
-        $spell['events'][$event][$guid][] = round($time - $this->current['start'], 2);
+        $spell['events'][$event][$guid][] = max(0.0, round($time - $this->current['start'], 2));
         unset($spell);
     }
 

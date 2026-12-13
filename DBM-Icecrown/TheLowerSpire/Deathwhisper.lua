@@ -497,7 +497,7 @@ end
 -- Upstream detects Summon Spirit only through UNIT_SPELLCAST_SUCCEEDED on boss1. AC has no boss frame here,
 -- so the cast is also taken from the combat log (triggered cast 71363 on each target, and the summon 71426)
 -- and from the target/focus unit. Whichever arrives first wins; the rest is dropped by the AntiSpam.
--- TODO verify in game which of the three fires on TheraWoW.
+-- Seen on TheraWoW (10 normal, 2026-12-13): the combat log has the summon 71426 and not the cast 71363.
 function mod:SummonSpirit()
 	if not self:AntiSpam(5, 1) then
 		return

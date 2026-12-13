@@ -49,7 +49,6 @@ workflow" in `README-THERAWOW.md`).
 
 ### Open points (`TODO verify` in the code)
 
-- Deathwhisper: which of the three Vengeful Shade events fires on TheraWoW.
 - Valithria: offset between DBM's pull and the start of the summon timers (first waves expected at 65 s, 70 s, 90 s).
 - Sindragosa: whether the air phase casts 69712 (Ice Tomb) and 69846 (Frost Bomb) show up in the combat log.
 - Lich King: first Soul Shriek of a Raging Spirit (12-15 s) and first Enrage of a Shambling Horror (11-19 s). The

@@ -71,6 +71,7 @@ final class Calibration
                     continue;
                 }
                 $measured = self::measure($pulls, [$id], false);
+                unset($measured['gaps']);
                 $other[] = ['spellId' => $id] + $info + $measured;
             }
             usort($other, static fn (array $x, array $y): int => [$x['first']['min'] ?? INF, $x['spellId']] <=> [$y['first']['min'] ?? INF, $y['spellId']]);
@@ -188,9 +189,37 @@ final class Calibration
             'ac' => ['first' => self::expected($ability['timer']['first'] ?? null, $difficulty), 'cd' => self::expected($ability['timer']['cd'] ?? null, $difficulty)],
             'source' => $ability['timer']['source'] ?? null,
         ] + self::measure($pulls, $ids, $ability['phase'] > 0);
+        $row['skipped'] = 0;
+        $ac = $row['ac']['cd'];
+        if ($ac !== null && empty($ac['conditional'])) {
+            $regular = array_values(array_filter($row['gaps'], static fn (float $gap): bool => !self::isSkippedCast($gap, $ac)));
+            // Only when ordinary gaps remain: a boss that always takes twice as long does differ.
+            if ($regular !== [] && count($regular) < count($row['gaps'])) {
+                $row['skipped'] = count($row['gaps']) - count($regular);
+                $row['cd'] = self::stats($regular);
+            }
+        }
+        unset($row['gaps']);
         $row['verdict'] = self::verdict($row);
 
         return $row;
+    }
+
+    /**
+     * A gap that is a whole multiple of the script interval: one or more
+     * casts in between did not happen (school locked by an interrupt, no
+     * valid target, boss moving) and the event simply came round again.
+     *
+     * @param array{min:float,max:float} $ac
+     */
+    private static function isSkippedCast(float $gap, array $ac): bool
+    {
+        if ($ac['min'] <= 0 || $gap <= $ac['max'] + self::TOLERANCE_LONGER) {
+            return false;
+        }
+        $times = max(2, (int) round($gap / (($ac['min'] + $ac['max']) / 2)));
+
+        return $gap >= $times * $ac['min'] - self::TOLERANCE_SHORTER && $gap <= $times * $ac['max'] + self::TOLERANCE_LONGER;
     }
 
     /**
@@ -217,7 +246,7 @@ final class Calibration
      * @param list<array<string,mixed>> $pulls
      * @param list<int> $ids
      * @param bool $stageRelative measure the first cast from the last stage change before it
-     * @return array{event:?string,casts:int,first:?array<string,float|int>,firstFrom:?string,cd:?array<string,float|int>,merged:bool}
+     * @return array{event:?string,casts:int,first:?array<string,float|int>,firstFrom:?string,cd:?array<string,float|int>,merged:bool,gaps:list<float>}
      */
     private static function measure(array $pulls, array $ids, bool $stageRelative): array
     {
@@ -232,7 +261,7 @@ final class Calibration
                 }
             }
         }
-        $empty = ['event' => null, 'casts' => 0, 'first' => null, 'firstFrom' => null, 'cd' => null, 'merged' => false];
+        $empty = ['event' => null, 'casts' => 0, 'first' => null, 'firstFrom' => null, 'cd' => null, 'merged' => false, 'gaps' => []];
         if ($event === null) {
             return $empty;
         }
@@ -282,7 +311,8 @@ final class Calibration
         // Triggers and adds that cast once each have no gap of their own;
         // then the casts of all of them are read as one sequence.
         $out['merged'] = $perSource === [] && $mergedGaps !== [];
-        $out['cd'] = self::stats($out['merged'] ? $mergedGaps : $perSource);
+        $out['gaps'] = $out['merged'] ? $mergedGaps : $perSource;
+        $out['cd'] = self::stats($out['gaps']);
         if ($stageRelative && $stageFirsts !== []) {
             // the stage most pulls agree on
             uasort($stageFirsts, static fn (array $x, array $y): int => count($y) <=> count($x));
@@ -372,7 +402,7 @@ final class Calibration
         if ($first !== null && $ac !== null && empty($ac['conditional'])) {
             if ($row['phase'] === 0) {
                 $compared = true;
-                if ($first['min'] < $ac['min'] - self::TOLERANCE_FIRST || $first['max'] > $ac['max'] + self::TOLERANCE_FIRST) {
+                if ($first['min'] < $ac['min'] - self::TOLERANCE_FIRST || $first['max'] > $ac['max'] + self::TOLERANCE_LONGER) {
                     $differs[] = 'first';
                 }
             } elseif ($row['firstFrom'] !== 'pull') {
@@ -479,14 +509,16 @@ final class Calibration
         $out[] = '  last stage change DBM announced before the cast ("after stage 2"), which is only roughly the moment';
         $out[] = '  the script switched phases. Where DBM announced none, it says "after pull" and is not compared.';
         $out[] = '- **Interval**: gap between two casts of the same creature, all pulls pooled. Gaps with a stage change';
-        $out[] = '  in them are left out.';
+        $out[] = '  in them are left out. "+1 skipped" is a gap of twice (or three times) the script interval: a cast in';
+        $out[] = '  between did not happen, for example because an interrupt locked the spell school. It is not counted.';
         $out[] = '- Observed values are `min / median / max (samples)`; a single number means all samples agree.';
         $out[] = '- **AC** is the range the script schedules. The server holds events back while the boss is casting,';
         $out[] = '  so observed values slightly above the range are normal.';
         $out[] = '- **DIFFERS**: observed values leave the script range by more than the tolerance';
         $out[] = sprintf(
-            '  (first: %s s, interval: %s s shorter or median %s s longer). **check first**: a stage relative first cast is off by more than %s s.',
+            '  (first: %s s earlier or %s s later, interval: %s s shorter or median %s s longer). **check first**: a stage relative first cast is off by more than %s s.',
             self::num(self::TOLERANCE_FIRST),
+            self::num(self::TOLERANCE_LONGER),
             self::num(self::TOLERANCE_SHORTER),
             self::num(self::TOLERANCE_LONGER),
             self::num(self::TOLERANCE_STAGE)
@@ -512,7 +544,7 @@ final class Calibration
                         self::eventName($row['event']),
                         $first,
                         self::range($row['ac']['first']),
-                        self::observed($row['cd']) . ($row['merged'] ? ' *' : ''),
+                        self::observed($row['cd']) . ($row['merged'] ? ' *' : '') . ($row['skipped'] > 0 ? " +{$row['skipped']} skipped" : ''),
                         self::range($row['ac']['cd']),
                         $row['verdict'],
                         $row['source'] === null ? '' : "`{$row['source']}`"

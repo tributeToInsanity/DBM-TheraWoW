@@ -286,9 +286,18 @@ summoned) count once. Creature spells that are not in the journal are listed
 in a second table; that is where missing journal entries and wrong spell ids
 show up.
 
-Tolerances: a first cast may leave the script range by 0.5 s; an interval may
-be 0.5 s shorter, and its median 1.5 s longer, because the server holds events
-back while the boss is casting. Stage relative first casts get 2 s.
+Tolerances: a first cast may be 0.5 s early or 1.5 s late; an interval may be
+0.5 s shorter, and its median 1.5 s longer. Late is the normal direction,
+because the server holds events back while the boss is casting. Stage
+relative first casts get 2 s.
+
+A gap of twice or three times the script interval means a cast in between did
+not happen: an interrupt locked the spell school, there was no valid target,
+the boss was moving. Such gaps are shown as "+1 skipped" and left out of the
+interval, as long as ordinary gaps remain to judge it by.
+
+Combat log lines from the half second before DBM's pull line are counted
+too, so auras the boss puts up on engage are seen.
 
 ### Writing the values into the journal
 

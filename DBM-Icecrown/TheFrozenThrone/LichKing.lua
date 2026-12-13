@@ -140,6 +140,7 @@ local timerSoulreaper				= mod:NewTargetTimer(5.1, 69409, nil, "Tank|Healer|Targ
 local timerSoulreaperCD				= mod:NewCDCountTimer(30.5, 69409, nil, "Tank|Healer|TargetedCooldown", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 local timerDefileCD					= mod:NewCDCountTimer(32.5, 72762, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON, true, 1, 4) -- AC: boss_the_lich_king.cpp:1123. Was 32. Upstream note: REVIEW! ~3s variance [32-34.7]. Added "keep" arg, but might need sync for Normal Harvest Soul since CLEU could be OOR - need Normal log from a harvested soul - (25H Lordaeron 2022/09/26_wipe1 || 25H Lordaeron 2022/09/26_wipe2 || 25H Lordaeron 2022/09/26_wipe3 || 25H Lordaeron 2022/09/26_wipe4 || 25H Lordaeron 2022/09/26_wipe5 || 25H Lordaeron 2022/09/26_wipe6 || 10N Lordaeron 2022/10/08) - 33.8, 34.2, 32.3, 34.0, 32.8 || 32.4, 34.5, 33.6, 34.4, 33.7 || 33.4, 32.1, 33.0, 32.5, 33.5, 33.3, 33.5 || 33.6, 33.4, 33.0 || Stage 2/37.5, 32.2, 32.0, 33.0, 33.5, 32.1, 32.1, 33.4, Stage 2.5/25.8, Stage 3/62.5, 64.0/126.6/152.4, 32.7, 73.6, 32.6, 74.5 || 32.6, 34.7, 32.5, 34.2, 33.7 || Stage 2/37.5, 32.1, 32.8, Stage 2.5/24.2, Stage 3/62.5, 32.9/95.5/119.6, 32.7, 32.7, 32.9
 local timerSummonValkyr				= mod:NewCDCountTimer(45.2, 69037, nil, nil, nil, 1, 71844, DBM_COMMON_L.DAMAGE_ICON, true, 2, 3) -- 5s variance [45-50]. Added "keep" arg (25H Lordaeron 2022/09/21_wipe1 || 25H Lordaeron 2022/09/21_wipe2 || 25H Lordaeron 2022/09/21_kill) - 46.5, 47.1, 45.2 || 50.0, 46.8, 46.2 || 47.8, 48.1, 47.8
+local DEFILE_CD, VALKYR_CD			= 32.5, 45.2 -- the values of timerDefileCD and timerSummonValkyr, used where one of the two corrects the other
 
 local soundDefileOnYou				= mod:NewSoundYou(72762)
 local soundSoulReaperSoon			= mod:NewSoundSoon(69409, nil, "Tank|Healer|TargetedCooldown")
@@ -487,6 +488,11 @@ function mod:SPELL_CAST_START(args)
 		warnDefileSoon:Schedule(27.5, self.vb.defileCount+1)
 		warnDefileSoon:ScheduleVoice(27.5, "scatter")
 		timerDefileCD:Start(nil, self.vb.defileCount+1)
+		-- AC: boss_the_lich_king.cpp:1101-1114. A Val'kyr wave that is due less than 5s after the start of this cast is pushed back to 5s.
+		local valkyrCount = self.vb.valkyrWaveCount + 1
+		if self.vb.phase == 2 and timerSummonValkyr:IsStarted(valkyrCount) and timerSummonValkyr:GetRemaining(valkyrCount) < 5 then
+			timerSummonValkyr:Update(VALKYR_CD - 5, VALKYR_CD, valkyrCount)
+		end
 	elseif spellId == 73539 then -- Shadow Trap (Heroic)
 		self:BossTargetScanner(36597, "TrapTarget", 0.02, 10)
 		timerTrapCD:Start()
@@ -864,6 +870,13 @@ function mod:ValkyrWave()
 	self.vb.valkyrWaveCount = self.vb.valkyrWaveCount + 1
 	warnSummonValkyr:Show(self.vb.valkyrWaveCount)
 	timerSummonValkyr:Start(nil, self.vb.valkyrWaveCount+1)
+	-- AC: boss_the_lich_king.cpp:1149-1152. A Defile that is due less than 5s (25 man) / 4s (10 man) after the wave is pushed back to exactly that.
+	-- That includes a Defile that was due up to 3.5s before the wave: the script holds it back until the Val'kyrs are out (:1105-1108).
+	local defileCount = self.vb.defileCount + 1
+	local minTime = self:IsDifficulty("normal25", "heroic25") and 5 or 4
+	if self.vb.phase == 2 and timerDefileCD:IsStarted(defileCount) and timerDefileCD:GetRemaining(defileCount) < minTime then
+		timerDefileCD:Update(DEFILE_CD - minTime, DEFILE_CD, defileCount)
+	end
 end
 
 function mod:UNIT_SPELLCAST_SUCCEEDED(_, spellName)

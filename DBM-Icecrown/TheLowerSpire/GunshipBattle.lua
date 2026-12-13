@@ -130,7 +130,7 @@ function mod:CHAT_MSG_MONSTER_YELL(msg)
 	elseif (msg:find(L.AddsAlliance) or msg:find(L.AddsHorde)) and self:IsInCombat() then
 --		self:Unschedule(Adds)
 		Adds(self)
-	elseif (msg:find(L.MageAlliance) or msg == L.MageAlliance) and self:IsInCombat() then
+	elseif (msg:find(L.MageAlliance, 1, true) or msg == L.MageAlliance) and self:IsInCombat() then -- plain find: the text contains a hyphen ("battle-mage")
 		if not self.vb.firstMage then
 			timerBelowZeroCD:Update(34, 39)
 			self.vb.firstMage = true

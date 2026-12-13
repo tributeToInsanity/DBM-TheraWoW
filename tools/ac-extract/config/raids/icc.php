@@ -18,6 +18,9 @@ return [
     'name' => 'Icecrown Citadel',
     'luaKey' => 'IcecrownCitadel',
     'mapId' => 631,
+    // GetRealZoneText() inside the raid (enUS) and the position in the journal's raid list
+    'zone' => 'Icecrown Citadel',
+    'order' => 20,
     'scriptDir' => 'src/server/scripts/Northrend/IcecrownCitadel',
     'sharedHeaders' => ['icecrown_citadel.h'],
     'dbmDir' => 'DBM-Icecrown',

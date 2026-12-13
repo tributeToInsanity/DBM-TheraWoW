@@ -38,14 +38,15 @@ Without them the tool still runs, but spell names, cast times and the check
 
 ```sh
 tools/ac-extract/bin/ac-extract list
-tools/ac-extract/bin/ac-extract all icc        # extract + diff + lua
+tools/ac-extract/bin/ac-extract all icc        # extract + diff + lua + journal
 tools/ac-extract/bin/ac-extract extract icc    # data/ac/icc/*.json
 tools/ac-extract/bin/ac-extract diff icc       # reports/timer-diff-icc.md
 tools/ac-extract/bin/ac-extract lua icc        # data/generated/IcecrownCitadel.lua
+tools/ac-extract/bin/ac-extract journal icc    # DBM-Journal/Data/IcecrownCitadel.lua
 tools/ac-extract/bin/ac-extract extract icc --boss=sindragosa
 ```
 
-`diff` and `lua` read the JSON files written by `extract`.
+`diff`, `lua` and `journal` read the JSON files written by `extract`.
 
 ## What is extracted
 
@@ -110,12 +111,75 @@ The report is a mechanical baseline. Delays set from phase changes ("AC
 other") are listed but not judged; `docs/RECON.md` section 4 has the manual
 analysis.
 
+## Journal data
+
+`journal <raid>` builds the data file the DBM-Journal addon ships. It merges
+two sources per boss:
+
+| Source | Content |
+| --- | --- |
+| `data/journal/<raid>/<boss>.php` | written by hand: summary, phases, which abilities are shown, roles, texts, strategy |
+| `data/ac/<raid>/<boss>.json` | the extract: timer values and their source lines |
+
+A text file never contains a timer value. It names the AzerothCore event, and
+the value is looked up in the extract, so every number in the journal can be
+traced to a script line. The build fails, and writes nothing, when a spell id
+is not in the client's `Spell.dbc`, an event or source line no longer exists,
+a role or key is unknown, or a required text is empty. After an AzerothCore
+update, run `all <raid>` and fix what it reports.
+
+```php
+return [
+    'summary' => '...',
+    'phases' => [[
+        'name' => 'Phase 1',
+        'trigger' => 'Pull',
+        'abilities' => [
+            [
+                'spell' => 69278,                  // name, icon and difficulty variants come from the DBC
+                'roles' => ['ranged', 'healer'],   // leave out when it concerns everyone
+                'important' => true,               // candidate for the compact panel and Focus mode
+                'text' => '...',
+                'heroic' => '...',                 // optional: what changes on heroic
+                'heroicOnly' => true,              // optional
+                'size' => 25,                      // optional: only on 10 or 25
+                'timer' => 'EVENT_GAS_SPORE',
+                'arrow' => ['mode' => 'to', 'target' => 'player'],   // optional: 'to' or 'away'
+            ],
+            ['name' => 'Cultist wave', 'icon' => 'Interface\\Icons\\...', 'text' => '...'],   // no spell
+        ],
+    ]],
+    'strategy' => ['general' => '...', 'tank' => '...', 'healer' => '...', 'melee' => '...', 'ranged' => '...'],
+    'heroic' => '...',       // what changes in heroic mode
+    'verify' => ['...'],     // open points to check in game
+];
+```
+
+Texts are a string or a list of lines. Timer forms:
+
+| Form | Meaning |
+| --- | --- |
+| `'EVENT_X'` | first cast as scheduled on engage, repeat from the event's own reschedule |
+| `['event' => 'EVENT_X', 'first' => 1021]` | first cast from the schedule call on that source line |
+| `['event' => 'EVENT_X', 'cd' => 201]` | repeat from that source line |
+| `['first' => 128, 'cd' => false]` | by line only; `false` leaves a value out |
+
+Optional timer keys: `class` (AI class, when several schedule the same event),
+`file`, `note` and `firstNote` (shown next to the value). A delay that the
+script computes at run time is not written; it is added to `verify` instead.
+
+In the output, `first` and `cd` are `{ min, max }` in seconds. Values that
+differ by difficulty add `byDifficulty`; values that depend on the fight state
+add `conditional = true`.
+
 ## Adding a raid
 
 Create `config/raids/<key>.php` (see `icc.php` for the keys). Each boss needs
 its script files, creature id and DBM module path. `main` lists the AI classes
 that make up the encounter; without it, every AI class registered for the
-boss's creature id is used.
+boss's creature id is used. `journal` is the DBM mod name of the boss, `zone`
+the zone name the client reports inside the raid, and `order` sorts the raids
+in the journal (highest first).
 
 ## Tests
 

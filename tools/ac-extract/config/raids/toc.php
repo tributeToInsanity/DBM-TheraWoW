@@ -8,6 +8,9 @@ return [
     'name' => 'Trial of the Crusader',
     'luaKey' => 'TrialOfTheCrusader',
     'mapId' => 649,
+    // GetRealZoneText() inside the raid (enUS) and the position in the journal's raid list
+    'zone' => 'Trial of the Crusader',
+    'order' => 10,
     'scriptDir' => 'src/server/scripts/Northrend/CrusadersColiseum/TrialOfTheCrusader',
     'sharedHeaders' => ['trial_of_the_crusader.h'],
     'dbmDir' => 'DBM-Coliseum',

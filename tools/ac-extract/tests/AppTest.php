@@ -101,6 +101,137 @@ final class AppTest extends TestCase
         self::assertStringContainsString('difficulties = { "10H", "25H" }', $lua);
     }
 
+    /** @param array<string,mixed> $text */
+    private function writeJournalText(array $text): void
+    {
+        $this->workspace->write('out/data/journal/mini/festergut.php', '<?php return ' . var_export($text, true) . ';');
+    }
+
+    /** @return array<string,mixed> */
+    private static function festergutText(): array
+    {
+        return [
+            'summary' => 'A tank and spank fight with a hard enrage.',
+            'phases' => [[
+                'name' => 'Single phase',
+                'trigger' => 'Start of the encounter',
+                'abilities' => [
+                    [
+                        'spell' => 69278, 'roles' => ['ranged', 'healer'], 'important' => true,
+                        'text' => ['Spores on players.', 'Stack on them.'], 'timer' => 'EVENT_GAS_SPORE',
+                        'arrow' => ['mode' => 'to'],
+                    ],
+                    ['spell' => 69165, 'text' => 'Three inhales, then Pungent Blight.', 'timer' => ['event' => 'EVENT_INHALE_BLIGHT', 'cd' => 215]],
+                    ['spell' => 72296, 'text' => 'Goo on the floor.', 'heroicOnly' => true, 'heroic' => 'Move.', 'timer' => 'EVENT_FESTERGUT_GOO'],
+                    ['spell' => 47008, 'text' => 'Enrage.', 'timer' => ['first' => 123, 'firstNote' => 'hard enrage']],
+                    ['name' => 'Positioning', 'icon' => 'Interface\\Icons\\Ability_Rogue_Sprint', 'size' => 25, 'text' => 'Ranged stand in two groups.'],
+                ],
+            ]],
+            'strategy' => [
+                'general' => 'Kill it.', 'tank' => ['Swap at nine stacks.', 'Face it away.'], 'healer' => 'Heal.',
+                'melee' => 'Hit it.', 'ranged' => 'Spread.',
+            ],
+            'heroic' => 'Malleable Goo is added.',
+            'verify' => ['Spore count on 25-player.'],
+        ];
+    }
+
+    public function testJournalMergesTextsWithTimersFromTheExtract(): void
+    {
+        $this->writeJournalText(self::festergutText());
+
+        self::assertSame(0, $this->runApp(['all', 'mini']), $this->read($this->stderr));
+        self::assertStringContainsString('(1 bosses, 5 abilities)', $this->read($this->stdout));
+
+        $lua = (string) file_get_contents($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
+        self::assertStringContainsString('DBMJ_Data["MiniRaid"] = {', $lua);
+        self::assertStringContainsString('zone = "Mini Raid"', $lua, 'zone defaults to the raid name');
+        self::assertStringContainsString('key = "Festergut"', $lua, 'bosses are keyed by the DBM mod name');
+
+        // Gas Spore: values and both source lines come from the extract.
+        $spore = self::between($lua, 'spellId = 69278', 'spellId = 69165');
+        self::assertStringContainsString('name = "Gas Spore"', $spore);
+        self::assertStringContainsString('roles = { "healer", "ranged" }', $spore, 'roles in a fixed order');
+        self::assertStringContainsString('important = true', $spore);
+        self::assertStringContainsString('text = "Spores on players.\\nStack on them."', $spore);
+        self::assertStringContainsString('first = { min = 20, max = 25 }', $spore);
+        self::assertStringContainsString('cd = { min = 40, max = 45 }', $spore);
+        self::assertStringContainsString('source = "boss_festergut.cpp:221"', $spore);
+        self::assertStringContainsString('firstSource = "boss_festergut.cpp:125"', $spore);
+        self::assertStringContainsString('arrow = { mode = "to", target = "player" }', $spore);
+
+        // Inhale Blight: the repeat is named by source line.
+        $inhale = self::between($lua, 'spellId = 69165', 'spellId = 72296');
+        self::assertStringContainsString('first = { min = 25, max = 30 }', $inhale);
+        self::assertStringContainsString('cd = { min = 34, max = 34 }', $inhale);
+        self::assertStringContainsString('source = "boss_festergut.cpp:215"', $inhale);
+
+        $goo = self::between($lua, 'spellId = 72296', 'spellId = 47008');
+        self::assertStringContainsString('heroicOnly = true', $goo);
+        self::assertStringContainsString('heroicText = "Move."', $goo);
+
+        $berserk = self::between($lua, 'spellId = 47008', 'name = "Positioning"');
+        self::assertStringContainsString('first = { min = 300, max = 300 }', $berserk);
+        self::assertStringContainsString('firstNote = "hard enrage"', $berserk);
+        self::assertStringContainsString('source = "boss_festergut.cpp:123"', $berserk);
+        self::assertStringNotContainsString('cd =', $berserk);
+
+        $positioning = self::between($lua, 'name = "Positioning"', 'strategy = {');
+        self::assertStringContainsString('size = 25', $positioning);
+        self::assertStringNotContainsString('spellId', $positioning);
+        self::assertStringNotContainsString('timer', $positioning);
+
+        self::assertStringContainsString('tank = "Swap at nine stacks.\\nFace it away."', $lua);
+        self::assertStringContainsString('heroic = "Malleable Goo is added."', $lua);
+        self::assertStringContainsString('verify = { "Spore count on 25-player." }', $lua);
+    }
+
+    public function testJournalRefusesTextsThatDoNotMatchTheSources(): void
+    {
+        $text = self::festergutText();
+        $abilities = &$text['phases'][0]['abilities'];
+        $abilities[0]['roles'][] = 'dps';
+        $abilities[1]['timer']['cd'] = 999; // stale line reference
+        $abilities[2]['timer'] = 'EVENT_DOES_NOT_EXIST';
+        $abilities[3]['spell'] = 12345; // not in the client
+        $abilities[4]['text'] = '';
+        $abilities[4]['colour'] = 'red';
+        unset($text['strategy']['melee']);
+        $this->writeJournalText($text);
+
+        self::assertSame(0, $this->runApp(['extract', 'mini']));
+        self::assertSame(1, $this->runApp(['journal', 'mini']));
+
+        $errors = $this->read($this->stderr);
+        self::assertStringContainsString("(spell 69278): unknown role 'dps'", $errors);
+        self::assertStringContainsString('no schedule call for EVENT_INHALE_BLIGHT at boss_festergut.cpp:999', $errors);
+        self::assertStringContainsString('event EVENT_DOES_NOT_EXIST not found in the extract', $errors);
+        self::assertStringContainsString('(spell 12345): spell is not in the client Spell.dbc', $errors);
+        self::assertStringContainsString('(Positioning): empty text', $errors);
+        self::assertStringContainsString("unknown key 'colour'", $errors);
+        self::assertStringContainsString('strategy.melee is empty', $errors);
+        self::assertStringContainsString('nothing written', $errors);
+        self::assertFileDoesNotExist($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
+    }
+
+    public function testJournalNeedsATextFilePerBoss(): void
+    {
+        self::assertSame(0, $this->runApp(['all', 'mini']), 'without texts "all" skips the journal');
+        self::assertFileDoesNotExist($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
+        self::assertSame(1, $this->runApp(['journal', 'mini']));
+        self::assertStringContainsString('festergut: no journal text file', $this->read($this->stderr));
+    }
+
+    private static function between(string $text, string $from, string $to): string
+    {
+        $start = strpos($text, $from);
+        self::assertNotFalse($start, "'$from' not found");
+        $end = strpos($text, $to, $start + strlen($from));
+        self::assertNotFalse($end, "'$to' not found after '$from'");
+
+        return substr($text, $start, $end - $start);
+    }
+
     public function testDiffWithoutExtractExplainsWhatToRun(): void
     {
         self::assertSame(1, $this->runApp(['diff', 'mini']));

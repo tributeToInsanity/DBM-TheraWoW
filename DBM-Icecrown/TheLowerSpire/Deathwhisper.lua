@@ -14,15 +14,15 @@ mod:RegisterCombat("combat")
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 71420 72007 72501 72502 70900 70901 71236 72495 72496 72497 70903 72498 72499 72500",
-	"SPELL_CAST_SUCCESS 71289 71204 72905 72906 72907 72908",
+	"SPELL_CAST_SUCCESS 71289 71204 72905 72906 72907 72908 71001 72108 72109 72110 71363",
 	"SPELL_AURA_APPLIED 71289 71001 72108 72109 72110 71237 70674 71204",
 	"SPELL_AURA_APPLIED_DOSE 71204",
 	"SPELL_AURA_REMOVED 70842 71289",
 	"SPELL_INTERRUPT",
---	"SPELL_SUMMON 71426",
+	"SPELL_SUMMON 71426",
 	"SWING_DAMAGE",
 	"CHAT_MSG_MONSTER_YELL",
-	"UNIT_SPELLCAST_SUCCEEDED boss1"
+	"UNIT_SPELLCAST_SUCCEEDED boss1 target focus" -- AC sends no boss frame for this encounter (no SendEncounterUnit in boss_lady_deathwhisper.cpp)
 )
 
 local canShadowmeld = select(2, UnitRace("player")) == "NightElf"
@@ -57,6 +57,8 @@ local warnDominateMind				= mod:NewTargetNoFilterAnnounce(71289, 3)
 
 local specWarnDeathDecay			= mod:NewSpecialWarningGTFO(71001, nil, nil, nil, 1, 8)
 
+local timerDeathDecayCD				= mod:NewVarTimer("v22-30", 71001, nil, nil, nil, 3) -- AC: boss_lady_deathwhisper.cpp:372
+
 local timerDominateMind				= mod:NewBuffActiveTimer(12, 71289, nil, nil, nil, 5)
 local timerDominateMindCD			= mod:NewCDTimer(40, 71289, nil, nil, nil, 3, nil, nil, true)
 
@@ -81,9 +83,10 @@ local specWarnVengefulShade			= mod:NewSpecialWarning("SpecWarnVengefulShade", t
 local specWarnVengefulShadeOnYou	= mod:NewSpecialWarningRun(71426, nil, nil, nil, 4, 2)
 --local yellVengefulShadeOnMe			= mod:NewYellMe(71426)
 
-local timerSummonSpiritCD			= mod:NewCDTimer(11, 71426, nil, true, nil, 3, nil, nil, true)
+local timerSummonSpiritCD			= mod:NewCDTimer(12, 71426, nil, true, nil, 3, nil, nil, true) -- AC: boss_lady_deathwhisper.cpp:455
 local timerFrostboltCast			= mod:NewCastTimer(2, 72007, nil, "HasInterrupt")
-local timerFrostboltVolleyCD		= mod:NewVarTimer("v13-16", 72905, nil, nil, nil, 2) 
+local timerFrostboltCD				= mod:NewCDTimer(12, 72007, nil, "HasInterrupt", nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON) -- AC: boss_lady_deathwhisper.cpp:427
+local timerFrostboltVolleyCD		= mod:NewVarTimer("v13-15", 72905, nil, nil, nil, 2) -- AC: boss_lady_deathwhisper.cpp:431
 local timerTouchInsignificance		= mod:NewTargetTimer(30, 71204, nil, "Tank|Healer", nil, 5)
 local timerTouchInsignificanceCD	= mod:NewVarTimer("v6-9", 71204, nil, "Tank|Healer", nil, 5, nil, nil, true) -- AC: 6-9s.
 
@@ -322,9 +325,10 @@ function mod:OnCombatStart(delay)
 		self:ScheduleMethod(0.5, "CreateShildHPFrame")
 	end
 	berserkTimer:Start(-delay)
-	timerAdds:Start(5.5-delay)
-	warnAddsSoon:Schedule(2.5-delay)			-- 3sec pre-warning on start
-	self:Schedule(5.5-delay, addsTimer, self)
+	timerAdds:Start(5-delay) -- AC: boss_lady_deathwhisper.cpp:289
+	warnAddsSoon:Schedule(2-delay)			-- 3sec pre-warning on start
+	self:Schedule(5-delay, addsTimer, self)
+	timerDeathDecayCD:Start(10-delay) -- AC: boss_lady_deathwhisper.cpp:285
 	if not self:IsDifficulty("normal10") then
 		timerDominateMindCD:Start(30-delay)	-- AC: 30s
 		specWarnWeapons:Show(checkWeaponRemovalSetting(self) and ENABLE or ADDON_DISABLED, (self.Options.EqUneqWeapons and self.Options.EqUneqTimer and (SLASH_STOPWATCH2):sub(2)) or (self.Options.EqUneqWeapons and COMBAT_LOG) or NONE, self.Options.EqUneqFilter)
@@ -353,10 +357,13 @@ end
 
 function mod:SPELL_CAST_START(args)
 	local spellId = args.spellId
-	if args:IsSpellID(71420, 72007, 72501, 72502) and self:CheckInterruptFilter(args.sourceGUID) then
-		specWarnFrostbolt:Show(args.sourceName)
-		specWarnFrostbolt:Play("kickcast")
-		timerFrostboltCast:Start()
+	if args:IsSpellID(71420, 72007, 72501, 72502) then
+		timerFrostboltCD:Start()
+		if self:CheckInterruptFilter(args.sourceGUID) then
+			specWarnFrostbolt:Show(args.sourceName)
+			specWarnFrostbolt:Play("kickcast")
+			timerFrostboltCast:Start()
+		end
 	elseif spellId == 70900 then
 		warnDarkTransformation:Show()
 		if self.Options.SetIconOnDeformedFanatic then
@@ -400,6 +407,10 @@ function mod:SPELL_CAST_SUCCESS(args)
 		timerFrostboltVolleyCD:Start()
 	elseif spellId == 71204 then -- Touch of Insignificance
 		timerTouchInsignificanceCD:Start()
+	elseif args:IsSpellID(71001, 72108, 72109, 72110) then -- Death and Decay
+		timerDeathDecayCD:Start()
+	elseif spellId == 71363 then -- Summon Spirit, the triggered cast AC uses (boss_lady_deathwhisper.cpp:453)
+		self:SummonSpirit()
 	end
 end
 
@@ -448,7 +459,8 @@ function mod:SPELL_AURA_REMOVED(args)
 		warnPhase2:Show()
 		warnPhase2:Play("ptwo")
 		self:Unschedule(UnW)
-		timerSummonSpiritCD:Start() -- (25H Lordaeron 2022/10/21) - Stage 2/11.0
+		timerSummonSpiritCD:Start() -- AC: boss_lady_deathwhisper.cpp:323 (12-15s)
+		timerFrostboltCD:Start(10) -- AC: boss_lady_deathwhisper.cpp:320 (10-12s)
 		timerTouchInsignificanceCD:Start("v6-9") -- AC: 6-9s. 3.4s variance [6.0-9.4] (25H Lordaeron [2022-09-23]@[20:40:18] || 25H Lordaeron [2022-10-05]@[20:21:27]) - Stage 2/6.0 || Stage 2/9.4
 		timerAdds:Cancel()
 		timerFrostboltVolleyCD:Start("v19-21")
@@ -482,14 +494,31 @@ function mod:SPELL_INTERRUPT(args)
 	end
 end
 
---[[very inconsistent timer due to spirit travel distance until spawn. Moved to UNIT_SPELLCAST_SUCCEEDED
-function mod:SPELL_SUMMON(args)
-	if args.spellId == 71426 and self:AntiSpam(5, 1) then -- Summon Vengeful Shade
-		warnSummonSpirit:Show()
-		timerSummonSpiritCD:Start()
-		soundWarnSpirit:Play("Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\spirits.mp3")
+-- Upstream detects Summon Spirit only through UNIT_SPELLCAST_SUCCEEDED on boss1. AC has no boss frame here,
+-- so the cast is also taken from the combat log (triggered cast 71363 on each target, and the summon 71426)
+-- and from the target/focus unit. Whichever arrives first wins; the rest is dropped by the AntiSpam.
+-- TODO verify in game which of the three fires on TheraWoW.
+function mod:SummonSpirit()
+	if not self:AntiSpam(5, 1) then
+		return
 	end
-end]]
+	playerHadTarget = UnitGUID("target") and true
+	warnSummonSpirit:Show()
+	timerSummonSpiritCD:Start()
+	soundWarnSpirit:Play("Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\spirits.mp3")
+	if not playerHadTarget then
+		self:RegisterShortTermEvents(
+			"PLAYER_TARGET_CHANGED"
+		)
+		self:Schedule(0.1, unregisterShortTermEvents, self)
+	end
+end
+
+function mod:SPELL_SUMMON(args)
+	if args.spellId == 71426 then -- Summon Vengeful Shade
+		self:SummonSpirit()
+	end
+end
 
 function mod:SWING_DAMAGE(sourceGUID, _, _, destGUID)
 	if destGUID == UnitGUID("player") and self:GetCIDFromGUID(sourceGUID) == 38222 then
@@ -523,17 +552,8 @@ function mod:PLAYER_TARGET_CHANGED()
 	self:UnregisterShortTermEvents() -- outside the if check, since I only care about the first event, whether or not it targeted boss
 end
 
-function mod:UNIT_SPELLCAST_SUCCEEDED(_, spellName)
-	if spellName == summonSpiritName and self:AntiSpam(5, 1) then -- Summon Spirit
-		playerHadTarget = UnitGUID("target") and true
-		warnSummonSpirit:Show()
-		timerSummonSpiritCD:Start()
-		soundWarnSpirit:Play("Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\spirits.mp3")
-		if not playerHadTarget then
-			self:RegisterShortTermEvents(
-				"PLAYER_TARGET_CHANGED"
-			)
-			self:Schedule(0.1, unregisterShortTermEvents, self)
-		end
+function mod:UNIT_SPELLCAST_SUCCEEDED(uId, spellName)
+	if spellName == summonSpiritName and self:GetUnitCreatureId(uId) == 36855 then -- Summon Spirit
+		self:SummonSpirit()
 	end
 end

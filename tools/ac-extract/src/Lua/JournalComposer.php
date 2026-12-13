@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AcExtract\Lua;
 
 use AcExtract\Data\SpellDb;
+use AcExtract\Report\Calibration;
 
 /**
  * Builds the journal data shipped with the DBM-Journal addon.
@@ -34,6 +35,11 @@ final class JournalComposer
 
     private string $context = '';
 
+    /** @var array<string,mixed> calibration data of the boss being built */
+    private array $calibration = [];
+
+    private int $phaseIndex = 0;
+
     public function __construct(private readonly SpellDb $spells)
     {
     }
@@ -48,9 +54,10 @@ final class JournalComposer
      * @param array<string,mixed> $raid
      * @param array<string,array<string,mixed>> $extracts boss key => extract
      * @param array<string,array<string,mixed>> $texts    boss key => hand-written data
+     * @param array<string,array<string,mixed>> $calibration boss key => data/calibration/<raid>/<boss>.json
      * @return array<string,mixed>
      */
-    public function build(array $raid, array $extracts, array $texts): array
+    public function build(array $raid, array $extracts, array $texts, array $calibration = []): array
     {
         $this->errors = [];
         $bosses = [];
@@ -63,6 +70,7 @@ final class JournalComposer
                 continue;
             }
             $commit ??= $extracts[$key]['source']['commit'] ?? null;
+            $this->calibration = $calibration[$key]['difficulties'] ?? [];
             $bosses[] = $this->boss($boss, $extracts[$key], $texts[$key]);
         }
 
@@ -93,6 +101,7 @@ final class JournalComposer
         $phases = [];
         foreach ($text['phases'] ?? [] as $i => $phase) {
             $abilities = [];
+            $this->phaseIndex = $i;
             foreach ($phase['abilities'] ?? [] as $j => $ability) {
                 $this->context = sprintf('%s phase %d ability %d', $boss['key'], $i + 1, $j + 1);
                 $abilities[] = $this->ability($ability, $extract, $verify);
@@ -204,6 +213,10 @@ final class JournalComposer
         if (isset($in['timer'])) {
             $timer = $this->timer($in['timer'], $extract, $verify);
             if ($timer !== null) {
+                $observed = $this->observed($out);
+                if ($observed !== []) {
+                    $timer['observed'] = $observed;
+                }
                 $out['timer'] = $timer;
             }
         }
@@ -302,6 +315,44 @@ final class JournalComposer
         $out['source'] = "{$main['file']}:{$main['line']}";
         if ($cdRef !== null && $firstRef !== null) {
             $out['firstSource'] = "{$firstRef['file']}:{$firstRef['line']}";
+        }
+
+        return $out;
+    }
+
+    /**
+     * Values measured by "ac-extract calibrate --write", per difficulty:
+     * { ["10N"] = { pulls, first = { min, median, max, n }, cd = { ... } } }.
+     *
+     * The first cast is counted from the pull, or from a stage change for an
+     * ability of a later phase, so it only belongs to the phase it was
+     * measured for, and it is left out when a later phase had no stage change
+     * to count from (the time since the pull says nothing there). The
+     * interval is added in every phase that lists the ability.
+     *
+     * @param array<string,mixed> $ability
+     * @return array<string,array<string,mixed>>
+     */
+    private function observed(array $ability): array
+    {
+        $key = Calibration::key($ability);
+        $out = [];
+        foreach (self::DIFFICULTIES as $difficulty) {
+            $entry = $this->calibration[$difficulty]['abilities'][$key] ?? null;
+            if ($entry === null) {
+                continue;
+            }
+            $values = [];
+            $phase = $entry['phase'] ?? 0;
+            if (isset($entry['first']) && $phase === $this->phaseIndex && ($phase === 0 || ($entry['firstFrom'] ?? 'pull') !== 'pull')) {
+                $values['first'] = $entry['first'];
+            }
+            if (isset($entry['cd'])) {
+                $values['cd'] = $entry['cd'];
+            }
+            if ($values !== []) {
+                $out[$difficulty] = ['pulls' => $this->calibration[$difficulty]['pulls'] ?? 0] + $values;
+            }
         }
 
         return $out;

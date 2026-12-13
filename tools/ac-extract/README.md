@@ -5,6 +5,8 @@ Reads AzerothCore boss scripts and turns their event schedules into data:
 - `data/ac/<raid>/<boss>.json`: raw extract, every value with its source `file:line`
 - `reports/timer-diff-<raid>.md`: AzerothCore values against the current DBM module values
 - `data/generated/<Raid>.lua`: journal data skeleton (`DBMJ_Data`) for the DBM-Journal addon
+- `reports/calibration-<boss>-<date>.md`: cast times measured in recorded fights
+  (Transcriptor) against the AzerothCore values
 
 Plain PHP 8.2, no framework. Composer is only needed to run the tests.
 
@@ -44,6 +46,7 @@ tools/ac-extract/bin/ac-extract diff icc       # reports/timer-diff-icc.md
 tools/ac-extract/bin/ac-extract lua icc        # data/generated/IcecrownCitadel.lua
 tools/ac-extract/bin/ac-extract journal icc    # DBM-Journal/Data/IcecrownCitadel.lua
 tools/ac-extract/bin/ac-extract extract icc --boss=sindragosa
+tools/ac-extract/bin/ac-extract calibrate icc  # reports/calibration-<boss>-<date>.md
 ```
 
 `diff`, `lua` and `journal` read the JSON files written by `extract`.
@@ -209,6 +212,79 @@ carries the debuff):
 Only give an ability an arrow when a debuff names the player. Abilities whose
 target is not in the combat log (boss target scans, emotes) are left to the
 arrows of the DBM modules.
+
+## Calibration
+
+`calibrate <raid>` reads the fights recorded with the
+[Transcriptor](https://github.com/Zidras/Transcriptor-WOTLK) addon and measures
+when the boss really cast its abilities.
+
+```sh
+tools/ac-extract/bin/ac-extract calibrate icc                    # newest log of the client
+tools/ac-extract/bin/ac-extract calibrate icc --boss=sindragosa
+tools/ac-extract/bin/ac-extract calibrate icc --log=/path/to/Transcriptor.lua
+tools/ac-extract/bin/ac-extract calibrate icc --write            # also store the values
+```
+
+The log is `WTF/Account/<account>/SavedVariables/Transcriptor.lua` below the
+client directory, which comes from `--wow=DIR`, `$WOW_DIR` or the first line of
+`tools/deploy.local`. With several accounts the newest file is read. The client
+writes the file on logout or `/reload`, not during the fight. The tool only
+reads it; account, character and realm names are neither printed nor written
+to the report.
+
+A pull is everything between DBM's pull and its kill or wipe, so DBM has to be
+running while Transcriptor records. Per boss, difficulty and ability the report
+`reports/calibration-<boss>-<newest log date>.md` lists:
+
+| Column | Meaning |
+|---|---|
+| Timed by | the combat log event used: cast start, else cast success, else summon, else aura applied |
+| First | first cast after the pull, as `min / median / max (pulls)`. For abilities of a later journal phase: after the last stage change DBM announced before the cast |
+| Interval | gaps between two casts of the same creature, all pulls pooled. Gaps with a stage change in them are left out |
+| First AC, Interval AC | the script's range from the journal data, for this difficulty |
+| Verdict | `ok`, `DIFFERS (first, interval)`, `check first` (a stage relative first cast is off), `not seen`, or empty when there is nothing to compare |
+
+An ability is found by its spell id and difficulty variants, or by its name
+when none of those ids was logged (the journal may name the debuff while the
+log shows the cast). Several events of one cast (three players hit, five adds
+summoned) count once. Creature spells that are not in the journal are listed
+in a second table; that is where missing journal entries and wrong spell ids
+show up.
+
+Tolerances: a first cast may leave the script range by 0.5 s; an interval may
+be 0.5 s shorter, and its median 1.5 s longer, because the server holds events
+back while the boss is casting. Stage relative first casts get 2 s.
+
+### Writing the values into the journal
+
+`--write` stores the measured values in `data/calibration/<raid>/<boss>.json`
+(difficulties that are not in the log keep their old values) and regenerates
+the journal data. `journal <raid>` merges those files from then on:
+
+```lua
+timer = {
+	first = { min = 20, max = 25 },                  -- AzerothCore
+	cd = { min = 40, max = 45 },
+	observed = {
+		["25N"] = {
+			pulls = 4,
+			first = { min = 21.3, median = 22.4, max = 24.8, n = 4 },
+			cd = { min = 40.9, median = 42.6, max = 45.2, n = 9 },
+		},
+	},
+}
+```
+
+The Timers tab of DBM-Journal shows them in the "Seen" column as
+`22.4 / 40.9-45.2 (calibrated)` for the difficulty they were measured on; they
+replace the values the addon measures itself. A first cast is only stored for
+the phase the ability is first listed in, and not at all when a later phase had
+no stage change to count from.
+
+Nothing changes the DBM modules automatically. A `DIFFERS` row is a reason to
+look at the script line again and, if the script really behaves differently
+from what the module assumes, to change the module by hand.
 
 ## Adding a raid
 

@@ -156,15 +156,22 @@ end
 
 -- "15.2 / 19.8-24.9 (6)": first cast, then shortest to longest gap and the number of gaps.
 function Observed:Format(bossKey, difficulty, ability)
-	-- Values written into the data by the calibration tool win over live ones.
+	-- Values written into the data by the calibration tool (per difficulty)
+	-- win over live ones.
 	local calibrated = ability.timer and ability.timer.observed
-	if calibrated then
+	calibrated = calibrated and calibrated[difficulty]
+	if calibrated and (calibrated.first or calibrated.cd) then
 		local parts = {}
 		if calibrated.first then
-			tinsert(parts, oneDecimal(calibrated.first.median or calibrated.first.min))
+			tinsert(parts, oneDecimal(calibrated.first.median))
 		end
 		if calibrated.cd then
-			tinsert(parts, oneDecimal(calibrated.cd.min) .. "-" .. oneDecimal(calibrated.cd.max))
+			local cd = calibrated.cd
+			if cd.max - cd.min < 0.05 then
+				tinsert(parts, oneDecimal(cd.min))
+			else
+				tinsert(parts, oneDecimal(cd.min) .. "-" .. oneDecimal(cd.max))
+			end
 		end
 		return table.concat(parts, " / ") .. " (" .. ns.L.OBSERVED_CALIBRATED .. ")"
 	end

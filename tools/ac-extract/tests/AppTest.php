@@ -6,6 +6,7 @@ namespace AcExtract\Tests;
 
 use AcExtract\App;
 use AcExtract\Tests\Support\DbcBuilder;
+use AcExtract\Tests\Support\TranscriptorLog as T;
 use AcExtract\Tests\Support\Workspace;
 use PHPUnit\Framework\TestCase;
 
@@ -276,6 +277,107 @@ final class AppTest extends TestCase
         self::assertNotFalse($end, "'$to' not found after '$from'");
 
         return substr($text, $start, $end - $start);
+    }
+
+    /** Two 25-player pulls of Festergut and one pull of a boss of another raid. */
+    private static function recordedFights(): string
+    {
+        return T::render([
+            T::name('2026-12-12', '20:00:00') => [
+                T::line(10, 'DBM_Pull', 'Festergut#0#false#100'),
+                T::cast(31, 'SPELL_CAST_START', 69278, 'Gas Spore'),
+                T::cast(37, 'SPELL_CAST_START', 69165, 'Inhale Blight'),
+                T::cast(71, 'SPELL_CAST_START', 69165, 'Inhale Blight'),
+                T::cast(73, 'SPELL_CAST_START', 69278, 'Gas Spore'),
+                T::cast(80, 'SPELL_CAST_SUCCESS', 69195, 'Pungent Blight'),
+                T::line(90, 'DBM_Wipe', 'Festergut'),
+            ],
+            T::name('2026-12-13', '21:30:00') => [
+                T::line(5, 'DBM_Pull', 'Festergut#0#false#100'),
+                T::cast(28, 'SPELL_CAST_START', 69278, 'Gas Spore'),
+                T::cast(20, 'SPELL_CAST_START', 69165, 'Inhale Blight'),
+                T::line(200, 'DBM_Kill', 'Festergut'),
+                T::line(400, 'DBM_Pull', 'Onyxia#0#false#100'),
+                T::line(500, 'DBM_Kill', 'Onyxia'),
+            ],
+        ]);
+    }
+
+    public function testCalibrateComparesRecordedFightsWithTheJournal(): void
+    {
+        $this->writeJournalText(self::festergutText());
+        self::assertSame(0, $this->runApp(['extract', 'mini']));
+        $log = $this->workspace->write('logs/Transcriptor.lua', self::recordedFights());
+
+        self::assertSame(0, $this->runApp(['calibrate', 'mini', "--log=$log"]), $this->read($this->stderr));
+        $out = $this->read($this->stdout);
+        self::assertStringContainsString('2 log(s), 3 pull(s)', $out);
+        self::assertMatchesRegularExpression('/festergut\s+2 pull\(s\) 25N\s+1 differ/', $out);
+        self::assertStringContainsString('1 pull(s) of encounters outside Mini Raid were skipped', $out);
+
+        $report = (string) file_get_contents($this->workspace->path('out/reports/calibration-festergut-2026-12-13.md'));
+        self::assertStringContainsString('| 1 | 2026-12-12 20:00:00 | 25N | wipe | 1:20 |  |', $report);
+        self::assertStringContainsString('| 2 | 2026-12-13 21:30:00 | 25N | kill | 3:15 |  |', $report);
+        self::assertStringContainsString('| Gas Spore | 69278 | cast start | 21 / 22 / 23 (2) | 20-25 | 42 (1) | 40-45 | ok | `boss_festergut.cpp:221` |', $report);
+        self::assertStringContainsString('| Inhale Blight | 69165 | cast start | 15 / 21 / 27 (2) | 25-30 | 34 (1) | 34 | DIFFERS (first) |', $report);
+        self::assertStringContainsString('| Berserk | 47008 |  |  | 300 |  |  | not seen |', $report);
+        self::assertStringNotContainsString('Malleable Goo', $report, 'heroic only');
+        self::assertStringContainsString('| 69195 | Pungent Blight | Festergut (36626) | cast success | 1 | 70 (1) |  |', $report);
+        self::assertStringNotContainsString('Secret', $report . $out, 'no character or realm name');
+
+        self::assertDirectoryDoesNotExist($this->workspace->path('out/data/calibration'), 'nothing is written without --write');
+        self::assertFileDoesNotExist($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
+    }
+
+    public function testCalibrateWriteStoresTheValuesInTheJournalData(): void
+    {
+        $this->writeJournalText(self::festergutText());
+        self::assertSame(0, $this->runApp(['extract', 'mini']));
+        $log = $this->workspace->write('logs/Transcriptor.lua', self::recordedFights());
+
+        self::assertSame(0, $this->runApp(['calibrate', 'mini', "--log=$log", '--write']), $this->read($this->stderr));
+        $data = json_decode((string) file_get_contents($this->workspace->path('out/data/calibration/mini/festergut.json')), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame(2, $data['difficulties']['25N']['pulls']);
+        self::assertSame(['2026-12-12', '2026-12-13'], $data['difficulties']['25N']['dates']);
+        self::assertSame(['min' => 21, 'median' => 22, 'max' => 23, 'n' => 2], $data['difficulties']['25N']['abilities']['69278']['first']);
+
+        $lua = (string) file_get_contents($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
+        $spore = self::between($lua, 'spellId = 69278', 'spellId = 69165');
+        self::assertStringContainsString('observed = {', $spore);
+        self::assertStringContainsString('["25N"] = {', $spore);
+        self::assertStringContainsString('pulls = 2', $spore);
+        self::assertStringContainsString('first = { min = 21, median = 22, max = 23, n = 2 }', $spore);
+        self::assertStringContainsString('cd = { min = 42, median = 42, max = 42, n = 1 }', $spore);
+        self::assertStringContainsString('first = { min = 20, max = 25 }', $spore, 'the script values stay');
+        self::assertStringNotContainsString('observed', self::between($lua, 'spellId = 47008', 'name = "Positioning"'), 'never seen: nothing added');
+
+        // A later "journal" run keeps the values; a boss filter that matches nothing reports it.
+        self::assertSame(0, $this->runApp(['journal', 'mini']));
+        self::assertStringContainsString('observed = {', (string) file_get_contents($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua')));
+        self::assertSame(0, $this->runApp(['calibrate', 'mini', "--log=$log", '--boss=nobody']));
+        self::assertStringContainsString('No recorded pull of a Mini Raid boss (nobody)', $this->read($this->stdout));
+    }
+
+    public function testCalibrateFindsTheNewestLogOfTheClientWithoutNamingTheAccount(): void
+    {
+        $w = $this->workspace;
+        $old = $w->write('wow/WTF/Account/SECRETACCOUNT/SavedVariables/Transcriptor.lua', "\nTranscriptDB = {\n}\n");
+        $new = $w->write('wow/WTF/Account/OTHERSECRET/SavedVariables/Transcriptor.lua', self::recordedFights());
+        touch($old, time() - 3600);
+        touch($new, time());
+
+        self::assertSame(0, $this->runApp(['calibrate', 'mini', '--wow=' . $w->path('wow')]), $this->read($this->stderr));
+        $out = $this->read($this->stdout);
+        self::assertStringContainsString('Read WTF/Account/<account>/SavedVariables/Transcriptor.lua (newest of 2 accounts)', $out);
+        self::assertStringContainsString('3 pull(s)', $out);
+        self::assertStringNotContainsString('SECRET', $out . $this->read($this->stderr));
+        self::assertStringContainsString('nothing to compare with', $this->read($this->stderr), 'no journal data: spells are only listed');
+        self::assertStringContainsString('No journal data for this boss', (string) file_get_contents($w->path('out/reports/calibration-festergut-2026-12-13.md')));
+
+        self::assertSame(1, $this->runApp(['calibrate', 'mini', '--wow=' . $w->path('nowhere')]));
+        self::assertStringContainsString('did you log out or /reload', $this->read($this->stderr));
+        self::assertSame(1, $this->runApp(['calibrate', 'mini', '--log=' . $w->path('nope.lua')]));
+        self::assertStringContainsString('No such file', $this->read($this->stderr));
     }
 
     public function testDiffWithoutExtractExplainsWhatToRun(): void

@@ -572,8 +572,16 @@ test("timers are measured from the combat log", function()
 	eq(seen.first.median, 13)
 
 	-- Calibrated values from the data file win.
-	local calibrated = { spellId = ability.spellId, timer = { observed = { first = { median = 11.5 }, cd = { min = 18, max = 21 } } } }
+	local calibrated = {
+		spellId = ability.spellId,
+		timer = { observed = { ["25N"] = { pulls = 3, first = { min = 11, median = 11.5, max = 12, n = 3 }, cd = { min = 18, median = 19, max = 21, n = 7 } } } },
+	}
 	eq(ns.Observed:Format("LordMarrowgar", "25N", calibrated), "11.5 / 18.0-21.0 (calibrated)")
+	-- ... only for the difficulty they were measured on; elsewhere the live values stay.
+	eq(ns.Observed:Format("LordMarrowgar", "10N", calibrated), nil)
+	calibrated.timer.observed["25N"].cd = { min = 20, median = 20, max = 20.02, n = 2 }
+	calibrated.timer.observed["25N"].first = nil
+	eq(ns.Observed:Format("LordMarrowgar", "25N", calibrated), "20.0 (calibrated)")
 
 	-- The timers tab shows them and can forget them.
 	ns.db.main.tab = "timers"

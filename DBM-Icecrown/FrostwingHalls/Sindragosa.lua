@@ -11,12 +11,12 @@ mod:SetMinSyncRevision(20241203000000)
 mod:RegisterCombat("combat")
 
 mod:RegisterEventsInCombat(
-	"SPELL_CAST_START 69649 71056 71057 71058 73061 73062 73063 73064 71077",
+	"SPELL_CAST_START 69649 71056 71057 71058 73061 73062 73063 73064 71077 69712 69846",
 	"SPELL_CAST_SUCCESS 70117 69762",
 	"SPELL_AURA_APPLIED 70126 69762 70106 69766 70127 72528 72529 72530",
 	"SPELL_AURA_APPLIED_DOSE 70106 69766 70127 72528 72529 72530",
 	"SPELL_AURA_REMOVED 69762 70157 70106 69766 70127 72528 72529 72530",
-	"UNIT_HEALTH boss1",
+	"UNIT_HEALTH boss1 target focus mouseover", -- AC sends no boss frame for Sindragosa, so boss1 never exists
 	"CHAT_MSG_MONSTER_YELL"
 )
 
@@ -39,6 +39,7 @@ local warnChilledtotheBone		= mod:NewCountAnnounce(70106, 2, nil, false)
 local warnFrostBeacon			= mod:NewTargetNoFilterAnnounce(70126, 4)
 local warnFrostBreath			= mod:NewSpellAnnounce(69649, 2, nil, "Tank|Healer")
 local warnUnchainedMagic		= mod:NewTargetAnnounce(69762, 2, nil, "SpellCaster", 2)
+local warnFrostBomb				= mod:NewCountAnnounce(69846, 3)
 
 local specWarnUnchainedMagic	= mod:NewSpecialWarningYou(69762, nil, nil, nil, 1, 2)
 local specWarnFrostBeacon		= mod:NewSpecialWarningMoveAway(70126, nil, nil, nil, 3, 2)
@@ -58,6 +59,7 @@ local timerUnchainedMagic		= mod:NewVarTimer("v30-35", 69762, nil, nil, nil, 3) 
 local timerInstability			= mod:NewBuffFadesTimer(5, 69766, nil, nil, nil, 5)
 local timerChilledtotheBone		= mod:NewBuffFadesTimer(8, 70106, nil, nil, nil, 5)
 local timerTailSmash			= mod:NewVarTimer("v22-27", 71077, nil, nil, nil, 2, nil, nil, true) -- AC: 22-27s. Added "keep" arg.
+local timerNextFrostBomb		= mod:NewNextCountTimer(6, 69846, nil, nil, nil, 3) -- AC: boss_sindragosa.cpp:622
 
 local soundUnchainedMagic		= mod:NewSoundYou(69762, nil, "SpellCaster")
 
@@ -85,6 +87,7 @@ mod.vb.warned_P2 = false
 mod.vb.warnedfailed = false
 mod.vb.unchainedIcons = 1
 mod.vb.beaconP2Count = 1
+mod.vb.bombCount = 0
 local playerUnchained = false
 local playerBeaconed = false
 
@@ -185,6 +188,7 @@ local function landingPhaseWorkaround(self, timeOffset)
 	DBM:Debug("UNIT_TARGET boss1 didn't fire. Landing Phase scheduled")
 	self:SetStage(1)
 	timerUnchainedMagic:Start(("v%s-%s"):format(12-timeOffset, 17-timeOffset))
+	timerNextFrostBreath:Start(("v%s-%s"):format(7-timeOffset, 10-timeOffset)) -- AC: boss_sindragosa.cpp:631
 	timerTailSmash:Start(19-timeOffset)
 	timerNextBlisteringCold:Start(("v%s-%s"):format(35-timeOffset, 40-timeOffset))
 	self:UnregisterShortTermEvents()
@@ -205,15 +209,17 @@ function mod:OnCombatStart(delay)
 	self:SetStage(1)
 	berserkTimer:Start(-delay)
 	timerNextAirphase:Start(50-delay)
-	timerNextBlisteringCold:Start(31.6-delay) -- ~10s variance [31.6-40] (10H Lordaeron 2022/10/02 || 25H Lordaeron 2022/10/02) - 37.5; 34.9 || 31.6; 36.4; 34.9; 34.9
+	timerNextBlisteringCold:Start(33.5-delay) -- AC: boss_sindragosa.cpp:333 (fixed). Was 31.6.
+	timerNextFrostBreath:Start(("v%s-%s"):format(8-delay, 12-delay)) -- AC: boss_sindragosa.cpp:331
 	timerTailSmash:Start(20-delay) -- (25H Lordaeron 2022/07/09 || 10N Icecrown 2022/08/22 || 10N Icecrown 2022/08/25 || 10H Lordaeron 2022/10/02 || 25H Lordaeron 2022/10/02) - 20.0 || 20.0 || 20.0 || 20.0; 20.0 || 20.0; 19.9; 20.0; 20.0
-	timerUnchainedMagic:Start(10-delay) -- (25H Lordaeron 2022/07/09 || 10N Icecrown 2022/08/22 || 10N Icecrown 2022/08/25) - 10.1 || 10.1 || 10.0
+	timerUnchainedMagic:Start(("v%s-%s"):format(9-delay, 14-delay)) -- AC: boss_sindragosa.cpp:332. Was 10.
 	self.vb.warned_P2 = false
 	self.vb.warnedfailed = false
 	table.wipe(beaconTargets)
 	table.wipe(unchainedTargets)
 	self.vb.unchainedIcons = 1
 	self.vb.beaconP2Count = 1
+	self.vb.bombCount = 0
 	playerUnchained = false
 	playerBeaconed = false
 end
@@ -231,6 +237,16 @@ function mod:SPELL_CAST_START(args)
 		timerNextFrostBreath:Start()
 	elseif args.spellId == 71077 then
 		timerTailSmash:Start()
+	elseif args.spellId == 69712 then -- Ice Tomb: cast on arrival at the air position, beacons follow
+		-- TODO verify in game that both air phase casts (69712, 69846) show up in the combat log
+		self.vb.bombCount = 0
+		timerNextFrostBomb:Start(7, 1) -- AC: boss_sindragosa.cpp:426
+	elseif args.spellId == 69846 then -- Frost Bomb, four per air phase
+		self.vb.bombCount = self.vb.bombCount + 1
+		warnFrostBomb:Show(self.vb.bombCount)
+		if self.vb.bombCount < 4 then -- AC: boss_sindragosa.cpp:619
+			timerNextFrostBomb:Start(nil, self.vb.bombCount + 1)
+		end
 	end
 end
 
@@ -240,7 +256,11 @@ function mod:SPELL_CAST_SUCCESS(args)
 		specWarnBlisteringCold:Show()
 		specWarnBlisteringCold:Play("runout")
 		timerBlisteringCold:Start()
-		timerNextBlisteringCold:Start()
+		if self:GetStage(2) then
+			-- AC: boss_sindragosa.cpp:558. The next Icy Grip is only scheduled in the last phase (65-70s after
+			-- Blistering Cold, which follows the grip by 1s, :549). Before that the landing sets it (:633).
+			timerNextBlisteringCold:Start("v66-71")
+		end
 
 		if self.Options.RangeFrame then
 			DBM.RangeCheck:SetBossRange(25, self:GetBossUnitByCreatureId(36853))
@@ -398,7 +418,7 @@ end
 
 function mod:UNIT_TARGET(uId)
 	-- Attempt to catch when she lands by checking for Sindragosa's target being a raid member
-	if UnitExists(uId.."target") then
+	if self:GetUnitCreatureId(uId) == 36853 and UnitExists(uId.."target") then
 		self:SendSync("SindragosaLanded") -- Sync landing with raid since UNIT_TARGET:boss1 event requires Sindragosa to be target/focus, which not all members do
 	end
 end
@@ -411,6 +431,7 @@ function mod:CHAT_MSG_MONSTER_YELL(msg)
 		self:SetStage(1.5)
 		warnAirphase:Show()
 		timerNextFrostBreath:Cancel()
+		timerNextFrostBomb:Cancel()
 		timerUnchainedMagic:Cancel()
 		timerNextBlisteringCold:Cancel()
 		timerTailSmash:Cancel()
@@ -419,7 +440,7 @@ function mod:CHAT_MSG_MONSTER_YELL(msg)
 		warnGroundphaseSoon:Schedule(37.5)
 		self:Schedule(45.2, landingPhaseWorkaround, self, 1) -- giving a 0.2s cushion from 45s (max I have on logs is 45.1s). 1s comes from 45.2-44.2s from ground timer
 		self:RegisterShortTermEvents(
-			"UNIT_TARGET boss1"
+			"UNIT_TARGET boss1 target focus" -- AC sends no boss frame for Sindragosa
 		)
 	elseif (msg == L.YellPhase2 or msg:find(L.YellPhase2)) or (msg == L.YellPhase2Dem or msg:find(L.YellPhase2Dem)) then
 		self:SetStage(2)
@@ -443,6 +464,7 @@ function mod:OnSync(msg)
 		self:Unschedule(landingPhaseWorkaround)
 		self:SetStage(1)
 		timerUnchainedMagic:Start("v12-17") -- AC: 12-17s after landing
+		timerNextFrostBreath:Start("v7-10") -- AC: boss_sindragosa.cpp:631
 		timerTailSmash:Start(19) -- ~5s variance [19-23.8]? (10N Icecrown 2022/08/25 || 10H Lordaeron 2022/10/02 || 25H Lordaeron 2022/10/02) - 19.0 || 21.4; 21.9 || 21.4; 23.8, 22.6; 22.2
 		timerNextBlisteringCold:Start("v35-40") -- AC: Icy Grip 35-40s after landing
 		self:UnregisterShortTermEvents()

@@ -13,7 +13,7 @@ mod:RegisterCombat("combat")
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 71340 71510 70838 70877 71474 70867 70879 71473 71525 71530 71531 71532 71533 70923 71772",
 	"SPELL_AURA_REMOVED 71340 71510 70838 70877 71474",
-	"SPELL_CAST_SUCCESS 73070 71818 71819 71820 71821",
+	"SPELL_CAST_SUCCESS 73070 71818 71819 71820 71821 71623 71624 71625 71626",
 	"SPELL_DAMAGE 71726 71727 71728 71729 71277 72638 72639 72640 72637",
 	"SPELL_MISSED 71726 71727 71728 71729 71277 72638 72639 72640 72637",
 	-- "SPELL_PERIODIC_DAMAGE",
@@ -47,7 +47,8 @@ local specWarnGTFO					= mod:NewSpecialWarningGTFO(71266, nil, nil, nil, 1, 8)
 local timerNextInciteTerror			= mod:NewNextTimer(100, 73070, nil, nil, nil, 6)
 local timerFirstBite				= mod:NewNextTimer(15, 70946, nil, "Dps", nil, 5)
 local timerNextPactDarkfallen		= mod:NewNextTimer(30, 71340, nil, nil, nil, 3)
-local timerNextSwarmingShadows		= mod:NewNextTimer(30.5, 71266, nil, nil, nil, 3)
+local timerNextSwarmingShadows		= mod:NewNextTimer(30, 71266, nil, nil, nil, 3) -- AC: boss_blood_queen_lana_thel.cpp:474. Was 30.5.
+local timerDeliriousSlashCD			= mod:NewVarTimer("v20-24", 71623, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON) -- AC: boss_blood_queen_lana_thel.cpp:427
 local timerInciteTerror				= mod:NewBuffActiveTimer(4, 73070)
 local timerBloodBolt				= mod:NewBuffActiveTimer(6, 71772, nil, nil, nil, 2, nil, DBM_COMMON_L.HEALER_ICON)
 local timerBloodBoltCD				= mod:NewVarTimer("v10-15", 71818, nil, false, nil, 2)
@@ -81,9 +82,11 @@ function mod:OnCombatStart(delay)
 	timerNextPactDarkfallen:Start(20-delay) -- AC: 20s
 	warnPactDarkfallenSoon:Schedule(15-delay)
 	warnPactDarkfallenSoon:ScheduleVoice(15-delay, "linesoon")
-	timerNextSwarmingShadows:Start(-delay)
-	warnSwarmingShadowsSoon:Schedule(25.5-delay)
-	warnSwarmingShadowsSoon:ScheduleVoice(25.5-delay, "flamessoon")
+	timerNextSwarmingShadows:Start(-delay) -- AC: boss_blood_queen_lana_thel.cpp:220
+	timerBloodBoltCD:Start(("v%s-%s"):format(15-delay, 25-delay)) -- AC: boss_blood_queen_lana_thel.cpp:221
+	timerDeliriousSlashCD:Start(("v%s-%s"):format(10-delay, 12-delay)) -- AC: boss_blood_queen_lana_thel.cpp:218
+	warnSwarmingShadowsSoon:Schedule(25-delay)
+	warnSwarmingShadowsSoon:ScheduleVoice(25-delay, "flamessoon")
 	table.wipe(pactTargets)
 	self.vb.pactIcons = 1
 	if self.Options.RangeFrame then
@@ -192,9 +195,9 @@ function mod:SPELL_CAST_SUCCESS(args)
 	if args.spellId == 73070 then				--Incite Terror (fear before air phase)
 		warnInciteTerror:Show()
 		timerInciteTerror:Start()
-		timerNextSwarmingShadows:Restart()--This resets the swarming shadows timer
-		warnSwarmingShadowsSoon:Schedule(25.5)
-		warnSwarmingShadowsSoon:ScheduleVoice(25.5, "flamessoon")
+		timerNextSwarmingShadows:Restart()--This resets the swarming shadows timer. TODO verify: AC schedules it 20s after she has landed (boss_blood_queen_lana_thel.cpp:321), which should be later than 30s after this cast.
+		warnSwarmingShadowsSoon:Schedule(25)
+		warnSwarmingShadowsSoon:ScheduleVoice(25, "flamessoon")
 		timerNextPactDarkfallen:Restart(25)--and the Pact timer also reset -5 seconds
 		warnPactDarkfallenSoon:Schedule(20)
 		warnPactDarkfallenSoon:ScheduleVoice(20, "linesoon")
@@ -209,6 +212,8 @@ function mod:SPELL_CAST_SUCCESS(args)
 		end
 	elseif args:IsSpellID(71818, 71819, 71820, 71821) and self:AntiSpam(5, 2) then -- Twilight Bloodbolt
 		timerBloodBoltCD:Start()
+	elseif args:IsSpellID(71623, 71624, 71625, 71626) then -- Delirious Slash
+		timerDeliriousSlashCD:Start()
 	end
 end
 
@@ -234,8 +239,8 @@ function mod:CHAT_MSG_RAID_BOSS_EMOTE(msg, _, _, _, target)
 	if msg:match(L.SwarmingShadows) and target then
 		target = DBM:GetUnitFullName(target)
 		timerNextSwarmingShadows:Start()
-		warnSwarmingShadowsSoon:Schedule(25.5)
-		warnSwarmingShadowsSoon:ScheduleVoice(25.5, "flamessoon")
+		warnSwarmingShadowsSoon:Schedule(25)
+		warnSwarmingShadowsSoon:ScheduleVoice(25, "flamessoon")
 		if target == UnitName("player") then
 			specWarnSwarmingShadows:Show()
 			specWarnSwarmingShadows:Play("runout")

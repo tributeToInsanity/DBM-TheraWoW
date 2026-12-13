@@ -93,7 +93,7 @@ final class AppTest extends TestCase
         self::assertSame('Fun time!', $aggro['texts'][0]['text'], 'creature_text from an update file');
 
         $report = (string) file_get_contents($this->workspace->path('out/reports/timer-diff-mini.md'));
-        self::assertStringContainsString('| 1 | Festergut | 1 | 3 | 2 | 1 | 0 | 0 |', $report);
+        self::assertStringContainsString('| 1 | Festergut | 1 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |', $report);
 
         $lua = (string) file_get_contents($this->workspace->path('out/data/generated/MiniRaid.lua'));
         self::assertStringContainsString('DBMJ_Data["MiniRaid"] = {', $lua);

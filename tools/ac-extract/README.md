@@ -114,6 +114,40 @@ The report is a mechanical baseline. Delays set from phase changes ("AC
 other") are listed but not judged; `docs/RECON.md` section 4 has the manual
 analysis.
 
+### Triage
+
+"DBM missing" only means that no interval timer refers to the spell of an
+event. Often that is fine: DBM follows the ability through a timer keyed on
+another spell or in another module, or it is a filler cast, roleplay or an
+internal step that should not have a bar. A boss entry of the raid config
+records such a decision once, with the reason:
+
+```php
+'triage' => [
+    'EVENT_ICY_GRIP' => ['tracked', 'timerNextBlisteringCold counts down to the grip.'],
+    'EVENT_CLEAVE' => ['none', 'Filler cast.'],
+    'npc_tirion_fordringAI::*' => ['none', 'Roleplay.'],
+    'EVENT_KINETIC_BOMB' => ['note', 'Not a real mismatch: ...'],
+],
+'unparsed' => [
+    'WalkTimeTo(' => 'Outro movement; not a gameplay timer.',
+],
+```
+
+- A key is `<class>::<EVENT>`, `<EVENT>`, `<class>::*` or `*` (every row of
+  the boss); the most specific one wins.
+- `tracked` and `none` replace the verdict "DBM missing" with `tracked` and
+  `no timer`. They never touch a row that has a timer.
+- `note` adds the reason to the row and leaves the verdict alone. Use it for
+  a MISMATCH that is an artefact of the comparison.
+- `unparsed` matches part of the raw source text of an "Unparsed" entry and
+  prints the reason below it as "Looked at".
+
+The summary then counts under "DBM missing" and "unparsed" only what nobody
+has looked at. An entry that no longer classifies anything, because the event
+is gone or DBM has a timer for it now, is listed under "Stale triage entries"
+so it does not hide a later change.
+
 ### Changes against upstream
 
 After the summary the report lists every timer value in the raid's DBM folder
@@ -291,7 +325,8 @@ from what the module assumes, to change the module by hand.
 Create `config/raids/<key>.php` (see `icc.php` for the keys). Each boss needs
 its script files, creature id and DBM module path. `main` lists the AI classes
 that make up the encounter; without it, every AI class registered for the
-boss's creature id is used. `journal` is the DBM mod name of the boss, `zone`
+boss's creature id is used. `triage` and `unparsed` are optional, see
+"Triage". `journal` is the DBM mod name of the boss, `zone`
 the zone name the client reports inside the raid, and `order` sorts the raids
 in the journal (highest first).
 

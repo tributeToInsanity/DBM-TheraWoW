@@ -22,11 +22,22 @@ use AcExtract\Dbm\ModuleParser;
  *   DBM missing  AC casts the spell on a timer, DBM has no interval timer for it
  *   DBM only     DBM has an interval timer, AC has no scheduled event for the spell
  *   n/a          found on both sides, but no value could be compared
+ *
+ * "DBM missing" is what the comparison finds on its own. A boss entry of the
+ * raid config can classify such rows by hand (key `triage`), which turns the
+ * verdict into one of:
+ *   tracked      DBM follows the ability through another timer or event
+ *   no timer     deliberately without a timer (filler casts, roleplay, internal steps)
+ * and leaves "DBM missing" for the rows nobody has looked at yet. See
+ * README.md, "Triage".
  */
 final class TimerDiff
 {
     /** Seconds two values may differ and still count as equal. */
     public const TOLERANCE = 0.5;
+
+    /** Triage kinds that replace the verdict "DBM missing", and the verdict they set. */
+    private const TRIAGE_VERDICTS = ['tracked' => 'tracked', 'none' => 'no timer'];
 
     public function __construct(private readonly SpellDb $spells)
     {
@@ -46,8 +57,8 @@ final class TimerDiff
         foreach ($raid['bosses'] as $boss) {
             $extract = $extracts[$boss['key']];
             $commit ??= $extract['source']['commit'] ?? null;
-            $result = $this->compare($extract, $modules[$boss['key']] ?? null);
-            $summary[] = [$boss, $result['counts'], count($extract['unparsed'])];
+            $result = $this->compare($extract, $modules[$boss['key']] ?? null, $boss['triage'] ?? [], $boss['unparsed'] ?? []);
+            $summary[] = [$boss, $result['counts'], count(array_filter($result['unparsed'], static fn (array $u): bool => $u['note'] === null))];
             $sections[] = $this->renderBoss($boss, $extract, $modules[$boss['key']] ?? null, $result);
         }
 
@@ -59,20 +70,23 @@ final class TimerDiff
         $out .= '- Values are compared with a tolerance of ' . self::TOLERANCE . " s. A `CD` timer that shows the lower end of an AC range counts as a match.\n";
         $out .= "- \"AC first\" is the delay from pull (scheduled in `Reset`/`JustEngagedWith`). \"AC repeat\" is the delay the event re-arms itself with.\n";
         $out .= "- \"AC other\" lists delays set from elsewhere (phase changes, other events). They are not compared automatically.\n";
-        $out .= "- Retry delays (target not found, boss busy) are left out of the comparison and marked `retry`.\n\n";
+        $out .= "- Retry delays (target not found, boss busy) are left out of the comparison and marked `retry`.\n";
+        $out .= "- `tracked` and `no timer` are rows without a DBM timer that were classified by hand in `tools/ac-extract/config/raids/{$raid['key']}.php`; the reason is in the notes. `DBM missing` and `unparsed` count what is still open.\n\n";
 
         $out .= "## Summary\n\n";
-        $out .= "| # | Boss | match | MISMATCH | DBM missing | DBM only | n/a | unparsed |\n|---|---|---|---|---|---|---|---|\n";
-        $total = ['match' => 0, 'MISMATCH' => 0, 'DBM missing' => 0, 'DBM only' => 0, 'n/a' => 0];
+        $out .= "| # | Boss | match | MISMATCH | DBM missing | tracked | no timer | DBM only | n/a | unparsed |\n|---|---|---|---|---|---|---|---|---|---|\n";
+        $total = ['match' => 0, 'MISMATCH' => 0, 'DBM missing' => 0, 'tracked' => 0, 'no timer' => 0, 'DBM only' => 0, 'n/a' => 0];
         $totalUnparsed = 0;
         foreach ($summary as [$boss, $counts, $unparsed]) {
             $out .= sprintf(
-                "| %d | %s | %d | %d | %d | %d | %d | %d |\n",
+                "| %d | %s | %d | %d | %d | %d | %d | %d | %d | %d |\n",
                 $boss['order'],
                 $boss['name'],
                 $counts['match'],
                 $counts['MISMATCH'],
                 $counts['DBM missing'],
+                $counts['tracked'],
+                $counts['no timer'],
                 $counts['DBM only'],
                 $counts['n/a'],
                 $unparsed
@@ -83,10 +97,12 @@ final class TimerDiff
             $totalUnparsed += $unparsed;
         }
         $out .= sprintf(
-            "| | **Total** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |\n\n",
+            "| | **Total** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** | **%d** |\n\n",
             $total['match'],
             $total['MISMATCH'],
             $total['DBM missing'],
+            $total['tracked'],
+            $total['no timer'],
             $total['DBM only'],
             $total['n/a'],
             $totalUnparsed
@@ -97,9 +113,12 @@ final class TimerDiff
 
     /**
      * @param array<string,mixed> $extract
-     * @return array{rows:list<array<string,mixed>>,dbmOnly:list<array<string,mixed>>,durations:list<array<string,mixed>>,counts:array<string,int>}
+     * @param array<string,array{0:string,1:string}> $triage "<class>::<EVENT>", "<EVENT>", "<class>::*" or "*" => [kind, reason];
+     *        kind is "tracked", "none" (both replace "DBM missing") or "note" (adds the reason to any verdict)
+     * @param array<string,string> $unparsedNotes part of the raw source text of an unparsed entry => what a manual look found
+     * @return array{rows:list<array<string,mixed>>,dbmOnly:list<array<string,mixed>>,durations:list<array<string,mixed>>,counts:array<string,int>,unparsed:list<array<string,mixed>>,stale:list<string>}
      */
-    public function compare(array $extract, ?ModuleParser $module): array
+    public function compare(array $extract, ?ModuleParser $module, array $triage = [], array $unparsedNotes = []): array
     {
         $timers = $module !== null ? $module->timers : [];
         $spellNames = [];
@@ -164,14 +183,69 @@ final class TimerDiff
             }
         }
 
-        $counts = ['match' => 0, 'MISMATCH' => 0, 'DBM missing' => 0, 'DBM only' => count($dbmOnly), 'n/a' => 0];
+        $used = [];
+        foreach ($rows as $i => $row) {
+            $key = self::triageKey($row['event'], $triage);
+            if ($key === null) {
+                continue;
+            }
+            [$kind, $reason] = $triage[$key];
+            if ($kind === 'note') {
+                $rows[$i]['notes'][] = $reason;
+                $used[$key] = true;
+            } elseif (!isset(self::TRIAGE_VERDICTS[$kind])) {
+                throw new \InvalidArgumentException("Unknown triage kind \"$kind\" for $key");
+            } elseif ($row['verdict'] === 'DBM missing') {
+                $rows[$i]['verdict'] = self::TRIAGE_VERDICTS[$kind];
+                array_unshift($rows[$i]['notes'], $reason);
+                $used[$key] = true;
+            }
+        }
+
+        $unparsed = [];
+        foreach ($extract['unparsed'] as $entry) {
+            $note = null;
+            foreach ($unparsedNotes as $needle => $text) {
+                if (str_contains($entry['raw'], (string) $needle)) {
+                    $note = $text;
+                    $used["unparsed: $needle"] = true;
+                    break;
+                }
+            }
+            $unparsed[] = $entry + ['note' => $note];
+        }
+
+        // Entries that no longer classify anything: the event is gone, or DBM has a timer for it by now.
+        $stale = array_values(array_filter(
+            [...array_keys($triage), ...array_map(static fn (int|string $n): string => "unparsed: $n", array_keys($unparsedNotes))],
+            static fn (string $key): bool => !isset($used[$key])
+        ));
+
+        $counts = ['match' => 0, 'MISMATCH' => 0, 'DBM missing' => 0, 'tracked' => 0, 'no timer' => 0, 'DBM only' => count($dbmOnly), 'n/a' => 0];
         foreach ($rows as $row) {
             if ($row['event']['main']) {
                 $counts[$row['verdict']]++;
             }
         }
 
-        return ['rows' => $rows, 'dbmOnly' => $dbmOnly, 'durations' => $durations, 'counts' => $counts];
+        return ['rows' => $rows, 'dbmOnly' => $dbmOnly, 'durations' => $durations, 'counts' => $counts, 'unparsed' => $unparsed, 'stale' => $stale];
+    }
+
+    /**
+     * The triage entry for an event: the most specific key wins.
+     *
+     * @param array<string,mixed> $event
+     * @param array<string,array{0:string,1:string}> $triage
+     */
+    private static function triageKey(array $event, array $triage): ?string
+    {
+        foreach (["{$event['class']}::{$event['event']}", (string) $event['event'], "{$event['class']}::*", '*'] as $key) {
+            if (isset($triage[$key])) {
+                return $key;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -635,7 +709,7 @@ final class TimerDiff
     /**
      * @param array<string,mixed> $boss
      * @param array<string,mixed> $extract
-     * @param array{rows:list<array<string,mixed>>,dbmOnly:list<array<string,mixed>>,durations:list<array<string,mixed>>,counts:array<string,int>} $result
+     * @param array{rows:list<array<string,mixed>>,dbmOnly:list<array<string,mixed>>,durations:list<array<string,mixed>>,counts:array<string,int>,unparsed:list<array<string,mixed>>,stale:list<string>} $result
      */
     private function renderBoss(array $boss, array $extract, ?ModuleParser $module, array $result): string
     {
@@ -744,10 +818,21 @@ final class TimerDiff
             $out .= "\n";
         }
 
-        if ($extract['unparsed']) {
-            $out .= "### Unparsed\n\nRecognised but not evaluated. These need a manual look.\n\n";
-            foreach ($extract['unparsed'] as $u) {
+        if ($result['unparsed']) {
+            $out .= "### Unparsed\n\nRecognised but not evaluated. Entries without a \"Looked at\" line still need a manual look.\n\n";
+            foreach ($result['unparsed'] as $u) {
                 $out .= sprintf("- `%s:%d` %s: %s — `%s`\n", $u['file'], $u['line'], $u['kind'], $u['reason'], self::cell($u['raw']));
+                if ($u['note'] !== null) {
+                    $out .= '  - Looked at: ' . self::cell($u['note']) . "\n";
+                }
+            }
+            $out .= "\n";
+        }
+
+        if ($result['stale']) {
+            $out .= "### Stale triage entries\n\nThese entries of the raid config no longer classify anything (the event is gone, or DBM has a timer for it now). Remove or update them.\n\n";
+            foreach ($result['stale'] as $key) {
+                $out .= "- `$key`\n";
             }
             $out .= "\n";
         }

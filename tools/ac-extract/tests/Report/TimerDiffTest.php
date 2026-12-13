@@ -124,7 +124,97 @@ final class TimerDiffTest extends TestCase
         self::assertTrue($durations['timerVileGas']['dbc']['ok']);
         self::assertEquals(6.0, $durations['timerVileGas']['dbc']['value']);
         self::assertNull($durations['timerPungentCast']['dbc'], 'no fixed value to check');
-        self::assertSame(['match' => 1, 'MISMATCH' => 3, 'DBM missing' => 2, 'DBM only' => 1, 'n/a' => 0], $result['counts']);
+        self::assertSame(['match' => 1, 'MISMATCH' => 3, 'DBM missing' => 2, 'tracked' => 0, 'no timer' => 0, 'DBM only' => 1, 'n/a' => 0], $result['counts']);
+        self::assertSame([], $result['stale']);
+    }
+
+    public function testTriageReplacesTheMissingVerdict(): void
+    {
+        $result = self::$diff->compare(self::$extract, self::$module, [
+            'EVENT_VILE_GAS' => ['tracked', 'Announced on cast.'],
+            'boss_festergutAI::*' => ['none', 'Filler.'],
+        ]);
+        $rows = [];
+        foreach ($result['rows'] as $row) {
+            $rows[$row['event']['event'] . '/' . ($row['timer']['var'] ?? '-')] = $row;
+        }
+
+        // The event key beats the class wildcard; the reason leads the notes.
+        self::assertSame('tracked', $rows['EVENT_VILE_GAS/-']['verdict']);
+        self::assertSame('Announced on cast.', $rows['EVENT_VILE_GAS/-']['notes'][0]);
+        self::assertContains('DBM warns only: warnVileGas', $rows['EVENT_VILE_GAS/-']['notes']);
+        self::assertSame('no timer', $rows['EVENT_FESTERGUT_GOO/-']['verdict']);
+        // Rows that have a timer keep their verdict.
+        self::assertSame('MISMATCH', $rows['EVENT_GASTRIC_BLOAT/timerGastricBloatCD']['verdict']);
+        self::assertNotContains('Filler.', $rows['EVENT_GASTRIC_BLOAT/timerGastricBloatCD']['notes']);
+        self::assertSame(['match' => 1, 'MISMATCH' => 3, 'DBM missing' => 0, 'tracked' => 1, 'no timer' => 1, 'DBM only' => 1, 'n/a' => 0], $result['counts']);
+        self::assertSame([], $result['stale']);
+    }
+
+    public function testTriageNoteKeepsTheVerdict(): void
+    {
+        $result = self::$diff->compare(self::$extract, self::$module, ['boss_festergutAI::EVENT_GASTRIC_BLOAT' => ['note', 'Not a real mismatch.']]);
+        $row = array_values(array_filter($result['rows'], static fn (array $r): bool => $r['event']['event'] === 'EVENT_GASTRIC_BLOAT'))[0];
+
+        self::assertSame('MISMATCH', $row['verdict']);
+        self::assertContains('Not a real mismatch.', $row['notes']);
+        self::assertSame(3, $result['counts']['MISMATCH']);
+    }
+
+    public function testCatchAllTriageKey(): void
+    {
+        $result = self::$diff->compare(self::$extract, self::$module, ['*' => ['none', 'Rotation.'], 'EVENT_VILE_GAS' => ['tracked', 'Announced.']]);
+
+        self::assertSame(0, $result['counts']['DBM missing']);
+        self::assertSame(1, $result['counts']['tracked']);
+        self::assertSame(1, $result['counts']['no timer']);
+    }
+
+    public function testStaleTriageEntriesAreReported(): void
+    {
+        $result = self::$diff->compare(
+            self::$extract,
+            self::$module,
+            [
+                'EVENT_NO_LONGER_THERE' => ['none', 'Gone.'],
+                // DBM has a timer for it, so there is nothing left to classify.
+                'EVENT_GASTRIC_BLOAT' => ['tracked', 'Outdated.'],
+            ],
+            ['CalcCastTime()' => 'Looked at.']
+        );
+
+        self::assertSame(['EVENT_NO_LONGER_THERE', 'EVENT_GASTRIC_BLOAT', 'unparsed: CalcCastTime()'], $result['stale']);
+
+        $boss = self::$raid['bosses'][0] + ['triage' => ['EVENT_NO_LONGER_THERE' => ['none', 'Gone.']]];
+        $report = self::$diff->render(['bosses' => [$boss]] + self::$raid, ['festergut' => self::$extract], ['festergut' => self::$module]);
+        self::assertStringContainsString("### Stale triage entries", $report);
+        self::assertStringContainsString("- `EVENT_NO_LONGER_THERE`\n", $report);
+    }
+
+    public function testUnknownTriageKindIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        self::$diff->compare(self::$extract, self::$module, ['EVENT_VILE_GAS' => ['ignore', 'Typo.']]);
+    }
+
+    public function testUnparsedEntriesCanCarryTheResultOfAManualLook(): void
+    {
+        $extract = self::$extract;
+        $extract['unparsed'] = [
+            ['file' => 'boss_festergut.cpp', 'line' => 10, 'kind' => 'schedule', 'reason' => 'runtime value: WalkTimeTo(a, b)', 'raw' => 'events.ScheduleEvent(EVENT_X, WalkTimeTo(a, b))'],
+            ['file' => 'boss_festergut.cpp', 'line' => 20, 'kind' => 'schedule', 'reason' => 'runtime value: timer', 'raw' => 'events.ScheduleEvent(EVENT_Y, timer)'],
+        ];
+        $notes = ['WalkTimeTo(' => 'Outro movement.'];
+
+        $result = self::$diff->compare($extract, self::$module, [], $notes);
+        self::assertSame(['Outro movement.', null], array_column($result['unparsed'], 'note'));
+        self::assertSame([], $result['stale']);
+
+        $boss = self::$raid['bosses'][0] + ['unparsed' => $notes];
+        $report = self::$diff->render(['bosses' => [$boss]] + self::$raid, ['festergut' => $extract], ['festergut' => self::$module]);
+        self::assertStringContainsString("WalkTimeTo(a, b))`\n  - Looked at: Outro movement.\n", $report);
+        // Only the entry nobody looked at counts as open.
+        self::assertStringContainsString('| 5 | Festergut | 1 | 3 | 2 | 0 | 0 | 1 | 0 | 1 |', $report);
     }
 
     public function testMissingModule(): void
@@ -140,7 +230,7 @@ final class TimerDiffTest extends TestCase
         $report = self::$diff->render(self::$raid, ['festergut' => self::$extract], ['festergut' => self::$module]);
 
         self::assertStringContainsString('# Timer diff: Mini Raid (AzerothCore vs DBM)', $report);
-        self::assertStringContainsString('| 5 | Festergut | 1 | 3 | 2 | 1 | 0 | 0 |', $report);
+        self::assertStringContainsString('| 5 | Festergut | 1 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |', $report);
         self::assertStringContainsString('## 5. Festergut (npc 36626)', $report);
         self::assertStringContainsString('| `EVENT_GASTRIC_BLOAT` | Gastric Bloat (72219) | 12.5–15 (L127) | 15–17.5 (L240) |', $report);
         self::assertStringContainsString('15–20 [10H/25H] (L129)', $report);

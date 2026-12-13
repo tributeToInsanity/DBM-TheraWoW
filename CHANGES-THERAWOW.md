@@ -41,7 +41,8 @@ What changed besides plain values:
 
 Not changed on purpose: `TheLowerSpire/LordMarrowgar.lua` (all values already match), Putricide's transition timers,
 the Gunship "Below Zero" timer and Lana'thel's timers after the air phase. These depend on movement or health and need
-a Transcriptor log first (phase 4).
+a Transcriptor log first: record the fight and run `tools/ac-extract/bin/ac-extract calibrate icc` (see "Calibration
+workflow" in `README-THERAWOW.md`).
 
 ### Open points (`TODO verify` in the code)
 
@@ -58,6 +59,8 @@ and to the Icy Grip timer, which runs 1 s ahead of Blistering Cold by design).
 ## Root files
 
 - `.luacheckrc`: new, 3.3.5a globals for `luacheck DBM-Journal data/generated tools/journal-test`.
+- `README-THERAWOW.md`, `CHANGES-THERAWOW.md`: new. Upstream's `README.md` is unchanged.
+- `.gitignore`: new entries for `.refs/`, `dist/`, `tools/deploy.local` and the Composer and PHPUnit files of `tools/ac-extract`.
 
 ## Merging upstream
 

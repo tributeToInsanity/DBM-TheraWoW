@@ -1,0 +1,212 @@
+#!/usr/bin/env bash
+# Install the addon folders of this repository into a WoW 3.3.5a client and
+# keep a backup that can be restored with one command.
+#
+# Usage:
+#   tools/deploy install [--with-transcriptor[=DIR]] [--only "DBM-Core DBM-Icecrown"]
+#   tools/deploy restore [BACKUP_ID] [--savedvariables]
+#   tools/deploy list
+#   tools/deploy status
+#
+# The client directory is taken from $WOW_DIR or from the first line of
+# tools/deploy.local (not tracked by git).
+#
+# Every install creates <WOW_DIR>/_backup/<date>_<time>/ with:
+#   AddOns/<folder>      folders that existed and were replaced
+#   WTF/...              copies of DBM-*.lua and Transcriptor.lua SavedVariables
+#   manifest             one line per installed folder: "new <folder>" or "replaced <folder>"
+#
+# Account and character folder names are never printed.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOCAL_CONF="$ROOT/tools/deploy.local"
+
+die() { echo "deploy: $*" >&2; exit 1; }
+
+wow_dir() {
+	local dir="${WOW_DIR:-}"
+	if [[ -z "$dir" && -f "$LOCAL_CONF" ]]; then
+		dir="$(head -n 1 "$LOCAL_CONF")"
+	fi
+	[[ -n "$dir" ]] || die "set WOW_DIR or write the client path into tools/deploy.local"
+	[[ -d "$dir/Interface/AddOns" ]] || die "no Interface/AddOns below '$dir'"
+	printf '%s' "${dir%/}"
+}
+
+# Addon folders of this repository: every top-level directory with a TOC of the same name.
+repo_addons() {
+	local d name
+	for d in "$ROOT"/*/; do
+		name="$(basename "$d")"
+		[[ -f "$d$name.toc" ]] && echo "$name"
+	done
+}
+
+client_running() {
+	command -v tasklist.exe >/dev/null 2>&1 || return 1
+	tasklist.exe 2>/dev/null | grep -qi '^Wow\.exe'
+}
+
+backup_savedvariables() {
+	local wow="$1" backup="$2" count=0 f rel
+	while IFS= read -r -d '' f; do
+		rel="${f#"$wow"/}"
+		mkdir -p "$backup/$(dirname "$rel")"
+		cp --preserve=timestamps "$f" "$backup/$rel"
+		count=$((count + 1))
+	done < <(find "$wow/WTF/Account" -type f \
+		\( -name 'DBM-*.lua' -o -name 'DBM-*.lua.bak' -o -name 'Transcriptor.lua' -o -name 'Transcriptor.lua.bak' \) \
+		-path '*/SavedVariables/*' -print0 2>/dev/null)
+	echo "$count"
+}
+
+cmd_install() {
+	local with_ts="" only="" arg
+	for arg in "$@"; do
+		case "$arg" in
+			--with-transcriptor) with_ts="$ROOT/.refs/transcriptor/Transcriptor" ;;
+			--with-transcriptor=*) with_ts="${arg#*=}" ;;
+			--only=*) only="${arg#*=}" ;;
+			*) die "unknown option '$arg'" ;;
+		esac
+	done
+
+	local wow addons_dir id backup
+	wow="$(wow_dir)"
+	addons_dir="$wow/Interface/AddOns"
+	client_running && echo "deploy: warning: Wow.exe is running. New folders are only picked up after a client restart."
+
+	# name<TAB>source for every folder to install
+	local -a items=()
+	local name
+	if [[ -n "$only" ]]; then
+		for name in $only; do
+			[[ -f "$ROOT/$name/$name.toc" ]] || die "'$name' is not an addon folder of this repository"
+			items+=("$name"$'\t'"$ROOT/$name")
+		done
+	else
+		while IFS= read -r name; do
+			items+=("$name"$'\t'"$ROOT/$name")
+		done < <(repo_addons)
+	fi
+	if [[ -n "$with_ts" ]]; then
+		[[ -f "$with_ts/Transcriptor.toc" ]] || die "no Transcriptor.toc in '$with_ts'"
+		items+=("Transcriptor"$'\t'"${with_ts%/}")
+	fi
+	[[ ${#items[@]} -gt 0 ]] || die "nothing to install"
+
+	id="$(date +%Y-%m-%d_%H%M%S)"
+	backup="$wow/_backup/$id"
+	mkdir -p "$backup/AddOns"
+	: > "$backup/manifest"
+
+	local sv_count
+	sv_count="$(backup_savedvariables "$wow" "$backup")"
+
+	local item src replaced=0 fresh=0
+	for item in "${items[@]}"; do
+		name="${item%%$'\t'*}"
+		src="${item#*$'\t'}"
+		if [[ -e "$addons_dir/$name" ]]; then
+			mv "$addons_dir/$name" "$backup/AddOns/$name"
+			echo "replaced $name" >> "$backup/manifest"
+			replaced=$((replaced + 1))
+		else
+			echo "new $name" >> "$backup/manifest"
+			fresh=$((fresh + 1))
+		fi
+		cp -r "$src" "$addons_dir/$name"
+		# never ship repository metadata into the client
+		rm -rf "$addons_dir/$name/.git"
+	done
+
+	echo "deploy: installed ${#items[@]} folders into $addons_dir ($fresh new, $replaced replaced)"
+	echo "deploy: backup $id: $replaced addon folders, $sv_count SavedVariables files"
+	echo "deploy: undo with: tools/deploy restore $id"
+}
+
+cmd_restore() {
+	local id="" with_sv=0 arg
+	for arg in "$@"; do
+		case "$arg" in
+			--savedvariables) with_sv=1 ;;
+			-*) die "unknown option '$arg'" ;;
+			*) id="$arg" ;;
+		esac
+	done
+
+	local wow addons_dir backup
+	wow="$(wow_dir)"
+	addons_dir="$wow/Interface/AddOns"
+	if [[ -z "$id" ]]; then
+		id="$(ls -1 "$wow/_backup" 2>/dev/null | sort | tail -n 1)"
+		[[ -n "$id" ]] || die "no backup found in $wow/_backup"
+	fi
+	backup="$wow/_backup/$id"
+	[[ -f "$backup/manifest" ]] || die "no manifest in $backup"
+	client_running && die "Wow.exe is running. Close the client before restoring."
+
+	local kind name removed=0 restored=0
+	while read -r kind name; do
+		[[ -n "$name" ]] || continue
+		case "$name" in */*|.*) die "refusing suspicious manifest entry '$name'" ;; esac
+		rm -rf "${addons_dir:?}/$name"
+		if [[ "$kind" == "replaced" ]]; then
+			cp -r "$backup/AddOns/$name" "$addons_dir/$name"
+			restored=$((restored + 1))
+		else
+			removed=$((removed + 1))
+		fi
+	done < "$backup/manifest"
+	echo "deploy: restored backup $id: $restored folders put back, $removed installed folders removed"
+
+	if [[ $with_sv -eq 1 && -d "$backup/WTF" ]]; then
+		local f rel count=0
+		while IFS= read -r -d '' f; do
+			rel="${f#"$backup"/}"
+			cp --preserve=timestamps "$f" "$wow/$rel"
+			count=$((count + 1))
+		done < <(find "$backup/WTF" -type f -print0)
+		echo "deploy: restored $count SavedVariables files"
+	elif [[ -d "$backup/WTF" ]]; then
+		echo "deploy: SavedVariables left as they are (add --savedvariables to restore them too)"
+	fi
+}
+
+cmd_list() {
+	local wow d
+	wow="$(wow_dir)"
+	[[ -d "$wow/_backup" ]] || { echo "no backups"; return; }
+	for d in "$wow"/_backup/*/; do
+		[[ -f "$d/manifest" ]] || continue
+		printf '%s  %s folders (%s replaced)\n' "$(basename "$d")" \
+			"$(grep -c '' "$d/manifest")" "$(grep -c '^replaced ' "$d/manifest" || true)"
+	done
+}
+
+cmd_status() {
+	local wow name
+	wow="$(wow_dir)"
+	echo "client: $wow"
+	while IFS= read -r name; do
+		if [[ -d "$wow/Interface/AddOns/$name" ]]; then
+			if diff -rq "$ROOT/$name" "$wow/Interface/AddOns/$name" >/dev/null 2>&1; then
+				echo "  up to date  $name"
+			else
+				echo "  differs     $name"
+			fi
+		else
+			echo "  missing     $name"
+		fi
+	done < <(repo_addons)
+}
+
+case "${1:-}" in
+	install) shift; cmd_install "$@" ;;
+	restore) shift; cmd_restore "$@" ;;
+	list) cmd_list ;;
+	status) cmd_status ;;
+	*) sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

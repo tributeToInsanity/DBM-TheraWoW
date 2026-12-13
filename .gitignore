@@ -1,0 +1,8 @@
+# TheraWoW fork: local tooling and build output
+/.refs/
+/dist/
+/tools/deploy.local
+/tools/ac-extract/vendor/
+/tools/ac-extract/composer.phar
+/tools/ac-extract/.phpunit.cache/
+/tools/ac-extract/.phpunit.result.cache

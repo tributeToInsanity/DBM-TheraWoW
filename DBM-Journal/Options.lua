@@ -63,6 +63,21 @@ local function build()
 		self:SetSelectedValue(ns.db.role)
 	end)
 
+	-- Focus mode and arrows
+	local focusArea = panel:CreateArea(L.OPT_AREA_FOCUS)
+	check(focusArea, L.OPT_FOCUS, function()
+		return ns.Focus:IsEnabled()
+	end, function(value)
+		ns.Focus:SetEnabled(value)
+	end)
+	local arrows = check(focusArea, L.OPT_ARROWS, function()
+		return db.arrows
+	end, function(value)
+		db.arrows = value
+	end)
+	local focusHint = focusArea:CreateText(L.OPT_FOCUS_HINT, nil, false, GameFontHighlightSmall, "LEFT")
+	_G[focusHint:GetName():sub(1, -5)]:SetPoint("TOPLEFT", arrows, "BOTTOMLEFT", 6, -4)
+
 	-- Journal window
 	local general = panel:CreateArea(L.OPT_AREA_GENERAL)
 	local observe = check(general, L.OPT_OBSERVE, function()

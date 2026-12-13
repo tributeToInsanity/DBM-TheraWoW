@@ -182,7 +182,7 @@ function UI.ShowAbilityTooltip(owner, ability, difficulty)
 		GameTooltip:AddLine(ability.text, nil, nil, nil, true)
 	end
 	if ability.arrow then
-		GameTooltip:AddLine(L.TIP_ARROW, 0.5, 0.5, 0.5)
+		GameTooltip:AddLine(L["TIP_ARROW_" .. ability.arrow.mode], 0.5, 0.5, 0.5)
 	end
 	GameTooltip:Show()
 end

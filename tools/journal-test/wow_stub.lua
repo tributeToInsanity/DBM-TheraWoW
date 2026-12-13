@@ -22,6 +22,10 @@ stub.env = {
 	units = {}, -- unit -> { guid = , player = , dead = }
 	guiLoaded = false,
 	shift = false,
+	playerName = "Me",
+	raid = {}, -- names of the other raid members
+	positions = {}, -- unit or name -> { x, y } map position
+	spellNames = {}, -- spell id -> name, for spells that share a name
 }
 local env = stub.env
 
@@ -268,7 +272,7 @@ stub.events = {
 	ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_TALENT_UPDATE = true, ACTIVE_TALENT_GROUP_CHANGED = true,
 	UPDATE_SHAPESHIFT_FORM = true, PLAYER_TARGET_CHANGED = true, INSTANCE_ENCOUNTER_ENGAGE_UNIT = true,
 	PLAYER_REGEN_DISABLED = true, PLAYER_REGEN_ENABLED = true, ZONE_CHANGED_NEW_AREA = true,
-	UPDATE_INSTANCE_INFO = true, COMBAT_LOG_EVENT_UNFILTERED = true,
+	UPDATE_INSTANCE_INFO = true, COMBAT_LOG_EVENT_UNFILTERED = true, PLAYER_LOGOUT = true,
 }
 
 function stub.newRegion(proto, objectType, name, parent)
@@ -402,7 +406,7 @@ function ChatEdit_InsertLink(link) tinsert(stub.links, link) return true end
 
 function GetSpellInfo(spellId)
 	assert(type(spellId) == "number", "GetSpellInfo: spell id expected")
-	return "Spell " .. spellId, "", "Interface\\Icons\\Spell_" .. spellId
+	return env.spellNames[spellId] or ("Spell " .. spellId), "", "Interface\\Icons\\Spell_" .. spellId
 end
 function GetSpellLink(spellId) return "|cff71d5ff|Hspell:" .. spellId .. "|h[Spell " .. spellId .. "]|h|r" end
 function GetRealZoneText() return env.zone end
@@ -423,6 +427,20 @@ function UnitIsDead(unit) return env.units[unit] and env.units[unit].dead and 1 
 function UnitGUID(unit) return env.units[unit] and env.units[unit].guid end
 function UnitClass() return env.class, env.class end
 function UnitAffectingCombat() return env.combat and 1 or nil end
+function UnitName(unit)
+	assert(unit == "player", "UnitName: only the player is stubbed")
+	return env.playerName
+end
+function UnitInRaid(unit) return env.raid[unit] and 1 or nil end
+function UnitInParty() return nil end
+function GetPlayerMapPosition(unit)
+	local position = env.positions[unit == "player" and env.playerName or unit]
+	if position then
+		return position[1], position[2]
+	end
+	return 0, 0
+end
+COMBATLOG_OBJECT_TYPE_PLAYER = 0x00000400
 
 -- Drop-down menus: the test opens the menu by calling the init function.
 stub.dropdown = { buttons = {} }
@@ -463,6 +481,46 @@ function DBM:LoadGUI()
 	end
 	DBM_GUI_OptionsFrame:Show()
 end
+
+-- Boss modules: tests register plain tables shaped like DBM's mod objects.
+stub.mods = {}
+function DBM:GetModByName(name) return stub.mods[name] end
+
+-- Scheduler: tasks are kept until the test runs them.
+stub.scheduled = {}
+function DBM:Schedule(delay, func, ...)
+	assert(type(delay) == "number" and type(func) == "function")
+	tinsert(stub.scheduled, { func = func, args = { ... } })
+end
+function DBM:Unschedule(func)
+	for i = #stub.scheduled, 1, -1 do
+		if stub.scheduled[i].func == func then
+			tremove(stub.scheduled, i)
+		end
+	end
+end
+function stub.runScheduled()
+	local tasks = stub.scheduled
+	stub.scheduled = {}
+	for _, task in ipairs(tasks) do
+		task.func(unpack(task.args))
+	end
+end
+
+-- DBM.Arrow with the signature of DBM-Core/DBM-Arrow.lua: a player name as first
+-- argument, then an unused one, the hide distance and the hide time.
+stub.arrow = { shown = false, calls = {} }
+DBM.Arrow = {}
+local function showArrow(mode, target, unused, distance, time)
+	assert(type(target) == "string", "the stub only knows arrows to players")
+	assert(unused == nil, "second argument is unused for player arrows")
+	stub.arrow.shown = true
+	tinsert(stub.arrow.calls, { mode = mode, target = target, distance = distance, time = time })
+end
+function DBM.Arrow:ShowRunTo(...) showArrow("to", ...) end
+function DBM.Arrow:ShowRunAway(...) showArrow("away", ...) end
+function DBM.Arrow:Hide() stub.arrow.shown = false end
+function DBM.Arrow:IsShown() return stub.arrow.shown end
 
 function stub.dbmEvent(event, ...)
 	for _, handler in ipairs(stub.callbacks[event] or {}) do

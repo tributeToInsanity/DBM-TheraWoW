@@ -599,6 +599,246 @@ test("timers are measured from the combat log", function()
 	leaveRaid()
 end)
 
+-- A boss module as DBM builds it, reduced to what Focus mode reads.
+local function fakeMod(name, objects)
+	local mod = { id = name, Options = {}, timers = {}, announces = {}, specwarns = {} }
+	for _, object in ipairs(objects) do
+		tinsert(mod[object.list], { option = object.option, spellId = object.spellId, type = object.type })
+		if mod.Options[object.option] == nil then
+			mod.Options[object.option] = object.value == nil or object.value
+		end
+	end
+	stub.mods[name] = mod
+	return mod
+end
+
+-- First ability of a boss that fits the predicate.
+local function findAbility(boss, predicate)
+	for _, phase in ipairs(boss.phases) do
+		for _, ability in ipairs(phase.abilities) do
+			if ability.spellId and predicate(ability) then
+				return ability
+			end
+		end
+	end
+	error("no such ability for " .. boss.key)
+end
+
+test("focus mode switches DBM options off and puts them back", function()
+	ns.db.role = "tank"
+	local boss = ns.byKey["Festergut"].boss
+	local forTank = findAbility(boss, function(a) return a.important and ns:IsAbilityForRole(a, "tank") end)
+	local notForTank = findAbility(boss, function(a) return a.important and not ns:IsAbilityForRole(a, "tank") end)
+	local minor = findAbility(boss, function(a) return not a.important and ns:IsAbilityForRole(a, "tank") end)
+	local variant = findAbility(boss, function(a) return not a.important and a.spellIds end)
+	env.spellNames[999001] = GetSpellInfo(notForTank.spellId) -- another id with the same name
+	local mod = fakeMod("Festergut", {
+		{ list = "timers", option = "TimerWanted", spellId = forTank.spellId, type = "cd" },
+		{ list = "announces", option = "WarnOtherRole", spellId = notForTank.spellId, type = "spell" },
+		{ list = "specwarns", option = "SpecWarnByName", spellId = 999001, type = "spell" },
+		{ list = "timers", option = "TimerMinor", spellId = minor.spellId, type = "next" },
+		{ list = "timers", option = "TimerVariant", spellId = variant.spellIds[#variant.spellIds], type = "cd" },
+		{ list = "timers", option = "TimerBerserk", spellId = minor.spellId, type = "berserk" },
+		{ list = "timers", option = "TimerUnknown", spellId = 999002, type = "cd" },
+		{ list = "announces", option = "WarnNoSpell", spellId = "custom", type = "spell" },
+		{ list = "announces", option = "WarnUserOff", spellId = minor.spellId, type = "spell", value = false },
+		{ list = "announces", option = "WarnString", spellId = minor.spellId, type = "spell", value = "Tank" },
+	})
+	local function options()
+		local on = {}
+		for option, value in pairs(mod.Options) do
+			on[option] = value
+		end
+		return on
+	end
+	local before = options()
+
+	ns.Focus:Apply()
+	eq(ns.Focus:GetHiddenCount(), 0, "off by default: nothing touched")
+
+	slash("focus on")
+	eq(ns.Focus:IsEnabled(), true)
+	eq(mod.Options.TimerWanted, true, "important for my role stays")
+	eq(mod.Options.WarnOtherRole, false, "important, but for another role")
+	eq(mod.Options.SpecWarnByName, false, "matched by spell name")
+	eq(mod.Options.TimerMinor, false, "not flagged as important")
+	eq(mod.Options.TimerVariant, false, "matched by a difficulty variant id")
+	eq(mod.Options.TimerBerserk, true, "berserk timers are never hidden")
+	eq(mod.Options.TimerUnknown, true, "no journal entry: left alone")
+	eq(mod.Options.WarnNoSpell, true)
+	eq(mod.Options.WarnUserOff, false)
+	eq(mod.Options.WarnString, "Tank", "only plain on/off switches are touched")
+	eq(ns.Focus:GetHiddenCount(), 4)
+	assert(ns.db.focus.saved.Festergut.TimerMinor and not ns.db.focus.saved.Festergut.WarnUserOff, "only own switches are recorded")
+	assert(stub.chat[#stub.chat]:find("4", 1, true), "the chat line names the count")
+
+	ns.Focus:Apply()
+	eq(ns.Focus:GetHiddenCount(), 4, "applying twice changes nothing")
+
+	-- Another role wants other things.
+	slash("role " .. notForTank.roles[1])
+	eq(mod.Options.WarnOtherRole, true)
+	eq(mod.Options.SpecWarnByName, true)
+	eq(mod.Options.TimerMinor, false)
+	slash("role tank")
+	eq(mod.Options.WarnOtherRole, false)
+
+	-- A logout leaves the user's own settings in DBM's saved variables. The next login applies
+	-- again (PLAYER_LOGIN calls Focus:Apply; firing the event twice would register everything twice).
+	stub.fire("PLAYER_LOGOUT")
+	for option, value in pairs(before) do
+		eq(mod.Options[option], value, option .. " after logout")
+	end
+	eq(next(ns.db.focus.saved), nil)
+	ns.Focus:Apply()
+	eq(mod.Options.TimerMinor, false)
+
+	-- A module that loads later is filtered shortly after its addon loaded ...
+	local lateAbility = findAbility(ns.byKey["Rotface"].boss, function(a) return not a.important end)
+	local late = fakeMod("Rotface", { { list = "timers", option = "TimerLate", spellId = lateAbility.spellId, type = "cd" } })
+	stub.fire("ADDON_LOADED", "DBM-Icecrown")
+	eq(late.Options.TimerLate, true, "not before DBM attached the saved options")
+	stub.runScheduled()
+	eq(late.Options.TimerLate, false)
+	-- ... and at the latest on the pull.
+	late.Options = { TimerLate = true } -- DBM swapped the table (profile change)
+	stub.dbmEvent("DBM_Pull", { id = "Rotface" }, 0)
+	eq(late.Options.TimerLate, false)
+	stub.dbmEvent("DBM_Wipe", { id = "Rotface" })
+
+	slash("focus off")
+	for option, value in pairs(before) do
+		eq(mod.Options[option], value, option .. " after focus off")
+	end
+	eq(late.Options.TimerLate, true)
+	eq(ns.Focus:GetHiddenCount(), 0)
+	eq(next(ns.db.focus.saved), nil)
+
+	-- Crash recovery: a session that ended without a logout left a switch off and its record
+	-- behind. The next login replays the record even though Focus mode is off by then.
+	mod.Options.TimerMinor = false
+	ns.db.focus.saved = { Festergut = { TimerMinor = true } }
+	ns.Focus:Apply()
+	eq(mod.Options.TimerMinor, true)
+	eq(next(ns.db.focus.saved), nil)
+	slash("focus") -- toggles
+	eq(ns.Focus:IsEnabled(), true)
+	slash("focus")
+	eq(ns.Focus:IsEnabled(), false)
+	stub.mods = {}
+	ns.db.role = "auto"
+	resetCompact()
+end)
+
+test("arrows follow the marking debuff", function()
+	resetCompact()
+	ns.db.role = "ranged"
+	enterRaid("Icecrown Citadel", "normal10")
+	local PLAYER, NPC = 0x514, 0xa48
+	local function aura(event, spellId, name, flags)
+		stub.fire("COMBAT_LOG_EVENT_UNFILTERED", env.now, event, stub.guid(36626), "Boss", NPC, "0x01", name, flags or PLAYER,
+			spellId, GetSpellInfo(spellId), 1, "DEBUFF")
+	end
+	local function last()
+		return stub.arrow.calls[#stub.arrow.calls]
+	end
+	env.raid = { Anna = true, Bert = true }
+	env.positions = { Me = { 0.5, 0.5 }, Anna = { 0.9, 0.5 }, Bert = { 0.55, 0.5 } }
+
+	-- Festergut: run to a Gas Spore carrier.
+	local spore = findAbility(ns.byKey["Festergut"].boss, function(a) return a.arrow end)
+	eq(spore.arrow.mode, "to")
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Anna")
+	eq(#stub.arrow.calls, 0, "nothing outside an encounter")
+	stub.dbmEvent("DBM_Pull", { id = "Festergut" }, 0)
+	assert(ns.Arrows:IsActive())
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Stranger")
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Anna", NPC)
+	eq(#stub.arrow.calls, 0, "only players of my raid count")
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Anna")
+	eq(last().mode, "to")
+	eq(last().target, "Anna")
+	eq(last().time, spore.arrow.time)
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Bert")
+	eq(last().target, "Bert", "the nearest carrier wins")
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Me")
+	eq(stub.arrow.shown, false, "a carrier gets no arrow")
+	aura("SPELL_AURA_REMOVED", spore.arrow.aura, "Me")
+	eq(stub.arrow.shown, true)
+	aura("SPELL_AURA_REMOVED", spore.arrow.aura, "Bert")
+	eq(last().target, "Anna")
+	aura("SPELL_AURA_REMOVED", spore.arrow.aura, "Anna")
+	eq(stub.arrow.shown, false, "hidden when nobody is marked")
+
+	-- An arrow of a boss module is not replaced, and not hidden by us.
+	stub.arrow.shown = true
+	local count = #stub.arrow.calls
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Anna")
+	eq(#stub.arrow.calls, count)
+	aura("SPELL_AURA_REMOVED", spore.arrow.aura, "Anna")
+	eq(stub.arrow.shown, true)
+	stub.arrow.shown = false
+
+	aura("SPELL_AURA_APPLIED", spore.arrow.aura, "Anna")
+	eq(stub.arrow.shown, true)
+	stub.dbmEvent("DBM_Kill", { id = "Festergut" })
+	eq(stub.arrow.shown, false, "the end of the fight hides the arrow")
+	assert(not ns.Arrows:IsActive())
+
+	-- Sindragosa: away from a beacon, with the distance from the data.
+	local beacon = findAbility(ns.byKey["Sindragosa"].boss, function(a) return a.arrow end)
+	stub.dbmEvent("DBM_Pull", { id = "Sindragosa" }, 0)
+	aura("SPELL_AURA_APPLIED", beacon.arrow.aura, "Anna")
+	eq(last().mode, "away")
+	eq(last().distance, beacon.arrow.distance)
+	stub.dbmEvent("DBM_Wipe", { id = "Sindragosa" })
+
+	-- Lana'thel: only linked players see the arrow, pointing at their partner.
+	local pact = findAbility(ns.byKey["Lanathel"].boss, function(a) return a.arrow end)
+	eq(pact.arrow.show, "marked")
+	stub.dbmEvent("DBM_Pull", { id = "Lanathel" }, 0)
+	count = #stub.arrow.calls
+	aura("SPELL_AURA_APPLIED", pact.arrow.aura, "Anna")
+	eq(#stub.arrow.calls, count, "not linked: no arrow")
+	aura("SPELL_AURA_APPLIED", pact.arrow.aura, "Me")
+	eq(last().target, "Anna")
+	eq(last().mode, "to")
+	aura("SPELL_AURA_REMOVED", pact.arrow.aura, "Me")
+	eq(stub.arrow.shown, false)
+	stub.dbmEvent("DBM_Wipe", { id = "Lanathel" })
+
+	-- Switched off.
+	slash("arrows off")
+	eq(ns.db.arrows, false)
+	stub.dbmEvent("DBM_Pull", { id = "Festergut" }, 0)
+	assert(not ns.Arrows:IsActive())
+	stub.dbmEvent("DBM_Wipe", { id = "Festergut" })
+	slash("arrows on")
+	eq(ns.db.arrows, true)
+
+	env.raid, env.positions = {}, {}
+	ns.db.role = "auto"
+	leaveRaid()
+	resetCompact()
+end)
+
+test("every arrow in the data can be shown", function()
+	for key, entry in pairs(ns.byKey) do
+		for _, phase in ipairs(entry.boss.phases) do
+			for _, ability in ipairs(phase.abilities) do
+				local arrow = ability.arrow
+				if arrow then
+					local where = key .. " / " .. ns:GetAbilityName(ability)
+					assert(arrow.mode == "to" or arrow.mode == "away", where .. ": mode")
+					eq(type(arrow.aura), "number", where .. ": aura")
+					assert(arrow.show == nil or arrow.show == "marked", where .. ": show")
+					assert(L["TIP_ARROW_" .. arrow.mode], where)
+				end
+			end
+		end
+	end
+end)
+
 test("options panel in DBM-GUI", function()
 	resetCompact()
 	eq(#stub.guiCallbacks, 1, "registered for the GUI load")
@@ -607,7 +847,7 @@ test("options panel in DBM-GUI", function()
 	eq(#stub.gui.panels, 1)
 	local panel = stub.gui.panels[1]
 	eq(panel.name, L.OPT_PANEL)
-	eq(#panel.areas, 3)
+	eq(#panel.areas, 4)
 	assert(DBM_GUI_OptionsFrame:IsShown())
 	eq(DBM_GUI_OptionsFrame.tab, 2)
 	eq(DBM_GUI_OptionsFrame.displayed, panel.frame)
@@ -619,24 +859,34 @@ test("options panel in DBM-GUI", function()
 			or (widget.__type == "Slider" and sliders) or buttons
 		tinsert(kind, widget)
 	end
-	eq(#checks, 4)
+	eq(#checks, 6)
 	eq(#sliders, 2)
 	eq(#dropdowns, 2)
 	eq(#buttons, 3)
 
 	-- Widgets show the saved values ...
-	eq(checks[1]:GetChecked(), 1, "measure timers")
+	eq(checks[1]:GetChecked(), nil, "focus mode is off by default")
+	eq(checks[2]:GetChecked(), 1, "arrows")
+	eq(checks[3]:GetChecked(), 1, "measure timers")
 	eq(dropdowns[1].value, "auto")
 	eq(dropdowns[2].value, "shrink")
 	eq(sliders[1]:GetValue(), 1)
 	-- ... and write them back.
 	checks[1]:Click()
-	eq(ns.db.observe, false)
+	eq(ns.Focus:IsEnabled(), true)
 	checks[1]:Click()
+	eq(ns.Focus:IsEnabled(), false)
+	checks[2]:Click()
+	eq(ns.db.arrows, false)
+	checks[2]:Click()
+	eq(ns.db.arrows, true)
+	checks[3]:Click()
+	eq(ns.db.observe, false)
+	checks[3]:Click()
 	eq(ns.db.observe, true)
-	checks[3]:Click()
+	checks[5]:Click()
 	eq(ns.db.compact.onTarget, false)
-	checks[3]:Click()
+	checks[5]:Click()
 	dropdowns[1].callfunc("melee")
 	eq((ns:GetRole()), "melee")
 	dropdowns[1].callfunc("auto")

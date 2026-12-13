@@ -2,7 +2,7 @@
 ## Title: |cffffe00a<|r|cffff7d0aDBM|r|cffffe00a>|r |cff69ccf0Boss Journal|r
 ## Notes: Boss journal with abilities, strategy and AzerothCore timers. Open with /dbmj.
 ## Author: DBM TheraWoW fork
-## Version: 0.1.0
+## Version: 0.2.0
 ## Dependencies: DBM-Core
 ## SavedVariables: DBMJ_DB
 ## DefaultState: enabled
@@ -13,6 +13,8 @@ Core.lua
 Data\TrialOfTheCrusader.lua
 Data\IcecrownCitadel.lua
 Observed.lua
+Focus.lua
+Arrows.lua
 UI\Widgets.lua
 UI\Main.lua
 UI\Tabs.lua

@@ -39,6 +39,12 @@ globals = {
 }
 
 read_globals = {
+	-- Group, map position and combat log flags (DBM-Journal/Arrows.lua)
+	"COMBATLOG_OBJECT_TYPE_PLAYER",
+	"GetPlayerMapPosition",
+	"UnitInParty",
+	"UnitInRaid",
+	"UnitName",
 	-- Lua extensions of the WoW client
 	"bit",
 	"tinsert",

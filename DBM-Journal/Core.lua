@@ -34,6 +34,11 @@ local defaults = {
 		max = 5,
 	},
 	observed = {}, -- [bossKey][difficulty][spellId] = { first = {..}, gaps = {..} }
+	focus = {
+		enabled = false,
+		saved = {}, -- [modName][optionName] = true: DBM switches turned off by Focus mode
+	},
+	arrows = true,
 }
 
 local function applyDefaults(target, source)
@@ -199,6 +204,7 @@ end
 function ns:SetRole(role)
 	self.db.role = role
 	self.detectedRole = nil
+	self.Focus:OnRoleChanged()
 	self:Refresh()
 end
 
@@ -370,9 +376,9 @@ end)
 
 function handlers.ADDON_LOADED(name)
 	if name ~= addonName then
+		ns.Focus:OnAddonLoaded(name) -- boss modules load on demand
 		return
 	end
-	events:UnregisterEvent("ADDON_LOADED")
 	ns:InitDB()
 	ns:BuildIndex()
 end
@@ -380,6 +386,7 @@ end
 local function roleMayHaveChanged()
 	ns.detectedRole = nil
 	if ns.db and ns.db.role == "auto" then
+		ns.Focus:OnRoleChanged()
 		ns:Refresh()
 	end
 end
@@ -396,6 +403,8 @@ function handlers.PLAYER_LOGIN()
 		lgt.RegisterCallback(ns, "LibGroupTalents_Update", roleMayHaveChanged)
 	end
 
+	ns.Focus:Apply()
+
 	DBM:RegisterCallback("DBM_Pull", function(_, mod)
 		local entry = mod and ns.byKey[mod.id]
 		if not entry then
@@ -404,6 +413,10 @@ function handlers.PLAYER_LOGIN()
 		if ns.Observed then
 			ns.Observed:Start(entry.boss)
 		end
+		if ns.Focus:IsEnabled() then
+			ns.Focus:Apply() -- DBM may have swapped the option tables (profiles) since the last time
+		end
+		ns.Arrows:Start(entry.boss)
 		ns.Compact:OnEncounter(entry, "pull")
 	end)
 	local function ended(_, mod)
@@ -414,10 +427,15 @@ function handlers.PLAYER_LOGIN()
 		if ns.Observed then
 			ns.Observed:Stop()
 		end
+		ns.Arrows:Stop()
 		ns.Compact:OnEncounterEnd(entry)
 	end
 	DBM:RegisterCallback("DBM_Kill", ended)
 	DBM:RegisterCallback("DBM_Wipe", ended)
+end
+
+function handlers.PLAYER_LOGOUT()
+	ns.Focus:OnLogout()
 end
 
 handlers.PLAYER_TALENT_UPDATE = roleMayHaveChanged
@@ -501,6 +519,22 @@ SlashCmdList["DBMJOURNAL"] = function(input)
 		ns.Main:ResetPosition()
 		ns.Compact:ResetPosition()
 		ns:Print(L.SLASH_RESET)
+	elseif command == "focus" or command == "arrows" then
+		local value
+		if rest == "on" or rest == "off" then
+			value = rest == "on"
+		elseif command == "focus" then
+			value = not ns.Focus:IsEnabled()
+		else
+			value = not ns.db.arrows
+		end
+		if command == "focus" then
+			ns.Focus:SetEnabled(value)
+			ns:Print(value and L.FOCUS_ON:format(L["ROLE_" .. ns:GetRole()], ns.Focus:GetHiddenCount()) or L.FOCUS_OFF)
+		else
+			ns.db.arrows = value
+			ns:Print(value and L.ARROWS_ON or L.ARROWS_OFF)
+		end
 	elseif command == "options" or command == "config" then
 		ns.Options:Open()
 	else

@@ -74,7 +74,8 @@ L.OBSERVED_CALIBRATED = "calibrated"
 
 L.TIP_SPELL_ID = "Spell ID %d"
 L.TIP_SHIFT_CLICK = "Shift-click to link in chat"
-L.TIP_ARROW = "Has an arrow in Focus mode"
+L.TIP_ARROW_to = "Arrow: run to the marked player"
+L.TIP_ARROW_away = "Arrow: move away from the marked player"
 L.TIP_DRAG_SCALE = "Drag to scale"
 L.TIP_OPEN_JOURNAL = "Click to open the journal"
 
@@ -85,6 +86,12 @@ L.OPT_PANEL = "Boss Journal"
 L.OPT_AREA_GENERAL = "Journal window"
 L.OPT_AREA_COMPACT = "Compact panel"
 L.OPT_AREA_ROLE = "Role"
+L.OPT_AREA_FOCUS = "Focus mode and arrows"
+L.OPT_FOCUS = "Focus mode: only warnings and timers that matter for my role"
+L.OPT_ARROWS = "Show an arrow to or away from marked players"
+L.OPT_FOCUS_HINT = "Focus mode switches off the DBM warnings and timers of boss abilities that the journal does not flag as important for your role. "
+	.. "Berserk, pull and phase timers and everything the journal has no entry for stay on. "
+	.. "While it is active those switches show as unchecked in the boss options; turning Focus mode off puts them back."
 L.OPT_OPEN = "Open journal"
 L.OPT_RESET_POS = "Reset window positions"
 L.OPT_SCALE = "Window scale: %.2f"
@@ -105,6 +112,8 @@ L.SLASH_HELP = {
 	"/dbmj - open or close the journal",
 	"/dbmj compact - show the compact panel for the selected boss",
 	"/dbmj role tank|healer|melee|ranged|auto - set your role",
+	"/dbmj focus [on|off] - only warnings and timers for your role",
+	"/dbmj arrows [on|off] - arrows to or away from marked players",
 	"/dbmj scale <0.5-1.5> - scale the journal window",
 	"/dbmj reset - reset window positions and scale",
 	"/dbmj options - open the options panel",
@@ -112,4 +121,8 @@ L.SLASH_HELP = {
 L.SLASH_ROLE_SET = "Role set to %s."
 L.SLASH_ROLE_BAD = "Unknown role. Use tank, healer, melee, ranged or auto."
 L.SLASH_RESET = "Window positions and scale reset."
+L.FOCUS_ON = "Focus mode on for %s: %d DBM warnings and timers switched off in the loaded boss modules."
+L.FOCUS_OFF = "Focus mode off. Your DBM settings are back."
+L.ARROWS_ON = "Arrows on."
+L.ARROWS_OFF = "Arrows off."
 L.SLASH_NO_BOSS = "No boss selected."

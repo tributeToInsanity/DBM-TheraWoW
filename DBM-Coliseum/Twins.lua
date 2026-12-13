@@ -14,6 +14,7 @@ mod:RegisterEvents(
 )
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 66046 67206 67207 67208 66058 67182 67183 67184 65875 67303 67304 67305 65876 67306 67307 67308",
+	"SPELL_CAST_SUCCESS 66075 67312 67313 67314 66069 67309 67310 67311",
 	"SPELL_AURA_APPLIED 65724 67213 67214 67215 65748 67216 67217 67218 65950 67296 67297 67298 66001 67281 67282 67283 67246 65879 65916 67244 67245 67248 67249 67250 65874 67256 67257 67258 65858 67259 67260 67261",
 	"SPELL_AURA_REMOVED 65874 67256 67257 67258 65858 67259 67260 67261",
 	"SPELL_INTERRUPT"
@@ -35,12 +36,18 @@ local specWarnPoweroftheTwins		= mod:NewSpecialWarningDefensive(65916, "Tank", n
 local specWarnEmpoweredDarkness		= mod:NewSpecialWarningYou(65724)--No voice ideas for this
 local specWarnEmpoweredLight		= mod:NewSpecialWarningYou(65748)--No voice ideas for this
 
-local timerCombatStart				= mod:NewCombatTimer(22)
-local enrageTimer					= mod:NewBerserkTimer(360)
+local timerCombatStart				= mod:NewCombatTimer(12.5) -- AC: instance_trial_of_the_crusader.cpp:748, :761, :771. They can be attacked 3 s + 6.25 s + 3.25 s after the yell. Was 22. TODO verify
+local enrageTimer					= mod:NewBerserkTimer(360) -- AC: boss_twin_valkyr.cpp:167 (6 min heroic, 8 min normal)
 local timerSpecial					= mod:NewTimer(45, "TimerSpecialSpell", "Interface\\Icons\\INV_Enchant_EssenceMagicLarge", nil, nil, 6)
 local timerHeal						= mod:NewCastTimer(15, 65875, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
 local timerLightTouch				= mod:NewTargetTimer(20, 65950, nil, false, 2, 3)
 local timerDarkTouch				= mod:NewTargetTimer(20, 66001, nil, false, 2, 3)
+-- Each twin has her own Twin Spike; the two bars differ by their icon.
+local timerLightSpikeCD				= mod:NewCDTimer(21, 66075, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON, true) -- AC: boss_twin_valkyr.cpp:353
+local timerDarkSpikeCD				= mod:NewCDTimer(21, 66069, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON, true) -- AC: boss_twin_valkyr.cpp:353
+-- Heroic only. A twin that finds no target retries every 10 s, and the other twin's vortex locks the Touch for 15 s.
+local timerLightTouchCD				= mod:NewCDTimer(45, 65950, nil, nil, nil, 3, nil, nil, true) -- AC: boss_twin_valkyr.cpp:417
+local timerDarkTouchCD				= mod:NewCDTimer(45, 66001, nil, nil, nil, 3, nil, nil, true) -- AC: boss_twin_valkyr.cpp:417
 local timerAchieve					= mod:NewAchievementTimer(180, 3815)
 
 local timerAnubRoleplay				= mod:NewTimer(52, "TimerAnubRoleplay", 43827, nil, nil, 6)
@@ -59,8 +66,12 @@ function mod:OnCombatStart(delay)
 	timerSpecial:Start(-delay)
 	warnSpecial:Schedule(40-delay)
 	timerAchieve:Start(-delay)
+	timerLightSpikeCD:Start("v11-16") -- AC: boss_twin_valkyr.cpp:170
+	timerDarkSpikeCD:Start("v11-16") -- AC: boss_twin_valkyr.cpp:170
 	if self:IsHeroic() then
 		enrageTimer:Start(360-delay)
+		timerLightTouchCD:Start(16-delay) -- AC: boss_twin_valkyr.cpp:172
+		timerDarkTouchCD:Start(16-delay) -- AC: boss_twin_valkyr.cpp:172
 	else
 		enrageTimer:Start(480-delay)
 	end
@@ -105,6 +116,14 @@ do
 				specWarnSwitch:Play("changetarget")
 			end
 		end
+	end
+end
+
+function mod:SPELL_CAST_SUCCESS(args)
+	if args:IsSpellID(66075, 67312, 67313, 67314) then			-- Twin Spike (Fjola)
+		timerLightSpikeCD:Start()
+	elseif args:IsSpellID(66069, 67309, 67310, 67311) then		-- Twin Spike (Eydis)
+		timerDarkSpikeCD:Start()
 	end
 end
 
@@ -205,6 +224,9 @@ do
 				specWarnSpecial:Play("changecolor")
 			end
 			timerLightTouch:Start(args.destName)
+			if self:AntiSpam(5, 1) then
+				timerLightTouchCD:Start()
+			end
 			if self.Options.SetIconOnDebuffTarget then
 				self:SetIcon(args.destName, self.vb.debuffIcon, 15)
 			end
@@ -218,6 +240,9 @@ do
 				specWarnSpecial:Play("changecolor")
 			end
 			timerDarkTouch:Start(args.destName)
+			if self:AntiSpam(5, 2) then
+				timerDarkTouchCD:Start()
+			end
 			if self.Options.SetIconOnDebuffTarget then
 				self:SetIcon(args.destName, self.vb.debuffIcon)
 			end

@@ -78,7 +78,6 @@ return [
                     'spell' => 72762, 'important' => true,
                     'text' => '2 s cast, then a dark pool appears under a random player and grows every time it damages someone. The target runs out of the raid before the cast ends; nobody ever stands in or crosses it.',
                     'timer' => ['event' => 'EVENT_DEFILE', 'first' => 1024, 'cd' => 1123, 'firstNote' => 'after Quake', 'note' => 'shifted by a few seconds when it would collide with Val\'kyr'],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
                 ],
                 [
                     'spell' => 69037, 'important' => true,
@@ -121,7 +120,6 @@ return [
                     'spell' => 72762, 'name' => 'Defile (phase 3)', 'important' => true,
                     'text' => 'Continues as in phase 2. Together with Vile Spirits it leaves little room: place each pool at the edge.',
                     'timer' => ['event' => 'EVENT_DEFILE', 'first' => 1037, 'cd' => 1123, 'firstNote' => 'after the second Quake'],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
                 ],
                 [
                     'spell' => 69409, 'name' => 'Soul Reaper (phase 3)', 'roles' => ['tank', 'healer'],

@@ -42,7 +42,6 @@ return [
                     'spell' => 66902, 'important' => true,
                     'text' => 'Dreadscale sets players on fire. A burning player damages those next to it, and is the cure for Acidmaw\'s paralysis: run to the paralysed players, then away from everyone else.',
                     'timer' => ['event' => 'EVENT_SPELL_SPRAY', 'first' => 720, 'cd' => 853, 'firstNote' => 'Dreadscale while rooted in place'],
-                    'arrow' => ['mode' => 'to', 'target' => 'player'],
                 ],
                 [
                     'spell' => 66824, 'name' => 'Paralytic Bite / Burning Bite', 'roles' => ['tank', 'healer'], 'important' => true,
@@ -98,7 +97,6 @@ return [
                     'spell' => 66683, 'important' => true,
                     'text' => 'He jumps to the middle and knocks everyone to the wall, stunned. Then he stares at one player, roars and charges through that spot into the wall about 7 s later. Everybody runs sideways out of the line.',
                     'timer' => ['event' => 'EVENT_JUMP_MIDDLE', 'first' => 1097, 'cd' => 1149, 'note' => '30-50 s after a charge that hit, 44-47 s after one that missed'],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
                 ],
                 [
                     'spell' => 66758,

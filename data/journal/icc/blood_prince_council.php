@@ -41,7 +41,6 @@ return [
                     'spell' => 72040, 'important' => true,
                     'text' => 'Taldaram while empowered: the ball chases its target and loses power each time it flares at a player it passes. The target runs away from it, the others stand in its path so it is weak on arrival.',
                     'timer' => ['event' => 'EVENT_CONJURE_FLAME', 'first' => false, 'cd' => 705],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
                 ],
                 [
                     'spell' => 71943, 'roles' => ['tank'], 'important' => true,

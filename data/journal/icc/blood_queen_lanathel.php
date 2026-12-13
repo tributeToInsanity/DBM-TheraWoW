@@ -29,7 +29,7 @@ return [
                     'spell' => 71340, 'important' => true,
                     'text' => 'Links two players (three on 25-player). They and the players around them take growing shadow damage until all linked players stand within 5 yd of each other. Linked players run together at once.',
                     'timer' => 'EVENT_PACT_OF_THE_DARKFALLEN',
-                    'arrow' => ['mode' => 'to', 'target' => 'player'],
+                    'arrow' => ['mode' => 'to', 'aura' => 71340, 'show' => 'marked', 'time' => 28],
                 ],
                 [
                     'spell' => 71264, 'important' => true,

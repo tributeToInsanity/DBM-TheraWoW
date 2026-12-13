@@ -111,7 +111,6 @@ DBMJ_Data["TrialOfTheCrusader"] = {
 								source = "boss_northrend_beasts.cpp:853",
 								firstSource = "boss_northrend_beasts.cpp:720",
 							},
-							arrow = { mode = "to", target = "player" },
 						},
 						{
 							spellId = 66824,
@@ -252,7 +251,6 @@ DBMJ_Data["TrialOfTheCrusader"] = {
 								source = "boss_northrend_beasts.cpp:1149",
 								firstSource = "boss_northrend_beasts.cpp:1097",
 							},
-							arrow = { mode = "away", target = "player" },
 						},
 						{
 							spellId = 66758,
@@ -325,7 +323,7 @@ DBMJ_Data["TrialOfTheCrusader"] = {
 								source = "boss_lord_jaraxxus.cpp:174",
 								firstSource = "boss_lord_jaraxxus.cpp:115",
 							},
-							arrow = { mode = "away", target = "player" },
+							arrow = { mode = "away", aura = 66197, distance = 10 },
 						},
 						{
 							spellId = 66228,
@@ -669,7 +667,7 @@ DBMJ_Data["TrialOfTheCrusader"] = {
 								source = "boss_anubarak_trial.cpp:353",
 								firstSource = "boss_anubarak_trial.cpp:220",
 							},
-							arrow = { mode = "away", target = "player" },
+							arrow = { mode = "away", aura = 67574, distance = 15 },
 						},
 						{
 							spellId = 65774,

@@ -286,7 +286,6 @@ DBMJ_Data["IcecrownCitadel"] = {
 								source = "boss_lady_deathwhisper.cpp:455",
 								firstSource = "boss_lady_deathwhisper.cpp:323",
 							},
-							arrow = { mode = "away", target = "player" },
 						},
 						{
 							name = "Cultist wave (phase 2)",
@@ -626,7 +625,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 								source = "boss_festergut.cpp:221",
 								firstSource = "boss_festergut.cpp:125",
 							},
-							arrow = { mode = "to", target = "player" },
+							arrow = { mode = "to", aura = 69279, time = 12 },
 						},
 						{
 							spellId = 69291,
@@ -865,7 +864,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 							roles = {},
 							important = true,
 							text = "Green ooze: roots a random player and crawls towards it. Its explosion is split between everyone near the victim, so the raid stacks on the rooted player while killing the ooze.",
-							arrow = { mode = "to", target = "player" },
+							arrow = { mode = "to", aura = 70447 },
 						},
 						{
 							spellId = 70672,
@@ -874,7 +873,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 							roles = {},
 							important = true,
 							text = "Gas cloud: follows one player who carries ten stacks that tick away one by one. If the cloud catches the player, the remaining stacks hit the whole raid. The target runs, everyone else kills the cloud.",
-							arrow = { mode = "away", target = "player" },
+							arrow = { mode = "away", aura = 70672, distance = 10 },
 						},
 						{
 							spellId = 70911,
@@ -1125,7 +1124,6 @@ DBMJ_Data["IcecrownCitadel"] = {
 								cd = { min = 15, max = 15 },
 								source = "boss_blood_prince_council.cpp:705",
 							},
-							arrow = { mode = "away", target = "player" },
 						},
 						{
 							spellId = 71943,
@@ -1246,7 +1244,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 								source = "boss_blood_queen_lana_thel.cpp:447",
 								firstSource = "boss_blood_queen_lana_thel.cpp:219",
 							},
-							arrow = { mode = "to", target = "player" },
+							arrow = { mode = "to", aura = 71340, show = "marked", time = 28 },
 						},
 						{
 							spellId = 71264,
@@ -1593,7 +1591,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 							roles = {},
 							important = true,
 							text = "Marks two players (five on 25-player, six on 25-player heroic). 7 s later each is frozen in an Ice Tomb together with anyone standing close. Marked players run to their agreed spots, apart from each other and from the raid.",
-							arrow = { mode = "away", target = "player" },
+							arrow = { mode = "away", aura = 70126, distance = 10 },
 						},
 						{
 							spellId = 69846,
@@ -1642,7 +1640,7 @@ DBMJ_Data["IcecrownCitadel"] = {
 								source = "boss_sindragosa.cpp:656",
 								firstSource = "boss_sindragosa.cpp:640",
 							},
-							arrow = { mode = "away", target = "player" },
+							arrow = { mode = "away", aura = 70126, distance = 10 },
 						},
 						{
 							spellId = 70117,
@@ -1875,7 +1873,6 @@ DBMJ_Data["IcecrownCitadel"] = {
 								source = "boss_the_lich_king.cpp:1123",
 								firstSource = "boss_the_lich_king.cpp:1024",
 							},
-							arrow = { mode = "away", target = "player" },
 						},
 						{
 							spellId = 69037,
@@ -1986,7 +1983,6 @@ DBMJ_Data["IcecrownCitadel"] = {
 								source = "boss_the_lich_king.cpp:1123",
 								firstSource = "boss_the_lich_king.cpp:1037",
 							},
-							arrow = { mode = "away", target = "player" },
 						},
 						{
 							spellId = 69409,

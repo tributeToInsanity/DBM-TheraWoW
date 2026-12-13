@@ -359,28 +359,48 @@ final class JournalComposer
     }
 
     /**
+     * Arrow shown by the addon while a raid member carries the marking debuff.
+     *
+     * mode      'to' or 'away'
+     * aura      spell id of the debuff that marks the player; difficulty
+     *           variants are matched by name in game
+     * show      who sees the arrow: 'others' (default; everybody but the marked
+     *           players) or 'marked' (only marked players, pointing at each other)
+     * distance  yards at which the arrow hides (optional)
+     * time      seconds after which it hides at the latest (optional)
+     *
      * @param array<string,mixed> $in
      * @return array<string,mixed>
      */
     private function arrow(array $in): array
     {
+        foreach (array_diff(array_keys($in), ['mode', 'aura', 'show', 'distance', 'time']) as $unknown) {
+            $this->error("unknown arrow key '$unknown'");
+        }
         $mode = $in['mode'] ?? null;
-        $target = $in['target'] ?? 'player';
+        $show = $in['show'] ?? 'others';
         if (!in_array($mode, ['to', 'away'], true)) {
             $this->error('arrow.mode must be "to" or "away"');
         }
-        if (!in_array($target, ['player', 'spot'], true)) {
-            $this->error('arrow.target must be "player" or "spot"');
+        if (!in_array($show, ['others', 'marked'], true)) {
+            $this->error('arrow.show must be "others" or "marked"');
         }
-        if ($target === 'spot' && (!isset($in['x'], $in['y']))) {
-            $this->error('arrow to a spot needs x and y');
+        $aura = $in['aura'] ?? null;
+        if (!is_int($aura)) {
+            $this->error('arrow.aura must be the spell id of the debuff that marks the player');
+        } elseif ($this->spells->hasClientData() && !$this->spells->existsInClient($aura)) {
+            $this->error("arrow.aura $aura is not in the client Spell.dbc");
+        }
+        foreach (['distance', 'time'] as $key) {
+            if (isset($in[$key]) && (!is_numeric($in[$key]) || $in[$key] <= 0)) {
+                $this->error("arrow.$key must be a positive number");
+            }
         }
 
         return array_filter([
             'mode' => $mode,
-            'target' => $target,
-            'x' => $in['x'] ?? null,
-            'y' => $in['y'] ?? null,
+            'aura' => $aura,
+            'show' => $show === 'others' ? null : $show,
             'distance' => $in['distance'] ?? null,
             'time' => $in['time'] ?? null,
         ], static fn (mixed $v): bool => $v !== null);

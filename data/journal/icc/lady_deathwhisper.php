@@ -71,7 +71,6 @@ return [
                     'spell' => 71363, 'name' => 'Vengeful Shade', 'important' => true,
                     'text' => 'One shade (two on 25-player, three on 25-player heroic) appears, picks a player after 2 s and explodes when it reaches that player. Run from your shade; it disappears after 30 s.',
                     'timer' => ['event' => 'EVENT_SPELL_SUMMON_SHADE', 'first' => 323, 'firstNote' => 'after phase 2 starts'],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
                 ],
                 [
                     'name' => 'Cultist wave (phase 2)', 'icon' => 'Interface\\Icons\\Spell_Shadow_AnimateDead', 'heroicOnly' => true,

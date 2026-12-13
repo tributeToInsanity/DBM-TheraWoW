@@ -167,7 +167,7 @@ return [
                 'heroicOnly' => true,              // optional
                 'size' => 25,                      // optional: only on 10 or 25
                 'timer' => 'EVENT_GAS_SPORE',
-                'arrow' => ['mode' => 'to', 'target' => 'player'],   // optional: 'to' or 'away'
+                'arrow' => ['mode' => 'to', 'aura' => 69279],   // optional, see below
             ],
             ['name' => 'Cultist wave', 'icon' => 'Interface\\Icons\\...', 'text' => '...'],   // no spell
         ],
@@ -194,6 +194,21 @@ script computes at run time is not written; it is added to `verify` instead.
 In the output, `first` and `cd` are `{ min, max }` in seconds. Values that
 differ by difficulty add `byDifficulty`; values that depend on the fight state
 add `conditional = true`.
+
+Arrow keys (the addon shows the arrow through `DBM.Arrow` while a raid member
+carries the debuff):
+
+| Key | Meaning |
+| --- | --- |
+| `mode` | `'to'` or `'away'` |
+| `aura` | spell id of the debuff that marks the player; must exist in the client DBC. Difficulty variants are matched by name in game. |
+| `show` | `'others'` (default): everybody except the marked players sees it. `'marked'`: only marked players, pointing at each other. |
+| `distance` | optional, yards at which the arrow hides |
+| `time` | optional, seconds after which it hides at the latest |
+
+Only give an ability an arrow when a debuff names the player. Abilities whose
+target is not in the combat log (boss target scans, emotes) are left to the
+arrows of the DBM modules.
 
 ## Adding a raid
 

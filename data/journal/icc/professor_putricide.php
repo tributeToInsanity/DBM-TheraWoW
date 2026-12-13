@@ -24,12 +24,12 @@ return [
                 [
                     'spell' => 70447, 'important' => true,
                     'text' => 'Green ooze: roots a random player and crawls towards it. Its explosion is split between everyone near the victim, so the raid stacks on the rooted player while killing the ooze.',
-                    'arrow' => ['mode' => 'to', 'target' => 'player'],
+                    'arrow' => ['mode' => 'to', 'aura' => 70447],
                 ],
                 [
                     'spell' => 70672, 'important' => true,
                     'text' => 'Gas cloud: follows one player who carries ten stacks that tick away one by one. If the cloud catches the player, the remaining stacks hit the whole raid. The target runs, everyone else kills the cloud.',
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
+                    'arrow' => ['mode' => 'away', 'aura' => 70672, 'distance' => 10],
                 ],
                 [
                     'spell' => 70911, 'heroicOnly' => true, 'important' => true,

@@ -159,7 +159,7 @@ final class AppTest extends TestCase
                     [
                         'spell' => 69278, 'roles' => ['ranged', 'healer'], 'important' => true,
                         'text' => ['Spores on players.', 'Stack on them.'], 'timer' => 'EVENT_GAS_SPORE',
-                        'arrow' => ['mode' => 'to'],
+                        'arrow' => ['mode' => 'to', 'aura' => 69279, 'time' => 12],
                     ],
                     ['spell' => 69165, 'text' => 'Three inhales, then Pungent Blight.', 'timer' => ['event' => 'EVENT_INHALE_BLIGHT', 'cd' => 215]],
                     ['spell' => 72296, 'text' => 'Goo on the floor.', 'heroicOnly' => true, 'heroic' => 'Move.', 'timer' => 'EVENT_FESTERGUT_GOO'],
@@ -198,7 +198,7 @@ final class AppTest extends TestCase
         self::assertStringContainsString('cd = { min = 40, max = 45 }', $spore);
         self::assertStringContainsString('source = "boss_festergut.cpp:221"', $spore);
         self::assertStringContainsString('firstSource = "boss_festergut.cpp:125"', $spore);
-        self::assertStringContainsString('arrow = { mode = "to", target = "player" }', $spore);
+        self::assertStringContainsString('arrow = { mode = "to", aura = 69279, time = 12 }', $spore, 'the default "show" is left out');
 
         // Inhale Blight: the repeat is named by source line.
         $inhale = self::between($lua, 'spellId = 69165', 'spellId = 72296');
@@ -236,6 +236,7 @@ final class AppTest extends TestCase
         $abilities[3]['spell'] = 12345; // not in the client
         $abilities[4]['text'] = '';
         $abilities[4]['colour'] = 'red';
+        $abilities[0]['arrow'] = ['mode' => 'sideways', 'aura' => 12345, 'show' => 'nobody', 'target' => 'player', 'time' => 0];
         unset($text['strategy']['melee']);
         $this->writeJournalText($text);
 
@@ -249,6 +250,11 @@ final class AppTest extends TestCase
         self::assertStringContainsString('(spell 12345): spell is not in the client Spell.dbc', $errors);
         self::assertStringContainsString('(Positioning): empty text', $errors);
         self::assertStringContainsString("unknown key 'colour'", $errors);
+        self::assertStringContainsString('arrow.mode must be "to" or "away"', $errors);
+        self::assertStringContainsString('arrow.show must be "others" or "marked"', $errors);
+        self::assertStringContainsString('arrow.aura 12345 is not in the client Spell.dbc', $errors);
+        self::assertStringContainsString("unknown arrow key 'target'", $errors);
+        self::assertStringContainsString('arrow.time must be a positive number', $errors);
         self::assertStringContainsString('strategy.melee is empty', $errors);
         self::assertStringContainsString('nothing written', $errors);
         self::assertFileDoesNotExist($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));

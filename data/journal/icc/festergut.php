@@ -24,7 +24,7 @@ return [
                     'spell' => 69278, 'important' => true,
                     'text' => 'Two players (three on 25-player) carry a spore that bursts after 12 s. The burst damages everyone nearby and gives them one stack of Inoculated. Everyone has to stand next to a carrier.',
                     'timer' => 'EVENT_GAS_SPORE',
-                    'arrow' => ['mode' => 'to', 'target' => 'player'],
+                    'arrow' => ['mode' => 'to', 'aura' => 69279, 'time' => 12],
                 ],
                 [
                     'spell' => 69291,

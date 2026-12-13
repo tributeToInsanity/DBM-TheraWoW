@@ -16,7 +16,7 @@ return [
                     'spell' => 66197, 'important' => true,
                     'text' => 'One player drops fire under its feet every second for a few seconds. Run to the wall and along it, away from everyone.',
                     'timer' => 'EVENT_SPELL_LEGION_FLAME',
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
+                    'arrow' => ['mode' => 'away', 'aura' => 66197, 'distance' => 10],
                 ],
                 [
                     'spell' => 66228, 'important' => true,

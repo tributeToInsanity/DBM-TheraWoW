@@ -58,7 +58,7 @@ return [
                 [
                     'spell' => 70126, 'important' => true,
                     'text' => 'Marks two players (five on 25-player, six on 25-player heroic). 7 s later each is frozen in an Ice Tomb together with anyone standing close. Marked players run to their agreed spots, apart from each other and from the raid.',
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
+                    'arrow' => ['mode' => 'away', 'aura' => 70126, 'distance' => 10],
                 ],
                 [
                     'spell' => 69846, 'important' => true,
@@ -83,7 +83,7 @@ return [
                     'spell' => 70126, 'name' => 'Frost Beacon (phase 3)', 'important' => true,
                     'text' => 'One player at a time is marked and entombed 7 s later. Place the tomb close behind the raid: it is the hiding spot for Mystic Buffet. Break it slowly.',
                     'timer' => ['event' => 'EVENT_ICE_TOMB', 'first' => 640, 'firstNote' => 'after phase 3 starts'],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
+                    'arrow' => ['mode' => 'away', 'aura' => 70126, 'distance' => 10],
                 ],
                 [
                     'spell' => 70117, 'name' => 'Icy Grip (phase 3)', 'important' => true,

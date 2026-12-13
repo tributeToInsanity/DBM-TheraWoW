@@ -43,7 +43,7 @@ return [
                     'spell' => 67574, 'important' => true,
                     'text' => 'He follows one player underground with a line of spikes that gets faster. The chased player runs onto an ice patch; a spike that hits ice stops and he picks a new target.',
                     'timer' => ['event' => 'EVENT_SUBMERGE', 'cd' => 353, 'note' => 'repeat counted from the emerge; he stays down about 65 s'],
-                    'arrow' => ['mode' => 'away', 'target' => 'player'],
+                    'arrow' => ['mode' => 'away', 'aura' => 67574, 'distance' => 15],
                 ],
                 [
                     'spell' => 65774, 'name' => 'Swarm Scarabs', 'roles' => ['tank', 'melee'],

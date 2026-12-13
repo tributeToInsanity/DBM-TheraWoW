@@ -125,21 +125,23 @@ local specWarnBloodlust		= mod:NewSpecialWarningDispel(65980, "MagicDispeller", 
 local specWarnHeroism		= mod:NewSpecialWarningDispel(65983, "MagicDispeller", nil, nil, 1, 2)
 
 -- log timers for this fight are all over the place. I suspect it is due to CC, and thus, only fixes I will do are if debug catches early refreshes.
+-- TheraWoW: the champions only use an ability when its condition holds (range, health, number of enemies) and retry
+-- every 5-10 s otherwise, so each value is the shortest gap the AzerothCore script allows, not a schedule.
 local timerBladestorm		= mod:NewBuffActiveTimer(8, 65947, nil, nil, nil, 2)
-local timerShadowstepCD		= mod:NewCDTimer(30, 66178, nil, nil, nil, 3) -- (25H Lordaeron 2022/09/03) - pull:25.7
+local timerShadowstepCD		= mod:NewCDTimer(30, 66178, nil, nil, nil, 3) -- AC: boss_faction_champions.cpp:1954 (20 s on 25 heroic). Upstream note: (25H Lordaeron 2022/09/03) - pull:25.7
 local timerBlindCD			= mod:NewCDTimer(120, 65960)
-local timerDeathgripCD		= mod:NewCDTimer(20.7, 66017, nil, nil, nil, 3) -- REVIEW! High variance (25H Lordaeron 2022/09/03 || 25H Lordaeron 2022/10/12) - pull:22.9, 31.5, 45.1, 34.9, 24.2, 21.9, 31.1, 61.4, 43.9, 21.5 || pull:62.4, 20.7, 21.3, 41.0
+local timerDeathgripCD		= mod:NewCDTimer(35, 66017, nil, nil, nil, 3) -- AC: boss_faction_champions.cpp:1778. Was 20.7. Upstream note: REVIEW! High variance (25H Lordaeron 2022/09/03 || 25H Lordaeron 2022/10/12) - pull:22.9, 31.5, 45.1, 34.9, 24.2, 21.9, 31.1, 61.4, 43.9, 21.5 || pull:62.4, 20.7, 21.3, 41.0
 local timerBladestormCD		= mod:NewCDTimer(90.1, 65947, nil, nil, nil, 2) -- (25H Lordaeron 2022/09/03) - pull:49.0, 90.1, 90.1
 local timerFrostTrapCD		= mod:NewCDTimer(30, 65880) -- REVIEW! ~5s variance? (25H Lordaeron 2022/09/03 || 25H Lordaeron 2022/09/23-npc:34467 || 25N Lordaeron 2022/10/21-npc:34467) - pull:46.2, 31.8 || pull:22.7, 34.4, 31.6 || pull:47.3, 30.0, 31.8
-local timerDisengageCD		= mod:NewCDTimer(30, 65869) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:32.6, 40.4
+local timerDisengageCD		= mod:NewCDTimer(20, 65869) -- AC: boss_faction_champions.cpp:1293. Was 30. Upstream note: REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:32.6, 40.4
 local timerPsychicScreamCD	= mod:NewCDTimer(30, 65543) -- variance (25H Lordaeron 2022/09/03) - pull:49.1, 30.0, 31.7, 30.1, 33.5, 31.3, 30.6, 44.0, 37.2, 31.0
 local timerBlinkCD			= mod:NewCDTimer(15.1, 65793) -- REVIEW! High variance! diff script per npc? (25H Lordaeron 2022/09/03-npc:34449 || 25H Lordaeron 2022/09/23-npc:34468) - pull:21.1, 17.6, 135.2, 20.2, 44.0, 34.7, 27.3, 18.1, 20.6, 19.2 || pull:19.3, 15.1, 28.5, 15.1, 19.3, 21.2, 92.1, 19.3
 local timerHoJCD			= mod:NewCDTimer(40, 66613) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:178.8
 local timerRepentanceCD		= mod:NewCDTimer(60, 66008)
 local timerHoPCD			= mod:NewCDTimer(300, 66009) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:32.5
 local timerSilenceCD		= mod:NewCDTimer(45, 65542)
-local timerHeroismCD		= mod:NewCDTimer(300, 65983)
-local timerBloodlustCD		= mod:NewCDTimer(300, 65980) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:26.9
+local timerHeroismCD		= mod:NewCDTimer(600, 65983) -- AC: boss_faction_champions.cpp:462, :2113. Was 300.
+local timerBloodlustCD		= mod:NewCDTimer(600, 65980) -- AC: boss_faction_champions.cpp:462, :2113. Was 300. Upstream note: REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:26.9
 
 function mod:SPELL_CAST_SUCCESS(args)
 	local spellId = args.spellId

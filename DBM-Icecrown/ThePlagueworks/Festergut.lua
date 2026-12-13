@@ -16,8 +16,8 @@ mod:RegisterEventsInCombat(
 	"SPELL_CAST_SUCCESS 69278 71221 72296 72615",
 	"SPELL_AURA_APPLIED 69279 69166 71912 72219 72551 72552 72553 69240 71218 73019 73020 69291 72101 72102 72103",
 	"SPELL_AURA_APPLIED_DOSE 69166 71912 72219 72551 72552 72553 69291 72101 72102 72103",
-	"SPELL_AURA_REMOVED 69279",
-	"UNIT_SPELLCAST_SUCCEEDED boss1"
+	"SPELL_AURA_REMOVED 69279"
+--	"UNIT_SPELLCAST_SUCCEEDED boss1" -- AC sends no boss frame for this encounter; the Inhale timer is restarted from SPELL_CAST_START instead
 )
 
 local warnInhaledBlight		= mod:NewStackAnnounce(69166, 3)
@@ -36,9 +36,10 @@ local specWarnGoo			= mod:NewSpecialWarningDodge(72297, true, nil, nil, 1, 2) --
 
 local timerGasSpore			= mod:NewBuffFadesTimer(12, 69279, nil, nil, nil, 3)
 local timerVileGas			= mod:NewBuffFadesTimer(6, 69240, nil, "Ranged", nil, 3)
+local timerVileGasCD		= mod:NewVarTimer("v28-35", 69240, nil, "Ranged", nil, 3) -- AC: boss_festergut.cpp:235
 local timerGasSporeCD		= mod:NewVarTimer("v40-45", 69279, nil, nil, nil, 3, nil, nil, true)	-- AC: 40-45s, reset to 20-25s on Pungent Blight. Added "keep" arg.
 local timerPungentBlight	= mod:NewCDTimer(33.5, 69195, nil, nil, nil, 2)		-- Edited. ~34 seconds after 3rd stack of inhaled. REVIEW! (25H Lordaeron 2022/09/25) - pull:131.4 [33.5]
-local timerInhaledBlight	= mod:NewVarTimer("v33.5-35.01", 69166, nil, nil, nil, 6, nil, nil, true)	-- Timer is based on Aura. ~9s variance on pull, 1.5s variance [33.5-35.0]. Added "keep" arg (25H Lordaeron 2022/09/04 || 25H Lordaeron 2022/09/25) - 34.2, 34.7, *, 34.2 || 34.3, 33.8, 67.5 [33.5-pungent, 34.0], 34.2
+local timerInhaledBlight	= mod:NewCDTimer(34, 69166, nil, nil, nil, 6, nil, nil, true)	-- AC: boss_festergut.cpp:215. Timer is based on the aura, which lands at the end of the 3.5s cast; the event repeats every 34s. Was "v33.5-35.01".
 local timerGastricBloat		= mod:NewTargetTimer(100, 72219, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON)	-- 100 Seconds until expired
 local timerGastricBloatCD	= mod:NewVarTimer("v15-17.5", 72219, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON) -- AC: 15-17.5s
 local timerGooCD			= mod:NewVarTimer("v15-20", 72297, nil, nil, nil, 3) -- AC: 15-20s
@@ -74,7 +75,8 @@ end
 
 function mod:OnCombatStart(delay)
 	berserkTimer:Start(-delay)
-	timerInhaledBlight:Start(sformat("v%s-%s", 28.55-delay, 34-delay)) -- ~5s variance [28.55-34.0]. (25H Lordaeron 2022/09/04 || 25H Lordaeron 2022/09/25 || 25H Lordaeron [2022-11-16]@[22:30:46] || 10H Lordearon [2023-04-05]@[22:46:14] || 25H Lordaeron [2023-06-27]@[20:34:49] || 25H Lordaeron [2023-08-23]@[20:39:56]) - pull:32.0 || pull:32.9 || pull:28.9 || pull:30.6 || pull:34.0 || pull:30.7
+	timerInhaledBlight:Start(sformat("v%s-%s", 28.5-delay, 33.5-delay)) -- AC: boss_festergut.cpp:124 (25-30s) plus the 3.5s cast. Was 28.55-34.
+	timerVileGasCD:Start(sformat("v%s-%s", 30-delay, 40-delay)) -- AC: boss_festergut.cpp:126
 	timerGasSporeCD:Start(sformat("v%s-%s", 20-delay, 25-delay)) -- ~5s variance [20.1 - 24.9]. (25H Lordaeron [2022-09-14]@[20:34:44] || 25H Lordaeron [2022-09-23]@[21:13:34] || 25N Lordaeron [2023-02-10]@[19:23:53] || 25N Lordaeron [2023-02-14]@[20:56:07] || 10H Icecrown [2023-04-05]@[22:46:14] || 25H Lordaeron [2023-04-07]@[19:35:55) - pull:24.1 || pull:24.9 || pull:21.5 || pull:21.1|| pull:20.1|| pull:20.3
 	timerGastricBloatCD:Start(sformat("v%s-%s", 12.6-delay, 15-delay)) -- ~2.5s variance [12.60-15.0]
 	table.wipe(gasSporeTargets)
@@ -99,12 +101,17 @@ function mod:SPELL_CAST_START(args)
 		specWarnPungentBlight:Show()
 		specWarnPungentBlight:Play("aesoon")
 		timerGasSporeCD:Start("v20-25") -- AC: Gas Spore rescheduled to 20-25s on Pungent Blight
+		timerInhaledBlight:Start(37.5) -- AC: boss_festergut.cpp:215. Next Inhale event 34s after this cast started, plus its 3.5s cast.
 	end
 end
 
 function mod:SPELL_CAST_SUCCESS(args)
 	if args:IsSpellID(69278, 71221) then	-- Gas Spore (10 man, 25 man)
 		timerGasSporeCD:Start()
+		if timerVileGasCD:IsStarted() and timerVileGasCD:GetRemaining() < 20 then -- AC: boss_festergut.cpp:222. Vile Gas is pushed to at least 20s after a Gas Spore.
+			timerVileGasCD:Stop()
+			timerVileGasCD:Start(20)
+		end
 	elseif args:IsSpellID(72296, 72615) then	-- Malleable Goo (cast by Putricide, heroic)
 		specWarnGoo:Show()
 		specWarnGoo:Play("watchstep")
@@ -152,6 +159,9 @@ function mod:SPELL_AURA_APPLIED(args)
 		end
 	elseif args:IsSpellID(69240, 71218, 73019, 73020) and args:IsDestTypePlayer() then	-- Vile Gas
 		vileGasTargets[#vileGasTargets + 1] = args.destName
+		if self:AntiSpam(10, "VileGasCD") then
+			timerVileGasCD:Start()
+		end
 		if args:IsPlayer() then
 			specWarnVileGas:Show()
 			specWarnVileGas:Play("scatter")
@@ -176,11 +186,5 @@ function mod:SPELL_AURA_REMOVED(args)
 		if self.Options.SetIconOnGasSpore then
 			self:SetIcon(args.destName, 0)
 		end
-	end
-end
-
-function mod:UNIT_SPELLCAST_SUCCEEDED(_, spellName)
-	if spellName == GetSpellInfo(73032) then -- Pungent Blight
-		timerInhaledBlight:Start()
 	end
 end

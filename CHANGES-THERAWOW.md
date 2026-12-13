@@ -13,6 +13,9 @@ No changes.
 - Focus mode uses the option switches DBM already has (`mod.Options[...]`, checked by every announce, special warning
   and timer). It needs no hook. See the header of `DBM-Journal/Focus.lua` for how switches are recorded and put back.
 - Arrows use `DBM.Arrow:ShowRunTo` / `ShowRunAway` / `Hide` / `IsShown`.
+- The right-click on DBM's minimap icon is added from `DBM-Journal/Minimap.lua`: it wraps `OnClick` and `OnTooltipShow`
+  of the LibDataBroker launcher "DBM" that `DBM-Core/modules/MinimapButton.lua` registers. Left-click, Alt+right-click
+  and Shift-clicks still reach DBM's own handler.
 
 ## DBM-Icecrown
 

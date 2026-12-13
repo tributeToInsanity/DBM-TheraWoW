@@ -919,6 +919,46 @@ test("options panel in DBM-GUI", function()
 	eq(#stub.gui.panels, 1)
 end)
 
+test("right-click on DBM's minimap icon toggles the journal", function()
+	local launcher = stub.launcher
+	DBMJournalFrame:Hide()
+	launcher.OnClick(nil, "RightButton")
+	assert(DBMJournalFrame:IsShown(), "opens")
+	launcher.OnClick(nil, "RightButton")
+	assert(not DBMJournalFrame:IsShown(), "closes")
+	eq(#stub.launcherClicks, 0, "DBM does not see the plain right-click")
+
+	-- Everything else still reaches DBM.
+	launcher.OnClick(nil, "LeftButton")
+	env.alt = true
+	launcher.OnClick(nil, "RightButton")
+	env.alt = false
+	env.shift = true
+	launcher.OnClick(nil, "RightButton")
+	env.shift = false
+	eq(table.concat(stub.launcherClicks, " "), "LeftButton RightButton RightButton")
+	assert(not DBMJournalFrame:IsShown())
+
+	GameTooltip.__lines = {}
+	launcher.OnTooltipShow(GameTooltip)
+	eq(GameTooltip.__lines[1], "Deadly Boss Mods", "DBM's own tooltip first")
+	eq(GameTooltip.__lines[2], L.MINIMAP_HINT)
+
+	ns.Minimap:Hook() -- a second call must not wrap the handlers again
+	launcher.OnClick(nil, "RightButton")
+	assert(DBMJournalFrame:IsShown())
+	DBMJournalFrame:Hide()
+end)
+
+test("the close button lies above the title bar and closes the window", function()
+	ns.Main:Open()
+	local main = ns.Main
+	assert(main.close:GetFrameLevel() > main.titleBar:GetFrameLevel(), "the drag handle must not cover the button")
+	eq(main.titleBar:GetFrameLevel(), main.frame:GetFrameLevel() + 1)
+	DBMJournalFrameClose:Click()
+	assert(not DBMJournalFrame:IsShown())
+end)
+
 test("slash command help and unknown input", function()
 	local before = #stub.chat
 	slash("help")

@@ -128,9 +128,15 @@ function Main:Create()
 	version:SetJustifyV("MIDDLE")
 	version:SetText(ns.version)
 	UI.MakeMovable(frame, titleBar, db)
+	self.titleBar = titleBar
 
 	local close = CreateFrame("Button", "DBMJournalFrameClose", frame, "UIPanelCloseButton")
+	self.close = close
 	close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)
+	-- The title bar is the drag handle and lies under the button. Both are
+	-- children of the window and so share a frame level, which leaves it to
+	-- the client which of the two gets the mouse. Put the button on top.
+	close:SetFrameLevel(titleBar:GetFrameLevel() + 2)
 	close:SetScript("OnClick", function()
 		frame:Hide()
 	end)

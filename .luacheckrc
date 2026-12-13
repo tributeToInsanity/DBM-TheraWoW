@@ -69,6 +69,7 @@ read_globals = {
 	"PlaySound",
 	"GetCursorPosition",
 	"IsShiftKeyDown",
+	"IsAltKeyDown",
 	"ChatEdit_InsertLink",
 	"UIDropDownMenu_CreateInfo",
 	"UIDropDownMenu_AddButton",

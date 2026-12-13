@@ -50,7 +50,7 @@ Back up the `DBM-*` folders in `Interface/AddOns`, delete them, and unpack the z
 ### In game
 
 - `/dbm` opens DBM as usual; the journal has its own panel under the options ("Boss Journal").
-- `/dbmj` opens the journal. `/dbmj role tank|healer|melee|ranged|auto`, `/dbmj focus on|off`,
+- `/dbmj` or a right-click on DBM's minimap icon opens the journal. `/dbmj role tank|healer|melee|ranged|auto`, `/dbmj focus on|off`,
   `/dbmj arrows on|off`, `/dbmj compact`, `/dbmj reset`.
 - With ElvUI loaded the journal window and the compact panel take the ElvUI look (`DBM-Journal/UI/Skin.lua`, written
   against ElvUI 6.09). `/dbmj skin off` and a `/reload` bring back the plain look; the same switch is in the options

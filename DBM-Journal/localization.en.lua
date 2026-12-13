@@ -123,6 +123,7 @@ L.SLASH_HELP = {
 L.SLASH_ROLE_SET = "Role set to %s."
 L.SLASH_ROLE_BAD = "Unknown role. Use tank, healer, melee, ranged or auto."
 L.SLASH_RESET = "Window positions and scale reset."
+L.MINIMAP_HINT = "Right-click to open the Boss Journal"
 L.SKIN_ON = "ElvUI look on. Type /reload to apply it."
 L.SKIN_OFF = "ElvUI look off. Type /reload to apply it."
 L.SKIN_NO_ELVUI = "ElvUI is not loaded."

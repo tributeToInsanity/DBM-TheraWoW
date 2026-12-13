@@ -168,8 +168,18 @@ end
 function Frame:UnregisterEvent(event) self.__events[event] = nil end
 function Frame:UnregisterAllEvents() self.__events = {} end
 Frame.SetFrameStrata = noop
-Frame.SetFrameLevel = noop
-function Frame:GetFrameLevel() return 1 end
+-- Like in the client, a frame starts one level above its parent.
+function Frame:SetFrameLevel(level)
+	assert(type(level) == "number" and level >= 0, "SetFrameLevel: non-negative number expected")
+	self.__level = level
+end
+function Frame:GetFrameLevel()
+	if self.__level then
+		return self.__level
+	end
+	local parent = self.__parent
+	return parent and parent.GetFrameLevel and parent:GetFrameLevel() + 1 or 1
+end
 Frame.SetToplevel = noop
 Frame.EnableMouse = noop
 Frame.EnableMouseWheel = noop
@@ -399,6 +409,7 @@ end
 function GetTime() return env.now end
 function GetCursorPosition() return 500, 300 end
 function IsShiftKeyDown() return env.shift end
+function IsAltKeyDown() return env.alt end
 function PlaySound(name)
 	assert(type(name) == "string")
 	stub.sounds = stub.sounds + 1
@@ -529,8 +540,28 @@ function stub.dbmEvent(event, ...)
 	end
 end
 
+-- DBM's minimap launcher as DBM-Core/modules/MinimapButton.lua registers it.
+-- stub.launcherClicks collects the clicks that reach DBM's own handler.
+stub.launcherClicks = {}
+stub.launcher = {
+	type = "launcher",
+	OnClick = function(_, button)
+		tinsert(stub.launcherClicks, button)
+	end,
+	OnTooltipShow = function(tooltip)
+		tooltip:AddLine("Deadly Boss Mods")
+	end,
+}
+
 LibStub = setmetatable({}, {
 	__call = function(_, name)
+		if name == "LibDataBroker-1.1" then
+			return {
+				GetDataObjectByName = function(_, objectName)
+					return objectName == "DBM" and stub.launcher or nil
+				end,
+			}
+		end
 		if name == "LibGroupTalents-1.0" then
 			return {
 				GetUnitRole = function()

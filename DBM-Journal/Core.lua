@@ -405,6 +405,7 @@ function handlers.PLAYER_LOGIN()
 	end
 
 	ns.Focus:Apply()
+	ns.Minimap:Hook()
 
 	DBM:RegisterCallback("DBM_Pull", function(_, mod)
 		local entry = mod and ns.byKey[mod.id]

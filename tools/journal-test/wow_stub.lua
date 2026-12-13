@@ -273,6 +273,7 @@ stub.events = {
 	UPDATE_SHAPESHIFT_FORM = true, PLAYER_TARGET_CHANGED = true, INSTANCE_ENCOUNTER_ENGAGE_UNIT = true,
 	PLAYER_REGEN_DISABLED = true, PLAYER_REGEN_ENABLED = true, ZONE_CHANGED_NEW_AREA = true,
 	UPDATE_INSTANCE_INFO = true, COMBAT_LOG_EVENT_UNFILTERED = true, PLAYER_LOGOUT = true,
+	PLAYER_ENTERING_WORLD = true,
 }
 
 function stub.newRegion(proto, objectType, name, parent)
@@ -633,6 +634,61 @@ end
 
 -- Loads an addon the way the client does: the files of its .toc in order,
 -- each called with the addon name and the shared private table.
+-- A fake ElvUI 6.09 (3.3.5a), as far as DBM-Journal/UI/Skin.lua uses it: the
+-- global engine table, E.initialized, E:GetModule("Skins") with the Handle...
+-- functions, and the SetTemplate method ElvUI adds to every frame. Each call
+-- is written to the returned table's `calls` list as { kind, object, ... }.
+-- ElvUI starts uninitialised, like before PLAYER_LOGIN; call fake.initialize().
+function stub.installElvUI()
+	local fake = { calls = {} }
+	local function record(kind)
+		return function(_, object, ...)
+			assert(type(object) == "table" and object.__type, kind .. ": a widget is expected")
+			if fake.fail == kind then
+				error("fake ElvUI failure in " .. kind)
+			end
+			tinsert(fake.calls, { kind, object, ... })
+		end
+	end
+	local S = {
+		HandleButton = record("button"),
+		HandleCheckBox = record("check"),
+		HandleCloseButton = record("close"),
+		HandleDropDownBox = record("dropdown"),
+		HandleScrollBar = record("scrollbar"),
+	}
+	local E = { initialized = false }
+	function E:GetModule(name, silent)
+		assert(self == E, "GetModule needs the engine as self")
+		if name == "Skins" and not fake.noSkins then
+			return S
+		end
+		if not silent then
+			error("module " .. tostring(name) .. " not found")
+		end
+	end
+	function Frame:SetTemplate(template)
+		assert(E.initialized, "SetTemplate before ElvUI was initialised")
+		tinsert(fake.calls, { "window", self, template })
+	end
+	function fake.initialize()
+		E.initialized = true
+	end
+	-- How often objects of a kind were skinned.
+	function fake.count(kind)
+		local count = 0
+		for _, call in ipairs(fake.calls) do
+			if call[1] == kind then
+				count = count + 1
+			end
+		end
+		return count
+	end
+	ElvUI = { E, {}, {}, {}, {} }
+	fake.E, fake.S = E, S
+	return fake
+end
+
 function stub.loadAddon(directory, addonName)
 	local ns = {}
 	stub.toc = {}

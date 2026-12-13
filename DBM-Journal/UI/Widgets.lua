@@ -2,6 +2,8 @@ local _, ns = ...
 
 -- Small widget helpers shared by the journal window and the compact panel.
 -- Everything here is plain 3.3.5a frame API: no mixins, no BackdropTemplate.
+-- Widgets made from Blizzard templates are passed to ns.Skin, which gives
+-- them the ElvUI look when ElvUI is loaded (UI/Skin.lua).
 
 local UI = {}
 ns.UI = UI
@@ -52,6 +54,7 @@ function UI.Button(parent, label, width, height, onClick)
 	if onClick then
 		button:SetScript("OnClick", onClick)
 	end
+	ns.Skin:Apply("button", button)
 	return button
 end
 
@@ -70,6 +73,7 @@ function UI.CheckButton(parent, label, onClick)
 		PlaySound(self:GetChecked() and "igMainMenuOptionCheckBoxOn" or "igMainMenuOptionCheckBoxOff")
 		onClick(self, self:GetChecked() and true or false)
 	end)
+	ns.Skin:Apply("check", check)
 	return check
 end
 
@@ -116,6 +120,7 @@ function UI.ScrollArea(parent)
 	content:SetHeight(1)
 	scroll:SetScrollChild(content)
 	scroll.bar = _G[name .. "ScrollBar"]
+	ns.Skin:Apply("scrollbar", scroll.bar)
 	return scroll, content
 end
 

@@ -929,4 +929,8 @@ test("slash command help and unknown input", function()
 end)
 
 io.write(("%d passed, %d failed\n"):format(passed, failed))
-os.exit(failed == 0 and 0 or 1)
+io.flush()
+
+-- The ElvUI look needs ElvUI before the addon loads, so it has a process of its own.
+local skin = os.execute(('"%s" "%s/skin.lua"'):format(arg[-1] or "lua5.1", here))
+os.exit((failed == 0 and skin == 0) and 0 or 1)

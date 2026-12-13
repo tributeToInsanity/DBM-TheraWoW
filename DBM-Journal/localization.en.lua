@@ -106,6 +106,7 @@ L.OPT_COMBAT_hide = "Hide it"
 L.OPT_ROLE = "My role"
 L.OPT_ROLE_HINT = "Automatic uses the talent tree with the most points. Feral druids and death knights count as tanks when their talents or their form say so."
 L.OPT_OBSERVE = "Measure boss ability timers in my fights"
+L.OPT_ELVUI = "Use the ElvUI look for the journal windows (applies after /reload)"
 L.OPT_TEST_COMPACT = "Show compact panel"
 
 L.SLASH_HELP = {
@@ -115,12 +116,17 @@ L.SLASH_HELP = {
 	"/dbmj focus [on|off] - only warnings and timers for your role",
 	"/dbmj arrows [on|off] - arrows to or away from marked players",
 	"/dbmj scale <0.5-1.5> - scale the journal window",
+	"/dbmj skin [on|off] - ElvUI look for the windows (needs ElvUI and a /reload)",
 	"/dbmj reset - reset window positions and scale",
 	"/dbmj options - open the options panel",
 }
 L.SLASH_ROLE_SET = "Role set to %s."
 L.SLASH_ROLE_BAD = "Unknown role. Use tank, healer, melee, ranged or auto."
 L.SLASH_RESET = "Window positions and scale reset."
+L.SKIN_ON = "ElvUI look on. Type /reload to apply it."
+L.SKIN_OFF = "ElvUI look off. Type /reload to apply it."
+L.SKIN_NO_ELVUI = "ElvUI is not loaded."
+L.SKIN_FAILED = "The ElvUI look could not be applied (%s). The journal works without it; /dbmj skin off switches it off."
 L.FOCUS_ON = "Focus mode on for %s: %d DBM warnings and timers switched off in the loaded boss modules."
 L.FOCUS_OFF = "Focus mode off. Your DBM settings are back."
 L.ARROWS_ON = "Arrows on."

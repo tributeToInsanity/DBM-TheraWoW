@@ -90,7 +90,15 @@ local function build()
 	end, function(value)
 		ns.Main:SetScale(value)
 	end)
-	mainScale:SetPoint("TOPLEFT", observe, "BOTTOMLEFT", 12, -24)
+	local lastCheck = observe
+	if ns.Skin:IsAvailable() then
+		lastCheck = check(general, L.OPT_ELVUI, function()
+			return db.elvui
+		end, function(value)
+			ns.Skin:SetEnabled(value)
+		end)
+	end
+	mainScale:SetPoint("TOPLEFT", lastCheck, "BOTTOMLEFT", 12, -24)
 	mainScale.myheight = 60
 
 	local open = general:CreateButton(L.OPT_OPEN, 150, 20, function()

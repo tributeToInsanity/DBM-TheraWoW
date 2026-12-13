@@ -52,6 +52,9 @@ Back up the `DBM-*` folders in `Interface/AddOns`, delete them, and unpack the z
 - `/dbm` opens DBM as usual; the journal has its own panel under the options ("Boss Journal").
 - `/dbmj` opens the journal. `/dbmj role tank|healer|melee|ranged|auto`, `/dbmj focus on|off`,
   `/dbmj arrows on|off`, `/dbmj compact`, `/dbmj reset`.
+- With ElvUI loaded the journal window and the compact panel take the ElvUI look (`DBM-Journal/UI/Skin.lua`, written
+  against ElvUI 6.09). `/dbmj skin off` and a `/reload` bring back the plain look; the same switch is in the options
+  panel. Without ElvUI nothing changes.
 - For calibration (below) install [Transcriptor-WOTLK](https://github.com/Zidras/Transcriptor-WOTLK) as well:
   `tools/deploy install --with-transcriptor=<its Transcriptor folder>`.
 
@@ -81,7 +84,7 @@ report shows which DBM modules no longer match.
 | Tool | Needs | Does |
 |---|---|---|
 | `tools/ac-extract/bin/ac-extract` | PHP 8.2 | `extract`, `diff`, `lua`, `journal`, `calibrate`, `all` for a raid (`icc`, `toc`); see its README |
-| `tools/journal-test/run.lua` | Lua 5.1 | runs DBM-Journal headless against a stub of the 3.3.5a API |
+| `tools/journal-test/run.lua` | Lua 5.1 | runs DBM-Journal headless against a stub of the 3.3.5a API, then `skin.lua` with a faked ElvUI |
 | `luacheck` (`.luacheckrc`) | luacheck | static check of DBM-Journal and the generated data |
 | `tools/deploy` | bash | install into the client with backup, restore, status |
 | `tools/package.sh` | bash, python3 | zip of the addon folders |

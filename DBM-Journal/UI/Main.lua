@@ -107,6 +107,7 @@ function Main:Create()
 	frame:SetToplevel(true)
 	frame:EnableMouse(true)
 	UI.SetBackdrop(frame)
+	ns.Skin:Apply("window", frame)
 	frame:SetScale(db.scale)
 	UI.RestorePosition(frame, db, "CENTER", 0, 0)
 	tinsert(UISpecialFrames, "DBMJournalFrame") -- closes with Escape
@@ -133,6 +134,7 @@ function Main:Create()
 	close:SetScript("OnClick", function()
 		frame:Hide()
 	end)
+	ns.Skin:Apply("close", close)
 
 	-- Left pane
 	local raidDropDown = CreateFrame("Frame", "DBMJournalRaidDropDown", frame, "UIDropDownMenuTemplate")
@@ -140,6 +142,7 @@ function Main:Create()
 	raidDropDown:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD - 17, -32)
 	UIDropDownMenu_SetWidth(raidDropDown, LEFT_WIDTH - 22)
 	UIDropDownMenu_Initialize(raidDropDown, initRaidDropDown)
+	ns.Skin:Apply("dropdown", raidDropDown)
 
 	self.bossButtons = {}
 

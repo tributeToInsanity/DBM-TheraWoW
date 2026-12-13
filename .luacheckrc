@@ -56,6 +56,7 @@ read_globals = {
 	"LibStub",
 	"DBM",
 	"DBM_GUI",
+	"ElvUI", -- optional; only DBM-Journal/UI/Skin.lua looks at it
 
 	-- Frames and font objects
 	"UIParent",

@@ -39,6 +39,7 @@ local defaults = {
 		saved = {}, -- [modName][optionName] = true: DBM switches turned off by Focus mode
 	},
 	arrows = true,
+	elvui = true, -- ElvUI look for the windows when ElvUI is loaded (UI/Skin.lua)
 }
 
 local function applyDefaults(target, source)
@@ -534,6 +535,17 @@ SlashCmdList["DBMJOURNAL"] = function(input)
 		else
 			ns.db.arrows = value
 			ns:Print(value and L.ARROWS_ON or L.ARROWS_OFF)
+		end
+	elseif command == "skin" then
+		if not ns.Skin:IsAvailable() then
+			ns:Print(L.SKIN_NO_ELVUI)
+		else
+			if rest == "on" or rest == "off" then
+				ns.Skin:SetEnabled(rest == "on")
+			else
+				ns.Skin:SetEnabled(not ns.db.elvui)
+			end
+			ns:Print(ns.db.elvui and L.SKIN_ON or L.SKIN_OFF)
 		end
 	elseif command == "options" or command == "config" then
 		ns.Options:Open()

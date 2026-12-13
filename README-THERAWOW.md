@@ -5,8 +5,9 @@ A fork of [DBM-Chromiecraft](https://github.com/5Buttons/DBM-Chromiecraft) for t
 
 - **DBM-Journal**: an in-game boss journal (abilities per phase and role, strategy, timers with their source) for
   Icecrown Citadel and Trial of the Crusader, with a Focus mode and arrows.
-- **Boss timers that follow the AzerothCore scripts** for all twelve Icecrown Citadel encounters. Every changed value
-  names the script line it comes from.
+- **Boss timers that follow the AzerothCore scripts** for all twelve Icecrown Citadel encounters and the five of
+  Trial of the Crusader. Every changed value names the script line it comes from. The Trial of the Crusader values
+  assume a server core from mid-November 2026 or later; see "DBM-Coliseum" in `CHANGES-THERAWOW.md`.
 - **Tooling** that extracts the timers from the AzerothCore sources, compares them with the DBM modules, builds the
   journal data and checks all of it against recorded fights.
 
@@ -60,6 +61,7 @@ Back up the `DBM-*` folders in `Interface/AddOns`, delete them, and unpack the z
 git fetch upstream
 git merge upstream/main
 tools/ac-extract/bin/ac-extract diff icc       # refresh reports/timer-diff-icc.md
+tools/ac-extract/bin/ac-extract diff toc       # and reports/timer-diff-toc.md
 lua5.1 tools/journal-test/run.lua
 luacheck DBM-Journal data/generated tools/journal-test
 tools/deploy install

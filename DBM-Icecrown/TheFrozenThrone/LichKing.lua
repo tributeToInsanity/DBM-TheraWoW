@@ -18,9 +18,9 @@ mod:RegisterEvents(
 )
 
 mod:RegisterEventsInCombat(
-	"SPELL_CAST_START 68981 74270 74271 74272 72259 74273 74274 74275 72143 72146 72147 72148 72262 70358 70498 70541 73779 73780 73781 72762 73539 73650 72350 69242 73800 73801 73802", -- Split into CLEU specific and UNIT_SPELLCAST_START
+	"SPELL_CAST_START 68981 74270 74271 74272 72259 74273 74274 74275 72143 72146 72147 72148 72262 70358 70498 70541 73779 73780 73781 72762 73539 73650 72350 69242 73800 73801 73802 72149 73794 73795 73796", -- Split into CLEU specific and UNIT_SPELLCAST_START
 --	"SPELL_CAST_START 72143 72146 72147 72148 73650 69242 73800 73801 73802", -- CLEU specific
-	"SPELL_CAST_SUCCESS 70337 73912 73913 73914 69409 73797 73798 73799 69200 68980 74325 74326 74327 73654 74295 74296 74297", -- Split into CLEU relevant and UNIT_SPELLCAST_SUCCEEDED. Most were kept since they rely on CLEU payload
+	"SPELL_CAST_SUCCESS 70337 73912 73913 73914 69409 73797 73798 73799 69200 68980 74325 74326 74327 73654 74295 74296 74297 74361 69037", -- Split into CLEU relevant and UNIT_SPELLCAST_SUCCEEDED. Most were kept since they rely on CLEU payload
 --	"SPELL_CAST_SUCCESS 70337 73912 73913 73914 69409 73797 73798 73799 69200 68980 74325 74326 74327", -- CLEU relevant
 	"SPELL_DISPEL",
 	"SPELL_AURA_APPLIED 28747 72754 73708 73709 73710", -- 73650 commented out, no longer needed
@@ -88,6 +88,7 @@ local warnShamblingSoon				= mod:NewSoonAnnounce(70372, 2) --Phase 1 Add
 local warnShamblingHorror			= mod:NewSpellAnnounce(70372, 3) --Phase 1 Add
 local warnDrudgeGhouls				= mod:NewSpellAnnounce(70358, 2) --Phase 1 Add
 local warnShamblingEnrage			= mod:NewTargetNoFilterAnnounce(72143, 3, nil, "Tank|Healer|RemoveEnrage") --Phase 1 Add Ability
+local warnShockwave					= mod:NewSpellAnnounce(72149, 3, nil, "Tank|Melee") -- Shambling Horror frontal cone. AC: boss_the_lich_king.cpp:1795, :1822 (20-25s)
 local warnNecroticPlague			= mod:NewTargetNoFilterAnnounce(70337, 3) --Phase 1+ Ability
 local warnNecroticPlagueJump		= mod:NewAnnounce("WarnNecroticPlagueJump", 4, 70337, nil, nil, nil, 70337) --Phase 1+ Ability
 local warnInfest					= mod:NewCountAnnounce(70541, 3, nil, "Healer|RaidCooldown") --Phase 1 & 2 Ability
@@ -101,7 +102,7 @@ local specWarnTrapNear				= mod:NewSpecialWarningClose(73539, nil, nil, nil, 3, 
 local specWarnEnrage				= mod:NewSpecialWarningSpell(72143, "Tank")
 local specWarnEnrageLow				= mod:NewSpecialWarningSpell(28747, false)
 
-local timerInfestCD					= mod:NewCDCountTimer(21.2, 70541, nil, "Healer|RaidCooldown", nil, 5, nil, DBM_COMMON_L.HEALER_ICON, true) -- 4s variance [21-25] Added "keep" arg. (10N Icecrown 2022/08/25 || 25H Lordaeron 2022/09/03) - 23.1, 22.9, 22.8, Stage 2/84.3, 12.4/96.8, 23.6, 22.2, 21.7, 22.1, 22.7, 22.0, 23.5, 22.0 || 23.0, 21.2, 24.5, 22.8, 22.1, Stage 2/72.4, 12.5/84.9, 22.1, 21.2, 23.9, 23.3, 22.7, 23.1, 22.9, 23.5 ; 22.6, 21.2, 24.8, 22.9, 22.5, Stage 2/72.4, 12.5/84.9, 21.3, 21.6, 22.4, 21.5
+local timerInfestCD					= mod:NewCDCountTimer(22.5, 70541, nil, "Healer|RaidCooldown", nil, 5, nil, DBM_COMMON_L.HEALER_ICON, true) -- AC: boss_the_lich_king.cpp:1061 (fixed). Was 21.2. Upstream note: 4s variance [21-25] Added "keep" arg. (10N Icecrown 2022/08/25 || 25H Lordaeron 2022/09/03) - 23.1, 22.9, 22.8, Stage 2/84.3, 12.4/96.8, 23.6, 22.2, 21.7, 22.1, 22.7, 22.0, 23.5, 22.0 || 23.0, 21.2, 24.5, 22.8, 22.1, Stage 2/72.4, 12.5/84.9, 22.1, 21.2, 23.9, 23.3, 22.7, 23.1, 22.9, 23.5 ; 22.6, 21.2, 24.8, 22.9, 22.5, Stage 2/72.4, 12.5/84.9, 21.3, 21.6, 22.4, 21.5
 local timerNecroticPlagueCleanse	= mod:NewTimer(5, "TimerNecroticPlagueCleanse", 70337, "Healer", nil, 5, DBM_COMMON_L.HEALER_ICON, nil, nil, nil, nil, nil, nil, 70337)
 local timerNecroticPlagueCD			= mod:NewCDTimer(30, 70337, nil, nil, nil, 3, nil, DBM_COMMON_L.DISEASE_ICON, true) -- 3s variance [30.1-32.9] Added "keep" arg. (10N Icecrown 2022/08/20 || 10N Icecrown 2022/08/25 || 25H Lordaeron 2022/09/03) - 32.8, 31.6 ; 32.7 ; 31.2;  31.7, 32.7 || 30.2 || 32.3, 32.9 ; 31.3, 31.9 ; 32.9, 30.4 ; 30.7, 31.7 ; 30.1, 30.2 ; 32.6, 31.2 ; 31.1 ; 32.5, 30.3, 31.7
 local timerEnrageCD					= mod:NewCDCountTimer("d20", 72143, nil, "Tank|RemoveEnrage", nil, 5, nil, DBM_COMMON_L.ENRAGE_ICON--[[, true]]) -- String timer starting with "d" means "allowDouble". 5s variance [20.1-24.7]. Disabled "keep" arg since cast can be stun-skipped. (25H Lordaeron 2022/09/03) - 20.5, 24.7
@@ -137,7 +138,7 @@ local specWarnValkyrLow				= mod:NewSpecialWarning("SpecWarnValkyrLow", nil, nil
 
 local timerSoulreaper				= mod:NewTargetTimer(5.1, 69409, nil, "Tank|Healer|TargetedCooldown")
 local timerSoulreaperCD				= mod:NewCDCountTimer(30.5, 69409, nil, "Tank|Healer|TargetedCooldown", nil, 5, nil, DBM_COMMON_L.TANK_ICON)
-local timerDefileCD					= mod:NewCDCountTimer(32, 72762, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON, true, 1, 4) -- REVIEW! ~3s variance [32-34.7]. Added "keep" arg, but might need sync for Normal Harvest Soul since CLEU could be OOR - need Normal log from a harvested soul - (25H Lordaeron 2022/09/26_wipe1 || 25H Lordaeron 2022/09/26_wipe2 || 25H Lordaeron 2022/09/26_wipe3 || 25H Lordaeron 2022/09/26_wipe4 || 25H Lordaeron 2022/09/26_wipe5 || 25H Lordaeron 2022/09/26_wipe6 || 10N Lordaeron 2022/10/08) - 33.8, 34.2, 32.3, 34.0, 32.8 || 32.4, 34.5, 33.6, 34.4, 33.7 || 33.4, 32.1, 33.0, 32.5, 33.5, 33.3, 33.5 || 33.6, 33.4, 33.0 || Stage 2/37.5, 32.2, 32.0, 33.0, 33.5, 32.1, 32.1, 33.4, Stage 2.5/25.8, Stage 3/62.5, 64.0/126.6/152.4, 32.7, 73.6, 32.6, 74.5 || 32.6, 34.7, 32.5, 34.2, 33.7 || Stage 2/37.5, 32.1, 32.8, Stage 2.5/24.2, Stage 3/62.5, 32.9/95.5/119.6, 32.7, 32.7, 32.9
+local timerDefileCD					= mod:NewCDCountTimer(32.5, 72762, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON, true, 1, 4) -- AC: boss_the_lich_king.cpp:1123. Was 32. Upstream note: REVIEW! ~3s variance [32-34.7]. Added "keep" arg, but might need sync for Normal Harvest Soul since CLEU could be OOR - need Normal log from a harvested soul - (25H Lordaeron 2022/09/26_wipe1 || 25H Lordaeron 2022/09/26_wipe2 || 25H Lordaeron 2022/09/26_wipe3 || 25H Lordaeron 2022/09/26_wipe4 || 25H Lordaeron 2022/09/26_wipe5 || 25H Lordaeron 2022/09/26_wipe6 || 10N Lordaeron 2022/10/08) - 33.8, 34.2, 32.3, 34.0, 32.8 || 32.4, 34.5, 33.6, 34.4, 33.7 || 33.4, 32.1, 33.0, 32.5, 33.5, 33.3, 33.5 || 33.6, 33.4, 33.0 || Stage 2/37.5, 32.2, 32.0, 33.0, 33.5, 32.1, 32.1, 33.4, Stage 2.5/25.8, Stage 3/62.5, 64.0/126.6/152.4, 32.7, 73.6, 32.6, 74.5 || 32.6, 34.7, 32.5, 34.2, 33.7 || Stage 2/37.5, 32.1, 32.8, Stage 2.5/24.2, Stage 3/62.5, 32.9/95.5/119.6, 32.7, 32.7, 32.9
 local timerSummonValkyr				= mod:NewCDCountTimer(45.2, 69037, nil, nil, nil, 1, 71844, DBM_COMMON_L.DAMAGE_ICON, true, 2, 3) -- 5s variance [45-50]. Added "keep" arg (25H Lordaeron 2022/09/21_wipe1 || 25H Lordaeron 2022/09/21_wipe2 || 25H Lordaeron 2022/09/21_kill) - 46.5, 47.1, 45.2 || 50.0, 46.8, 46.2 || 47.8, 48.1, 47.8
 
 local soundDefileOnYou				= mod:NewSoundYou(72762)
@@ -160,7 +161,7 @@ local specWarnHarvestSouls			= mod:NewSpecialWarningSpell(73654, nil, nil, nil, 
 
 local timerHarvestSoul				= mod:NewTargetTimer(6, 68980)
 local timerHarvestSoulCD			= mod:NewNextTimer(75, 68980, nil, nil, nil, 6)
-local timerVileSpirit				= mod:NewNextTimer(30.5, 70498, nil, nil, nil, 1)
+local timerVileSpirit				= mod:NewNextTimer(30, 70498, nil, nil, nil, 1) -- AC: boss_the_lich_king.cpp:1158. Was 30.5.
 local timerRestoreSoul				= mod:NewCastTimer(40, 73650, nil, nil, nil, 6)
 local timerRoleplay					= mod:NewTimer(162, "TimerRoleplay", 72350, nil, nil, 6)
 
@@ -210,6 +211,7 @@ local grabIcon = 2
 --	local maxValks = mod:IsDifficulty("normal25", "heroic25") and 3 or 1
 local warnedAchievement = false
 local lastPlague
+local vileSpiritDue -- GetTime() of the next Vile Spirits cast, needed for the heroic Frostmourne room
 
 --[[
 local function numberOfValkyrTargets(tbl)
@@ -275,8 +277,8 @@ local function NextPhase(self, delay)
 	self.vb.soulReaperCount = 0
 	if self.vb.phase == 1 then
 		berserkTimer:Start(-delay)
-		warnShamblingSoon:Schedule(15-delay)
-		timerShamblingHorror:Start(20-delay)
+		warnShamblingSoon:Schedule(11-delay)
+		timerShamblingHorror:Start(16-delay) -- AC: boss_the_lich_king.cpp:707 (cast starts at 15s) plus the 1s cast of 70372; the timer counts to the summon. Was 20.
 		timerDrudgeGhouls:Start(10-delay)
 		if self:IsHeroic() then
 			timerTrapCD:Start(-delay)
@@ -289,12 +291,12 @@ local function NextPhase(self, delay)
 		if self.Options.ShowFrame then
 			self:CreateFrame()
 		end
-		timerSummonValkyr:Start(17, self.vb.valkyrWaveCount+1) -- (25H Lordaeron 2022/09/21_wipe1 || 25H Lordaeron 2022/09/21_wipe2 || 25H Lordaeron 2022/09/21_kill || 25H Lordaeron 2022/09/26_wipe3 || 25H Lordaeron 2022/09/26_wipe6) - 17.5 || 17.5 || 17.4 || 17.3 || 17.0
+		timerSummonValkyr:Start(20, self.vb.valkyrWaveCount+1) -- AC: boss_the_lich_king.cpp:1022. Was 17.
 		timerSoulreaperCD:Start(40, self.vb.soulReaperCount+1)
 		soundSoulReaperSoon:Schedule(40-2.5, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\soulreaperSoon.mp3")
-		timerDefileCD:Start(37.5, self.vb.defileCount+1)
-		timerInfestCD:Start(12.2, self.vb.infestCount+1) -- 0.3s variance [12.2-12.5] (10N Icecrown 2022/08/25 || 25H Lordaeron 2022/09/03) - 12.4 || 12.5; 12.5; 12.5; 12.2; 12.5; 12.5; 12.5
-		soundInfestSoon:Schedule(12.2-2, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\infestSoon.mp3")
+		timerDefileCD:Start(38, self.vb.defileCount+1) -- AC: boss_the_lich_king.cpp:1024. Was 37.5.
+		timerInfestCD:Start(14, self.vb.infestCount+1) -- AC: boss_the_lich_king.cpp:1021. Was 12.2.
+		soundInfestSoon:Schedule(14-2, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\infestSoon.mp3")
 		warnDefileSoon:Schedule(33, self.vb.defileCount+1)
 		warnDefileSoon:ScheduleVoice(33, "scatter") -- Voice Pack - Scatter.ogg: "Spread!"
 		self:RegisterShortTermEvents(
@@ -304,13 +306,14 @@ local function NextPhase(self, delay)
 	elseif self.vb.phase == 3 then
 		warnPhase3:Show()
 		warnPhase3:Play("pthree")
-		timerVileSpirit:Start(17)
-		timerSoulreaperCD:Start(37.5, self.vb.soulReaperCount+1)
-		soundSoulReaperSoon:Schedule(37.5-2.5, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\soulreaperSoon.mp3")
+		timerVileSpirit:Start(20) -- AC: boss_the_lich_king.cpp:1038. Was 17.
+		vileSpiritDue = GetTime() + 20
+		timerSoulreaperCD:Start(40, self.vb.soulReaperCount+1) -- AC: boss_the_lich_king.cpp:1036. Was 37.5.
+		soundSoulReaperSoon:Schedule(40-2.5, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\soulreaperSoon.mp3")
 		timerDefileCD:Start(38, self.vb.defileCount+1) -- AC: 38s
 		warnDefileSoon:Schedule(38-5, self.vb.defileCount+1)
 		warnDefileSoon:ScheduleVoice(38-5, "scatter")
-		timerHarvestSoulCD:Start(13.6) -- REVIEW! variance? (25H Lordaeron 2022/10/21 || 25H Lordaeron 2022/11/16) - 13.6 || 14.0
+		timerHarvestSoulCD:Start(14) -- AC: boss_the_lich_king.cpp:1039. Was 13.6.
 --		if self:IsHeroic() then
 --			self:RegisterShortTermEvents(
 --				"ZONE_CHANGED"
@@ -322,13 +325,20 @@ end
 local function leftFrostmourne(self)
 	DBM:Debug("Left Frostmourne")
 	DBM:AddSpecialEventToTranscriptorLog("Left Frostmourne")
-	timerHarvestSoulCD:Start(58.72) -- Subtract [58.72]s from Exit FM to next CAST_SUCCESS diff. Timestamps: Harvest cast success > Enter Frostmourne (SAA 73655) > Exit FM (SAR 73655) > Harvest cast. (25H Lordaeron [2023-08-23]@[22:14:48]) - "Harvest Souls-74297-npc:36597-3706 = pull:452.4/Stage 3/14.0, 107.3, 107.2" => '107.3 calculation as follows': 452.42 > 458.44 [6.02] > 500.97 [42.53/48.55] > 559.69 [58.72/101.25/107.27]
+	timerHarvestSoulCD:Start("v52-62") -- AC: boss_the_lich_king.cpp:1181 (100-110s after the previous Harvest Souls); the room is left 48s after that cast (6s + 2s + the 40s cast of Restore Soul). Was 58.72.
 	timerDefileCD:Start(1.5, self.vb.defileCount+1) -- As soon as the group leaves FM
 	warnDefileSoon:Show(self.vb.defileCount+1)
 	warnDefileSoon:Play("scatter") -- Voice Pack - Scatter.ogg: "Spread!"
-	timerSoulreaperCD:Start(3.5, self.vb.soulReaperCount+1) -- After Defile cast (+2s)
-	soundSoulReaperSoon:Schedule(3.5-2.5, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\soulreaperSoon.mp3")
-	timerVileSpirit:Start(7.81) -- (25H Lordaeron [2023-09-13]@[22:13:36]) - "Vile Spirits-70498-npc:36597-4244 = pull:518.95/Left Frostmourne/7.81, 40.11, Left Frostmourne/59.17, 7.81/66.98, 39.97, Left Frostmourne/59.45"
+	timerSoulreaperCD:Start("v8-13", self.vb.soulReaperCount+1) -- AC: boss_the_lich_king.cpp:752 (1s after the teleport back) plus :1010 (7-12s). Was 3.5.
+	soundSoulReaperSoon:Schedule(8-2.5, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\soulreaperSoon.mp3")
+	-- AC: boss_the_lich_king.cpp:1177. Harvest Souls pushes the pending Vile Spirits back by 52.5s, so the next
+	-- cast depends on how much time was left before the room. 10.5s is the value for the first room (Harvest
+	-- Souls 14s and Vile Spirits 20s after Quake). Was a fixed 7.81.
+	local vileSpiritIn = vileSpiritDue and (vileSpiritDue - GetTime()) or 10.5
+	if vileSpiritIn < 0.5 then
+		vileSpiritIn = 0.5
+	end
+	timerVileSpirit:Start(vileSpiritIn)
 end
 
 local function RestoreWipeTime(self)
@@ -413,11 +423,7 @@ function mod:SPELL_CAST_START(args)
 		self.vb.ragingSpiritCount = 1
 		warnRemorselessWinter:Show()
 		timerPhaseTransition:Start()
-		if self.vb.phase == 1.5 then
-			timerRagingSpiritCD:Start(6, self.vb.ragingSpiritCount) -- Fixed timer, confirmed after log review 2022/09/26: 6.0 for first intermission
-		else
-			timerRagingSpiritCD:Start(5, self.vb.ragingSpiritCount) -- Fixed timer, confirmed after log review 2022/09/26: 5.0 for second intermission
-		end
+		timerRagingSpiritCD:Start(4, self.vb.ragingSpiritCount) -- AC: boss_the_lich_king.cpp:948 and :960, same value in both transitions. Was 6 (first) and 5 (second).
 		warnShamblingSoon:Cancel()
 		timerShamblingHorror:Cancel()
 		timerDrudgeGhouls:Cancel()
@@ -447,6 +453,8 @@ function mod:SPELL_CAST_START(args)
 		timerEnrageCD:Unschedule(nil, shamblingCount, args.sourceGUID)
 		timerEnrageCD:Start(nil, shamblingCount, args.sourceGUID)
 		timerEnrageCD:Schedule(25, nil, shamblingCount, args.sourceGUID) -- has to be the highest possible timer
+	elseif args:IsSpellID(72149, 73794, 73795, 73796) then -- Shockwave (Shambling Horror)
+		warnShockwave:Show()
 	elseif spellId == 72262 then -- Quake (phase transition end)
 		self.vb.ragingSpiritCount = 0
 		warnQuake:Show()
@@ -463,6 +471,7 @@ function mod:SPELL_CAST_START(args)
 	elseif spellId == 70498 then -- Vile Spirits
 		warnSummonVileSpirit:Show()
 		timerVileSpirit:Start()
+		vileSpiritDue = GetTime() + 30
 	elseif args:IsSpellID(70541, 73779, 73780, 73781) then -- Infest
 		self.vb.infestCount = self.vb.infestCount + 1
 		warnInfest:Show(self.vb.infestCount)
@@ -475,8 +484,8 @@ function mod:SPELL_CAST_START(args)
 		self:BossTargetScanner(36597, "DefileTarget", 0.02, 15)
 		warnDefileSoon:Cancel()
 		warnDefileSoon:CancelVoice()
-		warnDefileSoon:Schedule(27, self.vb.defileCount+1)
-		warnDefileSoon:ScheduleVoice(27, "scatter")
+		warnDefileSoon:Schedule(27.5, self.vb.defileCount+1)
+		warnDefileSoon:ScheduleVoice(27.5, "scatter")
 		timerDefileCD:Start(nil, self.vb.defileCount+1)
 	elseif spellId == 73539 then -- Shadow Trap (Heroic)
 		self:BossTargetScanner(36597, "TrapTarget", 0.02, 10)
@@ -530,7 +539,7 @@ function mod:SPELL_CAST_SUCCESS(args)
 	elseif spellId == 69200 then -- Raging Spirit
 		self.vb.ragingSpiritCount = self.vb.ragingSpiritCount + 1
 		tinsert(ragingSpiritsGUIDs, "unknownSpiritGUID")
-		timerSoulShriekCD:Start("v18-20", "unknownSpiritGUID") -- spirit GUID is unknown, and it would be expensive to both retrieve it later and to manipulate the timer, so we just use a dummy GUID to cancel later
+		timerSoulShriekCD:Start("v12-15", "unknownSpiritGUID") -- AC: boss_the_lich_king.cpp:2230 (12-15s after the spirit spawns; the cast is instant). Was "v18-20". TODO verify in game. Upstream note: spirit GUID is unknown, and it would be expensive to both retrieve it later and to manipulate the timer, so we just use a dummy GUID to cancel later
 		if args:IsPlayer() then
 			specWarnRagingSpirit:Show()
 			specWarnRagingSpirit:Play("targetyou")
@@ -562,6 +571,9 @@ function mod:SPELL_CAST_SUCCESS(args)
 		--specWarnHarvestSouls:Play("phasechange")
 --		timerHarvestSoulCD:Start(106.1) -- Custom edit to make Harvest Souls timers work again. REVIEW! 1s variance? (25H Lordaeron 2022/09/03 || 25H Lordaeron 2022/11/16) - 106.4, 107.5, 106.5 || 106.1, 106.3, 106.6
 		timerVileSpirit:Cancel()
+		if vileSpiritDue then
+			vileSpiritDue = vileSpiritDue + 52.5 -- AC: boss_the_lich_king.cpp:1177
+		end
 		timerSoulreaperCD:Cancel()
 		soundSoulReaperSoon:Cancel()
 		timerDefileCD:Cancel()
@@ -570,6 +582,8 @@ function mod:SPELL_CAST_SUCCESS(args)
 		self:SetWipeTime(50)--We set a 45 sec min wipe time to keep mod from ending combat if you die while rest of raid is in frostmourn
 		self:Schedule(50, RestoreWipeTime, self)
 --		self:Schedule(48.55, leftFrostmourne, self) -- Subtract [48.55]s from Exit FM to last CAST_SUCCESS diff. Timestamps: Harvest cast success > Enter Frostmourne (SAA 73655) > Exit FM (SAR 73655) > Exit FM (ZONE_CHANGED) > Harvest cast. (25H Lordaeron [2023-08-23]@[22:14:48]) - "Harvest Souls-74297-npc:36597-3706 = pull:452.4/Stage 3/14.0, 107.3, 107.2" => '107.3 calculation as follows': 452.42 > 458.44 [6.02] > 500.97 [42.53/48.55] > 501.39 [0.42/42.95/48.97] > 559.69 [58.30/58.72/101.25/107.27]
+	elseif spellId == 74361 or spellId == 69037 then -- Summon Val'kyr Periodic (25) / Summon Val'kyr (10). AC: boss_the_lich_king.cpp:1145
+		self:ValkyrWave()
 	end
 end
 
@@ -627,6 +641,7 @@ end
 function mod:SPELL_SUMMON(args)
 	local spellId = args.spellId
 	if spellId == 69037 then -- Summon Val'kyr
+		self:ValkyrWave()
 		if self.Options.ShowFrame then
 			self:CreateFrame()
 		end
@@ -656,8 +671,10 @@ function mod:SPELL_SUMMON(args)
 		warnShamblingHorror:Show()
 		warnShamblingSoon:Schedule(55)
 		timerShamblingHorror:Start()
-		timerEnrageCD:Start(12.3, shamblingCount, args.destGUID) -- -20s from Shambling Enrage summon. 34.4 || 34.3; 32.3; 33.4
-		timerEnrageCD:Schedule(12.3+2, nil, shamblingCount, args.destGUID) -- apparently on Warmane if you stun on pre-cast, it skips the Enrage. Couldn't repro on test server nor validate it, but doesn't really hurt because SCS has Restart method
+		-- AC: boss_the_lich_king.cpp:1796 (11-14s). The horror's events only run once it has a victim, which
+		-- is forced 5s after the summon (:862) unless somebody hits it earlier. Was 12.3. TODO verify in game.
+		timerEnrageCD:Start("v11-19", shamblingCount, args.destGUID) -- Upstream note: -20s from Shambling Enrage summon. 34.4 || 34.3; 32.3; 33.4
+		timerEnrageCD:Schedule(19, nil, shamblingCount, args.destGUID) -- Upstream note: apparently on Warmane if you stun on pre-cast, it skips the Enrage. Couldn't repro on test server nor validate it, but doesn't really hurt because SCS has Restart method
 	end
 end
 
@@ -837,16 +854,23 @@ function mod:UNIT_SPELLCAST_START(_, spellName)
 end
 ]]
 
+-- One call per wave. The unit event only fires while the Lich King is somebody's target or focus, so the
+-- combat log events of the same casts (SPELL_CAST_SUCCESS 74361 / 69037, SPELL_SUMMON 69037) call this too.
+function mod:ValkyrWave()
+	if not self:AntiSpam(5, 4) then return end
+	table.wipe(valkyrTargets)	-- reset valkyr cache for next round
+	grabIcon = 2
+	self.vb.valkIcon = 2
+	self.vb.valkyrWaveCount = self.vb.valkyrWaveCount + 1
+	warnSummonValkyr:Show(self.vb.valkyrWaveCount)
+	timerSummonValkyr:Start(nil, self.vb.valkyrWaveCount+1)
+end
+
 function mod:UNIT_SPELLCAST_SUCCEEDED(_, spellName)
 --	if spellName == soulshriek and mod:LatencyCheck() then
 --		self:SendSync("SoulShriek", UnitGUID(uId))
-	if (spellName == GetSpellInfo(74361) or spellName == GetSpellInfo(69037)) and self:AntiSpam(5, 4) then -- Summon Val'kyr Periodic (10H, 25N, 25H) | Summon Val'kyr (10N)
-		table.wipe(valkyrTargets)	-- reset valkyr cache for next round
-		grabIcon = 2
-		self.vb.valkIcon = 2
-		self.vb.valkyrWaveCount = self.vb.valkyrWaveCount + 1
-		warnSummonValkyr:Show(self.vb.valkyrWaveCount)
-		timerSummonValkyr:Start(nil, self.vb.valkyrWaveCount+1)
+	if spellName == GetSpellInfo(74361) or spellName == GetSpellInfo(69037) then -- Summon Val'kyr Periodic (10H, 25N, 25H) | Summon Val'kyr (10N)
+		self:ValkyrWave()
 	--[[
 	elseif spellName == GetSpellInfo(73654) then -- Harvest Souls (Heroic)
 		specWarnHarvestSouls:Show()

@@ -20,7 +20,7 @@ mod:RegisterEventsInCombat(
 	"SPELL_AURA_REMOVED 72385 72441 72442 72443",
 	"SPELL_SUMMON 72172 72173 72356 72357 72358",
 	"UNIT_DIED",
-	"UNIT_HEALTH boss1"
+	"UNIT_HEALTH boss1 target focus mouseover" -- AC sends no boss frame for this encounter (no SendEncounterUnit in boss_deathbringer_saurfang.cpp)
 )
 
 --local canShadowmeld = select(2, UnitRace("player")) == "NightElf"
@@ -174,7 +174,7 @@ function mod:SPELL_CAST_SUCCESS(args)
 			specwarnRuneofBloodYou:Show()
 		end
 		timerRuneofBlood:Start()
-	elseif spellId == 72769 then
+	elseif spellId == 72769 and self:AntiSpam(5, "ScentOfBlood") then -- AC: every living Blood Beast casts it (boss_deathbringer_saurfang.cpp:1939)
 		specWarnScentofBlood:Show()
 	elseif args:IsSpellID(72385, 72441, 72442, 72443) then -- Boiling Blood
 		self.vb.boilingBloodIcon = 1

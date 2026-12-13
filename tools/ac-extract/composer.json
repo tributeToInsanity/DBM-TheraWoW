@@ -1,0 +1,29 @@
+{
+    "name": "dbm-therawow/ac-extract",
+    "description": "Extracts boss timers from AzerothCore scripts and compares them with DBM modules",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "AcExtract\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AcExtract\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

@@ -111,6 +111,29 @@ The report is a mechanical baseline. Delays set from phase changes ("AC
 other") are listed but not judged; `docs/RECON.md` section 4 has the manual
 analysis.
 
+### Changes against upstream
+
+After the summary the report lists every timer value in the raid's DBM folder
+that differs from a baseline commit: timer definitions
+(`mod:New...Timer(value, ...)`) and `:Start()` / `:Restart()` / `:Update()`
+calls, each with old value, new value and source.
+
+```sh
+tools/ac-extract/bin/ac-extract diff icc                      # baseline: upstream/main
+tools/ac-extract/bin/ac-extract diff icc --baseline=v1.2.3    # any git ref
+```
+
+The baseline is the merge base of that ref and `HEAD`, so new upstream commits
+that are not merged yet do not show up as changes. The list is built from the
+module sources (line diff against `git show <base>:<file>`), uncommitted edits
+included. The "AC source" column is the `-- AC: <file>:<line>` comment next to
+the value: on the same line, on the lines directly above it, or on the timer's
+definition. Text after `Was`, `Upstream note` or `TODO` is left out. A call
+that only moved to another function with the same value is not listed.
+
+Without a git repository, or when `upstream/main` does not exist, the section
+is skipped. An explicit `--baseline` that cannot be resolved is an error.
+
 ## Journal data
 
 `journal <raid>` builds the data file the DBM-Journal addon ships. It merges

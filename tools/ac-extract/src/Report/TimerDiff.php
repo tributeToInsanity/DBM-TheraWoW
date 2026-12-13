@@ -36,8 +36,9 @@ final class TimerDiff
      * @param array<string,mixed> $raid
      * @param array<string,array<string,mixed>> $extracts boss key => extract
      * @param array<string,?ModuleParser> $modules boss key => module
+     * @param ?string $changes ready-made "Changes against upstream" section, placed after the summary
      */
-    public function render(array $raid, array $extracts, array $modules): string
+    public function render(array $raid, array $extracts, array $modules, ?string $changes = null): string
     {
         $sections = [];
         $summary = [];
@@ -91,7 +92,7 @@ final class TimerDiff
             $totalUnparsed
         );
 
-        return $out . implode("\n", $sections);
+        return $out . ($changes ?? '') . implode("\n", $sections);
     }
 
     /**

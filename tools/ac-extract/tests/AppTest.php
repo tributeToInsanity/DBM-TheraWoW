@@ -101,6 +101,46 @@ final class AppTest extends TestCase
         self::assertStringContainsString('difficulties = { "10H", "25H" }', $lua);
     }
 
+    public function testDiffListsChangesAgainstAGitBaseline(): void
+    {
+        $dbm = $this->workspace->path('dbm');
+        $git = static function (string ...$args) use ($dbm): void {
+            exec('git -C ' . escapeshellarg($dbm) . ' -c user.name=test -c user.email=test@example.invalid ' . implode(' ', array_map('escapeshellarg', $args)) . ' 2>&1', $out, $code);
+            self::assertSame(0, $code, implode("\n", $out));
+        };
+        $git('init', '-q');
+        $git('add', '-A');
+        $git('commit', '-q', '-m', 'baseline');
+        self::assertSame(0, $this->runApp(['extract', 'mini']), $this->read($this->stderr));
+
+        self::assertSame(0, $this->runApp(['diff', 'mini', '--baseline=HEAD']), $this->read($this->stderr));
+        self::assertStringContainsString('No timer value differs from the baseline.', (string) file_get_contents($this->workspace->path('out/reports/timer-diff-mini.md')));
+
+        $module = $this->workspace->path('dbm/DBM-Icecrown/ThePlagueworks/Festergut.lua');
+        $lua = (string) file_get_contents($module);
+        self::assertSame(1, preg_match('/^local (timer\w+)\s*=\s*mod:New\w*Timer\(([^,)]+)/m', $lua, $m));
+        file_put_contents($module, str_replace($m[0], "local {$m[1]} = mod:NewCDTimer(99", $lua) . "\n-- trailing change\n");
+        $this->workspace->write('dbm/DBM-Icecrown/Trash.lua', "local timerNew = mod:NewNextTimer(7, 1) -- AC: boss_festergut.cpp:1\n");
+
+        self::assertSame(0, $this->runApp(['diff', 'mini', '--baseline=HEAD']), $this->read($this->stderr));
+        $report = (string) file_get_contents($this->workspace->path('out/reports/timer-diff-mini.md'));
+        self::assertStringContainsString('### Festergut (`DBM-Icecrown/ThePlagueworks/Festergut.lua`)', $report);
+        self::assertStringContainsString("| `{$m[1]}` | definition (NewCDTimer) | `{$m[2]}` | `99` | - |", $report);
+        self::assertStringContainsString('### Trash (`DBM-Icecrown/Trash.lua`)', $report, 'untracked module files are listed too');
+        self::assertStringContainsString('| `timerNew` | definition (NewNextTimer) | new | `7` | boss_festergut.cpp:1 | L1 |', $report);
+        self::assertLessThan(strpos($report, '## 1. Festergut'), strpos($report, '## Changes against upstream'), 'section sits between summary and boss sections');
+
+        self::assertSame(1, $this->runApp(['diff', 'mini', '--baseline=no-such-ref']));
+        self::assertStringContainsString('Cannot resolve baseline no-such-ref', $this->read($this->stderr));
+    }
+
+    public function testDiffWithoutGitRepositorySkipsTheChangesSection(): void
+    {
+        self::assertSame(0, $this->runApp(['extract', 'mini']), $this->read($this->stderr));
+        self::assertSame(0, $this->runApp(['diff', 'mini']), $this->read($this->stderr));
+        self::assertStringNotContainsString('Changes against upstream', (string) file_get_contents($this->workspace->path('out/reports/timer-diff-mini.md')));
+    }
+
     /** @param array<string,mixed> $text */
     private function writeJournalText(array $text): void
     {

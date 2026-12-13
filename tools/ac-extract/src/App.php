@@ -11,6 +11,7 @@ use AcExtract\Extract\BossExtractor;
 use AcExtract\Lua\JournalBuilder;
 use AcExtract\Lua\JournalComposer;
 use AcExtract\Lua\LuaWriter;
+use AcExtract\Report\ModuleChanges;
 use AcExtract\Report\TimerDiff;
 
 /** Command line front end. */
@@ -34,6 +35,8 @@ final class App
           --dbm=DIR    DBM addon folders               (default: <repo>)
           --out=DIR    where data/, reports/ and DBM-Journal/ go (default: <repo>)
           --boss=KEY   only this boss (extract only)
+          --baseline=REF  git ref the DBM modules are compared with in the diff report
+                          (default: upstream/main, skipped if it does not exist)
 
         TXT;
 
@@ -59,7 +62,7 @@ final class App
     /** @param list<string> $argv */
     public function run(array $argv): int
     {
-        $options = ['ac' => $this->repo . '/.refs/ac', 'dbc' => $this->repo . '/.refs/client-dbc', 'dbm' => $this->repo, 'out' => $this->repo, 'boss' => null];
+        $options = ['ac' => $this->repo . '/.refs/ac', 'dbc' => $this->repo . '/.refs/client-dbc', 'dbm' => $this->repo, 'out' => $this->repo, 'boss' => null, 'baseline' => null];
         $args = [];
         foreach ($argv as $arg) {
             if (preg_match('/^--(\w+)=(.*)$/', $arg, $m) && array_key_exists($m[1], $options)) {
@@ -160,11 +163,75 @@ final class App
             $path = "{$options['dbm']}/{$raid['dbmDir']}/{$boss['dbm']}";
             $modules[$boss['key']] = is_file($path) ? ModuleParser::fromFile($path, "{$raid['dbmDir']}/{$boss['dbm']}") : null;
         }
-        $report = (new TimerDiff($this->spellDb($options)))->render($raid, $extracts, $modules);
+        $report = (new TimerDiff($this->spellDb($options)))->render($raid, $extracts, $modules, $this->moduleChanges($raid, $options));
         self::mkdir("{$options['out']}/reports");
         $file = "{$options['out']}/reports/timer-diff-{$raid['key']}.md";
         file_put_contents($file, $report);
         fwrite($this->stdout, "Wrote $file\n");
+    }
+
+    /**
+     * "Changes against upstream" section of the diff report: every timer value
+     * in the raid's DBM folder that differs from the baseline commit.
+     *
+     * @param array<string,mixed> $raid
+     * @param array<string,?string> $options
+     */
+    private function moduleChanges(array $raid, array $options): ?string
+    {
+        $dbm = (string) $options['dbm'];
+        $ref = $options['baseline'] ?? 'upstream/main';
+        $base = self::git($dbm, 'merge-base', $ref, 'HEAD');
+        if ($base === null) {
+            if ($options['baseline'] !== null) {
+                throw new \RuntimeException("Cannot resolve baseline $ref in $dbm");
+            }
+
+            return null;
+        }
+        $base = trim($base);
+        $labels = [];
+        foreach ($raid['bosses'] as $boss) {
+            $labels["{$raid['dbmDir']}/{$boss['dbm']}"] = $boss['name'];
+        }
+        $changed = self::git($dbm, 'diff', '--name-only', '--relative', $base, '--', $raid['dbmDir']) ?? '';
+        $untracked = self::git($dbm, 'ls-files', '--others', '--exclude-standard', '--', $raid['dbmDir']) ?? '';
+        $paths = array_values(array_unique(array_filter(
+            preg_split('/\R/', trim("$changed\n$untracked")) ?: [],
+            static fn (string $p): bool => str_ends_with($p, '.lua') && is_file("$dbm/$p")
+        )));
+        // bosses in raid order first, other files (trash, shared code) after them
+        $order = array_flip(array_keys($labels));
+        usort($paths, static fn (string $x, string $y): int => [$order[$x] ?? PHP_INT_MAX, $x] <=> [$order[$y] ?? PHP_INT_MAX, $y]);
+        $files = [];
+        foreach ($paths as $path) {
+            $old = self::git($dbm, 'show', "$base:./$path") ?? '';
+            $files[] = [
+                'label' => $labels[$path] ?? basename($path, '.lua'),
+                'file' => $path,
+                'changes' => ModuleChanges::changes($old, (string) file_get_contents("$dbm/$path")),
+            ];
+        }
+
+        return ModuleChanges::render($files, "`$ref` at commit `" . substr($base, 0, 10) . '`');
+    }
+
+    /** Output of a git command run in $dir, or null if git fails. */
+    private static function git(string $dir, string ...$args): ?string
+    {
+        if (!is_dir($dir)) {
+            return null;
+        }
+        $process = @proc_open(['git', '-C', $dir, ...$args], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        if (!is_resource($process)) {
+            return null;
+        }
+        $out = (string) stream_get_contents($pipes[1]);
+        stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+
+        return proc_close($process) === 0 ? $out : null;
     }
 
     /**

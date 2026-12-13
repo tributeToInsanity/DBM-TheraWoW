@@ -14,13 +14,13 @@ mod:RegisterCombat("combat")
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 70351 71966 71967 71968 71617 72851 72852 71621 72850 70672 72455 72832 72833 73121 73122 73120 71893",
-	"SPELL_CAST_SUCCESS 70341 71255 72855 72856 70911 72615 72295 74280 74281",
+	"SPELL_CAST_SUCCESS 70341 71255 72855 72856 70911 72615 72295 74280 74281 70852",
 	"SPELL_AURA_APPLIED 70447 72836 72837 72838 70672 72455 72832 72833 72451 72463 72671 72672 70542 70539 72457 72875 72876 70352 74118 70353 74119 72855 72856 70911",
 	"SPELL_AURA_APPLIED_DOSE 72451 72463 72671 72672 70542",
 	"SPELL_AURA_REFRESH 70539 72457 72875 72876 70542",
 	"SPELL_AURA_REMOVED 70447 72836 72837 72838 70672 72455 72832 72833 72855 72856 70911 71615 70539 72457 72875 72876 70542",
 	"CHAT_MSG_MONSTER_YELL",
-	"UNIT_HEALTH boss1"
+	"UNIT_HEALTH boss1 target focus mouseover" -- AC sends no boss frame for this encounter (no SendEncounterUnit in boss_professor_putricide.cpp)
 --	"UNIT_SPELLCAST_SUCCEEDED boss1"
 )
 
@@ -253,7 +253,7 @@ function mod:SPELL_CAST_START(args)
 --			if self:IsDifficulty("heroic10") then -- Apply to both 10H and 25H (reason below)
 				-- self:Schedule(35.63, NextPhase, self) -- using longest timer found, since this is a schedule
 				self:RegisterShortTermEvents(
-					"UNIT_TARGET boss1"
+					"UNIT_TARGET boss1 target focus" -- no boss frame on AC
 				)
 --			end
 		end
@@ -277,7 +277,7 @@ function mod:SPELL_CAST_START(args)
 			--self:Schedule(38.69, NextPhase, self) -- REVIEW! using longest timer found, since this is a schedule
 			--timerNextPhase:Start(38.67) -- (10H Lordaeron [2023-08-12]@[20:34:20]) - 38.67
 			self:RegisterShortTermEvents(
-				"UNIT_TARGET boss1"
+				"UNIT_TARGET boss1 target focus" -- no boss frame on AC
 			)
 		end
 	end
@@ -301,7 +301,7 @@ function mod:SPELL_CAST_SUCCESS(args)
 	elseif args:IsSpellID(72855, 72856, 70911) then
 		self.vb.unboundCount = self.vb.unboundCount + 1
 		timerUnboundPlagueCD:Start()
-	elseif args:IsSpellID(72615, 72295, 74280, 74281) then -- Malleable Goo
+	elseif args:IsSpellID(72615, 72295, 74280, 74281, 70852) and self:AntiSpam(5, "MalleableGoo") then -- Malleable Goo. AC casts 70852 once per target (boss_professor_putricide.cpp:640)
 		--self:BossTargetScanner(36678, "MalleableGooTarget", 0.05, 6)
 		specWarnMalleableGooCast:Show()
 		--specWarnMalleableGooCast:Play("watchstep")

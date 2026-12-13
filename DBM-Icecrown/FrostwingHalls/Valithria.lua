@@ -11,7 +11,7 @@ mod:RegisterCombat("combat")
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 70754 71748 72023 72024 71189",
-	"SPELL_CAST_SUCCESS 71179 71741 70588",
+	"SPELL_CAST_SUCCESS 71179 71741 70588 72224 72480",
 	"SPELL_AURA_APPLIED 70633 71283 72025 72026 70751 71738 72022 72023 69325 71730 70873 71941",
 	"SPELL_AURA_APPLIED_DOSE 70751 71738 72022 72023 70873 71941",
 	"SPELL_AURA_REMOVED 70633 71283 72025 72026 69325 71730 70873 71941",
@@ -51,75 +51,48 @@ local berserkTimer			= mod:NewBerserkTimer(420)
 
 mod:AddSetIconOption("SetIconOnBlazingSkeleton", 70933, true, 5, {8})
 
-mod.vb.BlazingSkeletonTimer = 60
+mod.vb.BlazingSkeletonWave = 0
 mod.vb.AbomSpawn = 0
-mod.vb.AbomTimer = 60
 mod.vb.SuppressersWave = 0
 mod.vb.portalCount = 0
 local portalNameN = GetSpellInfo(71305)
 local portalNameH = GetSpellInfo(71987)
 
+-- Wave cadence on AzerothCore. The controller casts one "Summon Timer" aura per add type after the encounter
+-- starts (boss_valithria_dreamwalker.cpp:594-598: abominations 5s, suppressers 10s, skeletons 30s). Each aura
+-- ticks every 60s (Spell.dbc amplitude of 70915, 70912, 70913; none of them ticks on application) and every
+-- tick is a wave. The aura script shortens the period from the third interval on (:1191-1220): 3s per wave
+-- for abominations, 2s for suppressers, 5s for skeletons, never below 5s.
+-- Upstream used values measured on another server (first waves at 22s, 28s and 53s).
+-- TODO verify in game: the offset between DBM's pull and the controller's start.
+local function waveInterval(decay, wave)
+	return math.max(5, 60 - (wave - 1) * decay)
+end
+
 local function Suppressers(self)
+	local interval = waveInterval(2, self.vb.SuppressersWave) -- AC: boss_valithria_dreamwalker.cpp:1206
 	self.vb.SuppressersWave = self.vb.SuppressersWave + 1
-	if self.vb.SuppressersWave == 2 then
-		timerSuppressers:Stop()
-		timerSuppressers:Start(58, self.vb.SuppressersWave)
-		specWarnSuppressers:Cancel()
-		specWarnSuppressers:Schedule(58)
-		soundSpecWarnSuppressers:Schedule(58, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
-		self:Unschedule(Suppressers)
-		self:Schedule(58, Suppressers, self)
-	elseif self.vb.SuppressersWave == 3 then
-		timerSuppressers:Stop()
-		timerSuppressers:Start(56, self.vb.SuppressersWave)
-		specWarnSuppressers:Cancel()
-		specWarnSuppressers:Schedule(56)
-		soundSpecWarnSuppressers:Schedule(56, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
-		self:Unschedule(Suppressers)
-		self:Schedule(56, Suppressers, self)
-	elseif self.vb.SuppressersWave == 4 then
-		timerSuppressers:Stop()
-		timerSuppressers:Start(50, self.vb.SuppressersWave)
-		specWarnSuppressers:Cancel()
-		specWarnSuppressers:Schedule(50)
-		soundSpecWarnSuppressers:Schedule(50, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
-		self:Unschedule(Suppressers)
-		self:Schedule(50, Suppressers, self)
-	elseif self.vb.SuppressersWave > 4 then -- using dummy values since I have no Warmane VODs past 4 waves.
-		timerSuppressers:Stop()
-		timerSuppressers:Start(50, self.vb.SuppressersWave)
-		specWarnSuppressers:Cancel()
-		specWarnSuppressers:Schedule(50)
-		soundSpecWarnSuppressers:Schedule(50, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
-		self:Unschedule(Suppressers)
-		self:Schedule(50, Suppressers, self)
-	end
+	timerSuppressers:Stop()
+	timerSuppressers:Start(interval, self.vb.SuppressersWave)
+	specWarnSuppressers:Cancel()
+	specWarnSuppressers:Schedule(interval)
+	soundSpecWarnSuppressers:Schedule(interval, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
+	self:Unschedule(Suppressers)
+	self:Schedule(interval, Suppressers, self)
 end
 
 local function StartBlazingSkeletonTimer(self)
-	timerBlazingSkeleton:Start(self.vb.BlazingSkeletonTimer)
-	self:Schedule(self.vb.BlazingSkeletonTimer, StartBlazingSkeletonTimer, self)
-	if self.vb.BlazingSkeletonTimer >= 10 then--Keep it from dropping below 5
-		self.vb.BlazingSkeletonTimer = self.vb.BlazingSkeletonTimer - 5
-	end
+	self.vb.BlazingSkeletonWave = self.vb.BlazingSkeletonWave + 1
+	local interval = waveInterval(5, self.vb.BlazingSkeletonWave) -- AC: boss_valithria_dreamwalker.cpp:1200
+	timerBlazingSkeleton:Start(interval)
+	self:Schedule(interval, StartBlazingSkeletonTimer, self)
 end
 
 local function StartAbomTimer(self)
 	self.vb.AbomSpawn = self.vb.AbomSpawn + 1
-	if self.vb.AbomSpawn == 1 then
-		timerAbom:Start(self.vb.AbomTimer, self.vb.AbomSpawn + 1)--Timer is 60 seconds after first early abom, it's set to 60 on combat start.
-		self:Schedule(self.vb.AbomTimer, StartAbomTimer, self)
-		self.vb.AbomTimer = self.vb.AbomTimer - 5--Right after second abom timer starts, change it from 60 to 55.
-	elseif self.vb.AbomSpawn == 2 or self.vb.AbomSpawn == 3 then
-		timerAbom:Start(self.vb.AbomTimer, self.vb.AbomSpawn + 1)--Start first and second 55 second timer (third and fourth abom spawn)
-		self:Schedule(self.vb.AbomTimer, StartAbomTimer, self)
-	elseif self.vb.AbomSpawn >= 4 then--after 4th abom, the timer starts subtracting again.
-		timerAbom:Start(self.vb.AbomTimer, self.vb.AbomSpawn + 1)--Start third 55 second timer before subtracting from it again.
-		self:Schedule(self.vb.AbomTimer, StartAbomTimer, self)
-		if self.vb.AbomTimer >= 10 then--Keep it from dropping below 5
-			self.vb.AbomTimer = self.vb.AbomTimer - 5--Rest of timers after 3rd 55 second timer will be 5 less than previous until they come every 5 seconds.
-		end
-	end
+	local interval = waveInterval(3, self.vb.AbomSpawn) -- AC: boss_valithria_dreamwalker.cpp:1203
+	timerAbom:Start(interval, self.vb.AbomSpawn + 1)
+	self:Schedule(interval, StartAbomTimer, self)
 end
 
 local function Portals(self)
@@ -147,18 +120,17 @@ function mod:OnCombatStart(delay)
 	timerNextPortal:Start(nil, 1) -- Hardcode 1 on combatStart, there's no need to calculate self.vb.portalCount+1
 	warnPortalSoon:Schedule(40)
 --	self:Schedule(45.4, Portals, self)--This will never be perfect, since it's never same. 45-48sec variations
-	self.vb.BlazingSkeletonTimer = 60
-	self.vb.AbomTimer = 60
+	self.vb.BlazingSkeletonWave = 0
 	self.vb.AbomSpawn = 0
-	timerBlazingSkeleton:Start(53-delay)
-	self:Schedule(53-delay, StartBlazingSkeletonTimer, self)
-	timerAbom:Start(22-delay, 1) -- Hardcode 1 on combatStart, there's no need to calculate self.vb.AbomSpawn+1
-	self:Schedule(22-delay, StartAbomTimer, self)
+	timerBlazingSkeleton:Start(90-delay) -- AC: boss_valithria_dreamwalker.cpp:598 (30s) plus the 60s aura period. Was 53.
+	self:Schedule(90-delay, StartBlazingSkeletonTimer, self)
+	timerAbom:Start(65-delay, 1) -- AC: boss_valithria_dreamwalker.cpp:594 (5s) plus the 60s aura period. Was 22.
+	self:Schedule(65-delay, StartAbomTimer, self)
 	self.vb.SuppressersWave = 1
-	timerSuppressers:Start(28-delay, self.vb.SuppressersWave)
-	specWarnSuppressers:Schedule(28)
-	soundSpecWarnSuppressers:Schedule(28, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
-	self:Schedule(28, Suppressers, self)
+	timerSuppressers:Start(70-delay, self.vb.SuppressersWave) -- AC: boss_valithria_dreamwalker.cpp:595 (10s) plus the 60s aura period. Was 28.
+	specWarnSuppressers:Schedule(70-delay)
+	soundSpecWarnSuppressers:Schedule(70-delay, "Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\suppressersSpawned.mp3")
+	self:Schedule(70-delay, Suppressers, self)
 end
 
 function mod:SPELL_CAST_START(args)
@@ -178,6 +150,8 @@ function mod:SPELL_CAST_SUCCESS(args)
 		warnManaVoid:Show()
 	elseif spellId == 70588 and self:AntiSpam(5, 1) then--Supression
 		warnSupression:Show(args.destName)
+	elseif (spellId == 72224 or spellId == 72480) and self:AntiSpam(2, 3) then -- Summon Dream / Nightmare Portal by Valithria (AC: boss_valithria_dreamwalker.cpp:445); combat log fallback for the boss1 unit event
+		Portals(self)
 	end
 end
 

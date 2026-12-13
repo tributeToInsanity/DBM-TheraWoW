@@ -60,7 +60,7 @@ local timerDeathPlague			= mod:NewTargetTimer(15, 72865, nil, nil, nil, 3)
 local timerSeveredEssence		= mod:NewNextTimer(35.5, 71942, nil, nil, nil, 1--[[, nil, nil, true]]) -- REVIEW! 5s variance [35.5-40.5]. Removed "keep" arg, due to several edge cases where timer kept ticking to infinity. Until variance is implemented on DBT, this will never be accurate (25H Lordaeron [2023-08-19]@[11:49:20] || 25H Lordaeron [2023-08-27]@[10:41:16]) - 36.0 || 40.49; 35.51
 local timerZombies				= mod:NewNextTimer(20, 71159, nil, nil, nil, 1)
 local timerMortalWound			= mod:NewTargetTimer(15, 71127, nil, nil, nil, 5)
-local timerDecimate				= mod:NewNextTimer(33, 71123, nil, nil, nil, 2)
+local timerDecimate				= mod:NewVarTimer("v20-25", 71123, nil, nil, nil, 2) -- AC: boss_festergut.cpp:455 (Stinky), boss_rotface.cpp:872 (Precious). Was Next 33.
 local timerBlightBomb			= mod:NewCastTimer(5, 71088, nil, nil, nil, 3)
 local timerProfessorEvent		= mod:NewRPTimer(90, 70475, nil, nil, nil, 2)
 --Crimson Hall
@@ -96,7 +96,7 @@ function mod:SPELL_CAST_START(args)
 	elseif spellId == 71123 then
 		specWarnDecimate:Show()
 		warnDecimateSoon:Cancel()	-- in case the first 1 is inaccurate, you wont have an invalid soon warning
-		warnDecimateSoon:Schedule(28)
+		warnDecimateSoon:Schedule(15) -- 5s before the earliest cast (AC: 20-25s). Was 28.
 		timerDecimate:Start()
 	elseif spellId == 71942 then
 		local sourceGUID = args.sourceGUID

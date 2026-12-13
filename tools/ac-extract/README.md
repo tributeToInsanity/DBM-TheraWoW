@@ -1,0 +1,132 @@
+# ac-extract
+
+Reads AzerothCore boss scripts and turns their event schedules into data:
+
+- `data/ac/<raid>/<boss>.json`: raw extract, every value with its source `file:line`
+- `reports/timer-diff-<raid>.md`: AzerothCore values against the current DBM module values
+- `data/generated/<Raid>.lua`: journal data skeleton (`DBMJ_Data`) for the DBM-Journal addon
+
+Plain PHP 8.2, no framework. Composer is only needed to run the tests.
+
+## Requirements
+
+| What | Where (default) | Option |
+|---|---|---|
+| AzerothCore checkout (scripts and `data/sql`) | `<repo>/.refs/ac` | `--ac=DIR` |
+| Client DBC files: `Spell.dbc`, `SpellCastTimes.dbc`, `SpellDuration.dbc`, `SpellDifficulty.dbc` | `<repo>/.refs/client-dbc` | `--dbc=DIR` |
+| DBM addon folders | `<repo>` | `--dbm=DIR` |
+
+A sparse checkout of AzerothCore is enough:
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/azerothcore/azerothcore-wotlk .refs/ac
+git -C .refs/ac sparse-checkout set \
+    src/server/scripts/Northrend/IcecrownCitadel \
+    src/server/scripts/Northrend/CrusadersColiseum \
+    data/sql/base/db_world/creature_template.sql \
+    data/sql/base/db_world/creature_text.sql \
+    data/sql/base/db_world/spell_dbc.sql \
+    data/sql/base/db_world/spelldifficulty_dbc.sql \
+    data/sql/updates/db_world data/sql/updates/pending_db_world
+```
+
+The DBC files are extracted from the client's MPQ archives (`DBFilesClient\*.dbc`).
+Without them the tool still runs, but spell names, cast times and the check
+"does the client know this spell id" are skipped.
+
+## Usage
+
+```sh
+tools/ac-extract/bin/ac-extract list
+tools/ac-extract/bin/ac-extract all icc        # extract + diff + lua
+tools/ac-extract/bin/ac-extract extract icc    # data/ac/icc/*.json
+tools/ac-extract/bin/ac-extract diff icc       # reports/timer-diff-icc.md
+tools/ac-extract/bin/ac-extract lua icc        # data/generated/IcecrownCitadel.lua
+tools/ac-extract/bin/ac-extract extract icc --boss=sindragosa
+```
+
+`diff` and `lua` read the JSON files written by `extract`.
+
+## What is extracted
+
+| JSON key | Content |
+|---|---|
+| `enums` | `spells` (with client spell data), `events`, `groups`, `texts`, `actions`, `phases`, `npcs`, `other` |
+| `classes` | AI classes, their script name, creature entries, whether they belong to the boss (`main`) |
+| `schedules` | every `ScheduleEvent`, `RescheduleEvent`, `Repeat`, `DelayEvents`, `CancelEvent`, `SetPhase`, TaskScheduler `Schedule`/`Repeat`, `AddEventAtOffset`, `ScheduleEnrageTimer` call: `min`/`max` in ms, group, phase, class, method, event case, conditions, difficulty |
+| `events` | per class and event: spells cast in its case, texts, initial delays with their origin, repeat delays |
+| `casts` | every use of a `SPELL_*` constant with its role (`cast`, `remove`, `ref`) |
+| `talks` | `Talk(SAY_*)` calls joined with `creature_text` |
+| `phaseTransitions` | what happens under a health check, on `SetPhase` and in `DoAction` handlers |
+| `difficultyBranches` | everything that depends on 10/25 or normal/heroic, including `RAID_MODE` |
+| `unparsed` | calls that were recognised but could not be evaluated, with the reason |
+
+Durations understood: chrono literals (`10s`, `3050ms`, `10min`), sums, plain
+integers (milliseconds), `Milliseconds()`/`Seconds()`, `randtime`, `urand`,
+ternaries, `RAID_MODE`, casts, and variables with a single definition in the
+same function or class. Ternaries and `RAID_MODE` produce `variants`, one per
+branch, each tagged with the difficulties it applies to (`10N`, `25N`, `10H`,
+`25H`).
+
+## How it works, and where it stops
+
+The parser is not a C++ front end. `Cpp\Source` blanks comments and string
+contents, `Cpp\Scanner` follows braces and splits the text into statements,
+tracking for each one the enclosing class, method, `case` labels and `if`
+conditions. Calls are then picked out of the statements by name.
+
+Known limits:
+
+- Values that only exist at runtime (travel time, remaining cooldowns, loop
+  counters) are not evaluated. They are listed under `unparsed`.
+- Conditions are kept as text. Only difficulty checks (`IsHeroic()`,
+  `Is25ManRaid()`, `GetDifficulty() == ...`) are interpreted.
+- An early `return` only narrows the conditions of later statements when it is
+  a difficulty or health check. A `break` out of a `case` always does.
+- Timers set by spell scripts, auras or the core (for example a periodic
+  trigger) are not events and do not appear in `schedules`.
+- Macros and templates are not expanded.
+
+## Timer diff
+
+An AzerothCore event and a DBM timer are paired when they refer to the same
+spell: same id, another difficulty variant, a triggered spell, or the same
+name. Then:
+
+- **repeat**: the delay the event re-arms itself with, against the timer's
+  default value and the values it is started with in the spell's own combat log
+  or unit cast handler
+- **first**: the delay scheduled on engage, against the value started in
+  `OnCombatStart`
+
+Tolerance is 0.5 s. A `CD` timer showing the lower end of an AzerothCore range
+is a match. A pull timer that equals the AzerothCore delay plus the spell's
+cast time is a match and says so. Retry branches (target not found, boss
+busy) are shown but not compared. Follow-up events (`case A: ScheduleEvent(B,
+1s)`) inherit the timing of the event that triggers them; such values are
+marked `derived`.
+
+The report is a mechanical baseline. Delays set from phase changes ("AC
+other") are listed but not judged; `docs/RECON.md` section 4 has the manual
+analysis.
+
+## Adding a raid
+
+Create `config/raids/<key>.php` (see `icc.php` for the keys). Each boss needs
+its script files, creature id and DBM module path. `main` lists the AI classes
+that make up the encounter; without it, every AI class registered for the
+boss's creature id is used.
+
+## Tests
+
+```sh
+cd tools/ac-extract
+php composer.phar install     # or: composer install
+vendor/bin/phpunit
+```
+
+`composer.phar` is not part of the repository. Get it from
+<https://getcomposer.org/download/> and check the published SHA-256.
+
+The fixtures in `tests/fixtures/ac` are excerpts of AzerothCore scripts, see
+the note there.

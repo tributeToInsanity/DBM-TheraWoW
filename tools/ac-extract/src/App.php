@@ -1,0 +1,247 @@
+<?php
+
+declare(strict_types=1);
+
+namespace AcExtract;
+
+use AcExtract\Data\CreatureDb;
+use AcExtract\Data\SpellDb;
+use AcExtract\Dbm\ModuleParser;
+use AcExtract\Extract\BossExtractor;
+use AcExtract\Lua\JournalBuilder;
+use AcExtract\Lua\LuaWriter;
+use AcExtract\Report\TimerDiff;
+
+/** Command line front end. */
+final class App
+{
+    private const USAGE = <<<'TXT'
+        Usage: ac-extract <command> [raid] [options]
+
+        Commands:
+          list             show the configured raids
+          extract <raid>   parse the AzerothCore scripts, write data/ac/<raid>/<boss>.json
+          diff <raid>      compare the extract with the DBM modules, write reports/timer-diff-<raid>.md
+          lua <raid>       write data/generated/<Raid>.lua (journal data skeleton)
+          all <raid>       extract, diff and lua
+
+        Options:
+          --ac=DIR     AzerothCore checkout            (default: <repo>/.refs/ac)
+          --dbc=DIR    client DBC files (Spell.dbc...) (default: <repo>/.refs/client-dbc)
+          --dbm=DIR    DBM addon folders               (default: <repo>)
+          --out=DIR    where data/ and reports/ go     (default: <repo>)
+          --boss=KEY   only this boss (extract only)
+
+        TXT;
+
+    private string $repo;
+
+    /** @var resource */
+    private $stdout;
+
+    /** @var resource */
+    private $stderr;
+
+    /**
+     * @param resource|null $stdout
+     * @param resource|null $stderr
+     */
+    public function __construct(private readonly string $toolDir, $stdout = null, $stderr = null)
+    {
+        $this->repo = dirname($toolDir, 2);
+        $this->stdout = $stdout ?? STDOUT;
+        $this->stderr = $stderr ?? STDERR;
+    }
+
+    /** @param list<string> $argv */
+    public function run(array $argv): int
+    {
+        $options = ['ac' => $this->repo . '/.refs/ac', 'dbc' => $this->repo . '/.refs/client-dbc', 'dbm' => $this->repo, 'out' => $this->repo, 'boss' => null];
+        $args = [];
+        foreach ($argv as $arg) {
+            if (preg_match('/^--(\w+)=(.*)$/', $arg, $m) && array_key_exists($m[1], $options)) {
+                $options[$m[1]] = $m[2];
+            } elseif ($arg === '-h' || $arg === '--help') {
+                fwrite($this->stdout, self::USAGE);
+
+                return 0;
+            } elseif (str_starts_with($arg, '-')) {
+                return $this->fail("Unknown option $arg");
+            } else {
+                $args[] = $arg;
+            }
+        }
+        $command = $args[0] ?? null;
+        if ($command === null) {
+            fwrite($this->stdout, self::USAGE);
+
+            return 1;
+        }
+
+        try {
+            if ($command === 'list') {
+                foreach ($this->raidKeys() as $key) {
+                    $raid = $this->raid($key);
+                    fwrite($this->stdout, sprintf("%-6s %s (%d bosses)\n", $key, $raid['name'], count($raid['bosses'])));
+                }
+
+                return 0;
+            }
+            if (!in_array($command, ['extract', 'diff', 'lua', 'all'], true)) {
+                return $this->fail("Unknown command $command");
+            }
+            if (!isset($args[1])) {
+                return $this->fail("Missing raid. Configured: " . implode(', ', $this->raidKeys()));
+            }
+            $raid = $this->raid($args[1]);
+            if ($command === 'extract' || $command === 'all') {
+                $this->extract($raid, $options);
+            }
+            if ($command === 'diff' || $command === 'all') {
+                $this->diff($raid, $options);
+            }
+            if ($command === 'lua' || $command === 'all') {
+                $this->lua($raid, $options);
+            }
+        } catch (\RuntimeException $e) {
+            return $this->fail($e->getMessage());
+        }
+
+        return 0;
+    }
+
+    /**
+     * @param array<string,mixed> $raid
+     * @param array<string,?string> $options
+     */
+    private function extract(array $raid, array $options): void
+    {
+        $ac = (string) $options['ac'];
+        if (!is_dir("$ac/{$raid['scriptDir']}")) {
+            throw new \RuntimeException("No scripts at $ac/{$raid['scriptDir']} (use --ac=DIR)");
+        }
+        $spells = $this->spellDb($options);
+        $extractor = new BossExtractor($ac, $spells, CreatureDb::load($ac));
+        $dir = "{$options['out']}/data/ac/{$raid['key']}";
+        self::mkdir($dir);
+        foreach ($raid['bosses'] as $boss) {
+            if ($options['boss'] !== null && $options['boss'] !== $boss['key']) {
+                continue;
+            }
+            $data = $extractor->extract($raid, $boss);
+            file_put_contents("$dir/{$boss['key']}.json", self::json($data) . "\n");
+            fwrite($this->stdout, sprintf(
+                "  %-24s %3d schedules, %3d events, %2d transitions, %2d unparsed\n",
+                $boss['key'],
+                count($data['schedules']),
+                count($data['events']),
+                count($data['phaseTransitions']),
+                count($data['unparsed'])
+            ));
+        }
+        fwrite($this->stdout, "Wrote $dir/*.json\n");
+    }
+
+    /**
+     * @param array<string,mixed> $raid
+     * @param array<string,?string> $options
+     */
+    private function diff(array $raid, array $options): void
+    {
+        $extracts = $this->loadExtracts($raid, $options);
+        $modules = [];
+        foreach ($raid['bosses'] as $boss) {
+            $path = "{$options['dbm']}/{$raid['dbmDir']}/{$boss['dbm']}";
+            $modules[$boss['key']] = is_file($path) ? ModuleParser::fromFile($path, "{$raid['dbmDir']}/{$boss['dbm']}") : null;
+        }
+        $report = (new TimerDiff($this->spellDb($options)))->render($raid, $extracts, $modules);
+        self::mkdir("{$options['out']}/reports");
+        $file = "{$options['out']}/reports/timer-diff-{$raid['key']}.md";
+        file_put_contents($file, $report);
+        fwrite($this->stdout, "Wrote $file\n");
+    }
+
+    /**
+     * @param array<string,mixed> $raid
+     * @param array<string,?string> $options
+     */
+    private function lua(array $raid, array $options): void
+    {
+        $extracts = $this->loadExtracts($raid, $options);
+        $data = (new JournalBuilder($this->spellDb($options)))->build($raid, $extracts);
+        self::mkdir("{$options['out']}/data/generated");
+        $file = "{$options['out']}/data/generated/{$raid['luaKey']}.lua";
+        $header = [
+            "Generated by tools/ac-extract from data/ac/{$raid['key']}/*.json. Do not edit by hand.",
+            'Timer values are seconds, taken from the AzerothCore scripts named in "source".',
+        ];
+        file_put_contents($file, LuaWriter::assignment('DBMJ_Data', $raid['luaKey'], $data, $header));
+        fwrite($this->stdout, "Wrote $file\n");
+    }
+
+    /**
+     * @param array<string,mixed> $raid
+     * @param array<string,?string> $options
+     * @return array<string,array<string,mixed>> boss key => extract
+     */
+    private function loadExtracts(array $raid, array $options): array
+    {
+        $extracts = [];
+        foreach ($raid['bosses'] as $boss) {
+            $file = "{$options['out']}/data/ac/{$raid['key']}/{$boss['key']}.json";
+            if (!is_file($file)) {
+                throw new \RuntimeException("Missing $file. Run: ac-extract extract {$raid['key']}");
+            }
+            $extracts[$boss['key']] = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
+        }
+
+        return $extracts;
+    }
+
+    /** @param array<string,?string> $options */
+    private function spellDb(array $options): SpellDb
+    {
+        $dbc = (string) $options['dbc'];
+        if (!is_file("$dbc/Spell.dbc")) {
+            fwrite($this->stderr, "Warning: no Spell.dbc in $dbc. Spell names, cast times and validity checks are skipped.\n");
+        }
+
+        return SpellDb::load($dbc, is_dir((string) $options['ac']) ? (string) $options['ac'] : null);
+    }
+
+    /** @return list<string> */
+    private function raidKeys(): array
+    {
+        return array_map(static fn (string $f): string => basename($f, '.php'), glob($this->toolDir . '/config/raids/*.php') ?: []);
+    }
+
+    /** @return array<string,mixed> */
+    private function raid(string $key): array
+    {
+        $file = $this->toolDir . "/config/raids/$key.php";
+        if (!preg_match('/^\w+$/', $key) || !is_file($file)) {
+            throw new \RuntimeException("Unknown raid $key. Configured: " . implode(', ', $this->raidKeys()));
+        }
+
+        return require $file;
+    }
+
+    private function fail(string $message): int
+    {
+        fwrite($this->stderr, "ac-extract: $message\n");
+
+        return 1;
+    }
+
+    private static function mkdir(string $dir): void
+    {
+        if (!is_dir($dir) && !mkdir($dir, 0777, true) && !is_dir($dir)) {
+            throw new \RuntimeException("Cannot create $dir");
+        }
+    }
+
+    public static function json(mixed $data): string
+    {
+        return json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+    }
+}

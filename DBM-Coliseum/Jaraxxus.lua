@@ -44,15 +44,16 @@ local SpecWarnFelFireballDispel	= mod:NewSpecialWarningDispel(66532, "RemoveMagi
 
 local timerCombatStart			= mod:NewCombatTimer(76)--roleplay for first pull
 local timerFlame				= mod:NewTargetTimer(8, 66197, nil, nil, nil, 3)
-local timerFlameCD				= mod:NewNextTimer(30, 66197, nil, nil, nil, 3)
-local timerNetherPowerCD		= mod:NewNextTimer("v25-45", 67009, nil, "MagicDispeller", nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
+local timerFlameCD				= mod:NewCDTimer("v30-39", 66197, nil, nil, nil, 3) -- AC: boss_lord_jaraxxus.cpp:174. Was Next 30.
+local timerNetherPowerCD		= mod:NewCDTimer("v42-52", 67009, nil, "MagicDispeller", nil, 5, nil, DBM_COMMON_L.MAGIC_ICON) -- AC: boss_lord_jaraxxus.cpp:166. Was Next "v25-45".
 local timerFlesh				= mod:NewTargetTimer(12, 66237, nil, "Healer", 2, 5, nil, DBM_COMMON_L.HEALER_ICON)
-local timerFleshCD				= mod:NewCDTimer("v20-25", 66237, nil, "Healer", 2, 5, nil, DBM_COMMON_L.HEALER_ICON)
+local timerFleshCD				= mod:NewCDTimer("v21-27", 66237, nil, "Healer", 2, 5, nil, DBM_COMMON_L.HEALER_ICON) -- AC: boss_lord_jaraxxus.cpp:162. Was "v20-25".
 local timerPortalCD				= mod:NewCDTimer(120, 66269, nil, nil, nil, 1, nil, nil, true)
 local timerVolcanoCD			= mod:NewCDTimer(120, 66258, nil, nil, nil, 1)
-local timerFelLightning			= mod:NewCDTimer("v10-15", 67031, nil, nil, nil, 3, nil, nil, true)
+local timerFelLightning			= mod:NewCDTimer("v11-19", 67031, nil, nil, nil, 3, nil, nil, true) -- AC: boss_lord_jaraxxus.cpp:153. Was "v10-15".
+local timerFelFireballCD		= mod:NewCDTimer("v11-13", 66532, nil, "HasInterrupt", 2, 4, nil, DBM_COMMON_L.INTERRUPT_ICON, true) -- AC: boss_lord_jaraxxus.cpp:148
 
-local enrageTimer				= mod:NewBerserkTimer(600) --no enrage on AC currently
+local enrageTimer				= mod:NewBerserkTimer(600) -- AC: boss_lord_jaraxxus.cpp:119
 
 mod:AddSetIconOption("LegionFlameIcon", 66197, true, 0, {7})
 mod:AddSetIconOption("IncinerateFleshIcon", 66237, true, 0, {8})
@@ -73,10 +74,11 @@ function mod:OnCombatStart(delay)
 	warnPortalSoon:Schedule(17-delay)
 	timerVolcanoCD:Start(80-delay)
 	warnVolcanoSoon:Schedule(77-delay)
-	timerNetherPowerCD:Start()
-	timerFleshCD:Start("v24-26")
-	timerFlameCD:Start()
-	timerFelLightning:Start(-delay)
+	timerNetherPowerCD:Start("v13-26") -- AC: boss_lord_jaraxxus.cpp:114. Was the 25-45 s of the definition.
+	timerFleshCD:Start("v16-19") -- AC: boss_lord_jaraxxus.cpp:113. Was "v24-26".
+	timerFlameCD:Start("v11-29") -- AC: boss_lord_jaraxxus.cpp:115. Was 30.
+	timerFelLightning:Start("v6-8") -- AC: boss_lord_jaraxxus.cpp:112. Was the 10-15 s of the definition.
+	timerFelFireballCD:Start("v6-8") -- AC: boss_lord_jaraxxus.cpp:111
 	enrageTimer:Start(-delay)
 end
 
@@ -138,9 +140,12 @@ do
 end
 
 function mod:SPELL_CAST_START(args)
-	if args:IsSpellID(66532, 66963, 66964, 66965) and self:CheckInterruptFilter(args.sourceGUID, false, true) then	-- Fel Fireball (track cast for interupt, only when targeted)
-		SpecWarnFelFireball:Show(args.sourceName)
-		SpecWarnFelFireball:Play("kickcast")
+	if args:IsSpellID(66532, 66963, 66964, 66965) then	-- Fel Fireball
+		timerFelFireballCD:Start()
+		if self:CheckInterruptFilter(args.sourceGUID, false, true) then	-- track cast for interupt, only when targeted
+			SpecWarnFelFireball:Show(args.sourceName)
+			SpecWarnFelFireball:Play("kickcast")
+		end
 	end
 end
 
@@ -149,20 +154,9 @@ function mod:SPELL_CAST_SUCCESS(args)
 		specWarnNetherPower:Show(args.sourceName)
 		specWarnNetherPower:Play("dispelboss")
 		timerNetherPowerCD:Start()
-		-- Nether Power delays all other boss events by 5s on AC
-		if timerPortalCD:GetRemaining() > 10 then -- soon warning not shown yet
-			self:Unschedule(warnPortalSoon.Show, warnPortalSoon)
-			warnPortalSoon:Schedule(timerPortalCD:GetRemaining() + 5 - 10)
-		end
-		if timerVolcanoCD:GetRemaining() > 10 then -- soon warning not shown yet
-			self:Unschedule(warnVolcanoSoon.Show, warnVolcanoSoon)
-			warnVolcanoSoon:Schedule(timerVolcanoCD:GetRemaining() + 5 - 10)
-		end
-		for _, timer in ipairs({timerPortalCD, timerVolcanoCD, timerFlameCD, timerFleshCD, timerFelLightning}) do
-			if timer:GetRemaining() > 0 then
-				timer:AddTime(5)
-			end
-		end
+		-- AC: boss_lord_jaraxxus.cpp:164-167. Upstream pushed every other timer back by 5 s here, for the
+		-- events.DelayEvents(5s) the script had until AzerothCore PR #28437 (2026-11-15). The script no longer delays
+		-- anything. TODO verify on a server that runs an older core
 	elseif args:IsSpellID(67901, 67902, 67903, 66258) then		-- Infernal Eruption
 		timerVolcanoCD:Start()
 		warnVolcanoSoon:Schedule(110)

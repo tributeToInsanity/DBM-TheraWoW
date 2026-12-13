@@ -22,6 +22,7 @@ mod:RegisterEvents(
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 72037 72039 73037 73038 73039 71718 72040",
+	"SPELL_CAST_SUCCESS 72053 71806", -- combat log fallback for the two UNIT_SPELLCAST_SUCCEEDED triggers below
 	"SPELL_AURA_APPLIED 70952 70981 70982 72999 71807 72796 72797 72798 71822",
 	"SPELL_AURA_APPLIED_DOSE 72999",
 	"SPELL_AURA_REMOVED 71822",
@@ -36,7 +37,7 @@ local myRealm = select(3, DBM:GetMyPlayerInfo())
 local warnTargetSwitch			= mod:NewAnnounce("WarnTargetSwitch", 3, 70952)
 local warnTargetSwitchSoon		= mod:NewAnnounce("WarnTargetSwitchSoon", 2, 70952)
 
-local timerCombatStart			= mod:NewCombatTimer(29) -- Roleplay for first pull
+local timerCombatStart			= mod:NewCombatTimer(14) -- Roleplay for first pull. AC: boss_blood_prince_council.cpp:1135 (princes stand up 14s after the yell). Was 29.
 local timerTargetSwitch			= mod:NewTimer(46.5, "TimerTargetSwitch", 70952) -- REVIEW! ~0.2s variance [46.42-46.60], with 46.0/46.2 outliers. Since these outliers are very rare, I prefer keeping this timer as the most probable cd seen in the logs
 local berserkTimer				= mod:NewBerserkTimer((myRealm == "Lordaeron" or myRealm == "Frostmourne") and 360 or 600)
 
@@ -88,7 +89,7 @@ local warnGliteringSparks		= mod:NewTargetAnnounce(71807, 2, nil, false)
 local specWarnEmpoweredFlames	= mod:NewSpecialWarningRun(72040, nil, nil, nil, 4, 2)
 local yellEmpoweredFlames		= mod:NewYellMe(72040)
 
-local timerConjureFlamesCD		= mod:NewCDTimer(15.3, 71718, nil, nil, nil, 3, nil, nil, true) -- normal + empowered. REVIEW! ~13s variance [15.3-29.4]. Added "keep" arg (25H Lordaeron 2022/09/07 || 25H Lordaeron 2022/10/09 || 25H Lordaeron 2022/10/21) -- 20.0, 29.4, 24.3, 18.0, 23.5, 21.3, 27.6, 20.5, 22.3 || 20.0, 29.9, 22.0, 17.7, 24.6, 29.1, 29.9 || pull:76.3, 19.9, 18.2, 22.2 (Empowered: pull:93.8, 18.7, 15.3)
+local timerConjureFlamesCD		= mod:NewCDTimer(15, 71718, nil, nil, nil, 3, nil, nil, true) -- normal + empowered. AC: boss_blood_prince_council.cpp:705 (15s after an empowered cast), :710 (20-25s after a normal one). Was 15.3 for both.
 local timerGlitteringSparksCD	= mod:NewVarTimer("v15-25", 71807, nil, nil, nil, 2, nil, nil, true) -- AC: 15-25s. Added "keep" arg.
 
 local soundEmpoweredFlames		= mod:NewSoundYou(72040)
@@ -117,6 +118,8 @@ function mod:OnCombatStart(delay)
 	timerEmpoweredShockVortex:Start(15-delay) -- REVIEW! 5s variance [15-20] (25H Lordaeron 2022/09/07 || 10N Frostmourne 2023-01-22) - 15.9 || 15.6
 	timerKineticBombCD:Start(19.8-delay, 1) -- (25H Lordaeron 2022/07/09 || 25H Lordaeron 2022/07/30 || 10N Icecrown 2022/08/22 || 10N Icecrown 2022/08/25 || 25H Lordaeron 2022/09/07 || 25H Lordaeron 2022/12/07 || 10N Frostmourne 2023-01-22 || 25H Lordaeron [2023-08-23]@[21:05:58]) - 24 || 24 || 27 || 24.9 || 23.1 || 22.1 || 21.6 || 19.8
 	timerDarkNucleusCD:Start("v10-15") -- AC: 10-15s
+	timerConjureFlamesCD:Start(20-delay) -- AC: boss_blood_prince_council.cpp:546
+	timerGlitteringSparksCD:Start(("v%s-%s"):format(12-delay, 15-delay)) -- AC: boss_blood_prince_council.cpp:545
 	if self.Options.RangeFrame then
 		DBM.RangeCheck:Show(12)
 	end
@@ -177,10 +180,10 @@ function mod:SPELL_CAST_START(args)
 		soundEmpoweredShockV:Play("Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\EmpoweredVortex.mp3")
 	elseif spellId == 71718 then	-- Conjure Flames
 		warnConjureFlames:Show()
-		timerConjureFlamesCD:Start()
+		timerConjureFlamesCD:Start("v20-25") -- AC: boss_blood_prince_council.cpp:710
 	elseif spellId == 72040 then	-- Conjure Empowered Flames
 		warnEmpoweredFlamesCast:Show()
-		timerConjureFlamesCD:Start()
+		timerConjureFlamesCD:Start(15) -- AC: boss_blood_prince_council.cpp:705
 	end
 end
 
@@ -308,22 +311,46 @@ function mod:CHAT_MSG_RAID_BOSS_EMOTE(msg, _, _, _, target)
 	end
 end
 
+-- Kinetic Bomb and Glittering Sparks are announced from the boss frames upstream. AC sends boss frames for
+-- the princes, but the same casts are also in the combat log (72053 by Valanar, boss_blood_prince_council.cpp:1044;
+-- 71806 by Taldaram, :698), so both sources are used and the AntiSpam drops the second one.
+function mod:KineticBomb()
+	if not self:AntiSpam(5, "KineticBomb") then
+		return
+	end
+	self.vb.kineticCount = self.vb.kineticCount + 1
+	warnKineticBomb:Show()
+	specWarnKineticBomb:Show(self.vb.kineticCount)
+	soundKineticBomb:Play("Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\KineticSpawn.mp3")
+	timerKineticBombCD:Start(self:IsDifficulty("normal25", "heroic25") and 20.5 or 30.5, self.vb.kineticCount+1)
+	if self.Options.SetIconOnKineticBomb then
+		self:ScanForMobs(38454, 2, self.vb.kineticIcon, 5, nil, 12, "SetIconOnKineticBomb", false, nil, true)
+		self.vb.kineticIcon = self.vb.kineticIcon - 1
+		if self.vb.kineticIcon < 5 then
+			self.vb.kineticIcon = 7
+		end
+	end
+end
+
+function mod:GlitteringSparks()
+	if self:AntiSpam(5, "GlitteringSparks") then
+		timerGlitteringSparksCD:Start()
+	end
+end
+
+function mod:SPELL_CAST_SUCCESS(args)
+	if args.spellId == 72053 then
+		self:KineticBomb()
+	elseif args.spellId == 71806 then
+		self:GlitteringSparks()
+	end
+end
+
 function mod:UNIT_SPELLCAST_SUCCEEDED(_, spellName)
 	if spellName == GetSpellInfo(72080) then -- Kinetic Bomb
-		self.vb.kineticCount = self.vb.kineticCount + 1
-		warnKineticBomb:Show()
-		specWarnKineticBomb:Show(self.vb.kineticCount)
-		soundKineticBomb:Play("Interface\\AddOns\\DBM-Core\\sounds\\RaidAbilities\\KineticSpawn.mp3")
-		timerKineticBombCD:Start(self:IsDifficulty("normal25", "heroic25") and 20.5 or 30.5, self.vb.kineticCount+1)
-		if self.Options.SetIconOnKineticBomb then
-			self:ScanForMobs(38454, 2, self.vb.kineticIcon, 5, nil, 12, "SetIconOnKineticBomb", false, nil, true)
-			self.vb.kineticIcon = self.vb.kineticIcon - 1
-			if self.vb.kineticIcon < 5 then
-				self.vb.kineticIcon = 7
-			end
-		end
+		self:KineticBomb()
 	elseif spellName == GetSpellInfo(71807) then -- Glittering Sparks
-		timerGlitteringSparksCD:Start()
+		self:GlitteringSparks()
 	end
 end
 

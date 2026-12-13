@@ -1,0 +1,2764 @@
+{
+    "raid": "toc",
+    "boss": "lord_jaraxxus",
+    "name": "Lord Jaraxxus",
+    "npcId": 34780,
+    "npcIds": [
+        34780
+    ],
+    "order": 2,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/CrusadersColiseum/TrialOfTheCrusader",
+        "files": [
+            "boss_lord_jaraxxus.cpp"
+        ],
+        "sharedHeaders": [
+            "trial_of_the_crusader.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "boss_jaraxxus",
+            "base": "BossAI",
+            "scriptName": "boss_jaraxxus",
+            "npcIds": [
+                34780
+            ],
+            "npcNames": [
+                "Lord Jaraxxus"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 88
+        },
+        {
+            "name": "npc_fel_infernal",
+            "base": "ScriptedAI",
+            "scriptName": "npc_fel_infernal",
+            "npcIds": [
+                34815
+            ],
+            "npcNames": [
+                "Felflame Infernal"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 218
+        },
+        {
+            "name": "npc_mistress_of_pain",
+            "base": "ScriptedAI",
+            "scriptName": "npc_mistress_of_pain",
+            "npcIds": [
+                34826
+            ],
+            "npcNames": [
+                "Mistress of Pain"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 276
+        },
+        {
+            "name": "spell_mistress_kiss_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_mistress_kiss_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 338
+        },
+        {
+            "name": "spell_mistress_kiss_area",
+            "base": "SpellScript",
+            "scriptName": "spell_mistress_kiss_area",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 366
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_NETHER_POWER": {
+                "value": 66228,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 48,
+                "spell": {
+                    "id": 66228,
+                    "name": "Nether Power",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 30000,
+                    "cooldown": 6000,
+                    "variants": {
+                        "10N": 66228,
+                        "25N": 67106,
+                        "10H": 67107,
+                        "25H": 67108
+                    }
+                }
+            },
+            "SPELL_INCINERATE_FLESH": {
+                "value": 66237,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 49,
+                "spell": {
+                    "id": 66237,
+                    "name": "Incinerate Flesh",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 4000,
+                    "triggers": [
+                        66243,
+                        66242
+                    ],
+                    "variants": {
+                        "10N": 66237,
+                        "25N": 67049,
+                        "10H": 67050,
+                        "25H": 67051
+                    }
+                }
+            },
+            "SPELL_FEL_FIREBALL": {
+                "value": 66532,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 50,
+                "spell": {
+                    "id": 66532,
+                    "name": "Fel Fireball",
+                    "client": true,
+                    "castTime": 2500,
+                    "duration": 5000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66532,
+                        "25N": 66963,
+                        "10H": 66964,
+                        "25H": 66965
+                    }
+                }
+            },
+            "SPELL_FEL_LIGHTNING": {
+                "value": 66528,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 51,
+                "spell": {
+                    "id": 66528,
+                    "name": "Fel Lightning",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 4000,
+                    "triggers": [
+                        66326
+                    ],
+                    "variants": {
+                        "10N": 66528,
+                        "25N": 67029,
+                        "10H": 67030,
+                        "25H": 67031
+                    }
+                }
+            },
+            "SPELL_LEGION_FLAME": {
+                "value": 66197,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 52,
+                "spell": {
+                    "id": 66197,
+                    "name": "Legion Flame",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 2000,
+                    "cooldown": 8000,
+                    "triggers": [
+                        66199,
+                        66326
+                    ],
+                    "variants": {
+                        "10N": 66197,
+                        "25N": 68123,
+                        "10H": 68124,
+                        "25H": 68125
+                    }
+                }
+            },
+            "SPELL_SUMMON_VOLCANO": {
+                "value": 66258,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 53,
+                "spell": {
+                    "id": 66258,
+                    "name": "Infernal Eruption",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66258,
+                        "25N": 67901,
+                        "10H": 67902,
+                        "25H": 67903
+                    }
+                }
+            },
+            "SPELL_SUMMON_NETHER_PORTAL": {
+                "value": 66269,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 54,
+                "spell": {
+                    "id": 66269,
+                    "name": "Nether Portal",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66269,
+                        "25N": 67898,
+                        "10H": 67899,
+                        "25H": 67900
+                    }
+                }
+            },
+            "SPELL_BERSERK": {
+                "value": 64238,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 55,
+                "spell": {
+                    "id": 64238,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_LORD_JARAXXUS_HITTIN_YA": {
+                "value": 66327,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 58,
+                "spell": {
+                    "id": 66327,
+                    "name": "Lord Jaraxxus Hittin' Ya",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        66326
+                    ]
+                }
+            },
+            "SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT": {
+                "value": 66326,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 59,
+                "spell": {
+                    "id": 66326,
+                    "name": "Lord Jaraxxus Hittin' Ya Effect",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 10000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_FEL_STREAK": {
+                "value": 66494,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 61,
+                "spell": {
+                    "id": 66494,
+                    "name": "Fel Streak",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        66517,
+                        66519
+                    ]
+                }
+            },
+            "SPELL_FEL_STREAK_MORPH": {
+                "value": 66493,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 62,
+                "spell": {
+                    "id": 66493,
+                    "name": "Fel Streak",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 2000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHIVAN_SLASH": {
+                "value": 66378,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 64,
+                "spell": {
+                    "id": 66378,
+                    "name": "Shivan Slash",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66378,
+                        "25N": 67097,
+                        "10H": 67098,
+                        "25H": 67099
+                    }
+                }
+            },
+            "SPELL_SPINNING_PAIN_SPIKE": {
+                "value": 66283,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 65,
+                "spell": {
+                    "id": 66283,
+                    "name": "Spinning Pain Spike",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 3000,
+                    "cooldown": 0,
+                    "triggers": [
+                        66316,
+                        66285
+                    ]
+                }
+            },
+            "SPELL_MISTRESS_KISS": {
+                "value": 66336,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 66,
+                "spell": {
+                    "id": 66336,
+                    "name": "Mistress' Kiss",
+                    "client": true,
+                    "castTime": 1500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66336,
+                        "25N": 67076,
+                        "10H": 67077,
+                        "25H": 67078
+                    }
+                }
+            },
+            "SPELL_MISTRESS_KISS_INTERRUPT": {
+                "value": 66359,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 66359,
+                    "name": "Mistress' Kiss",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 8000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66359,
+                        "25N": 67073,
+                        "10H": 67074,
+                        "25H": 67075
+                    }
+                }
+            },
+            "SPELL_JARAXXUS_CHAINS": {
+                "value": 67924,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 67924,
+                    "name": "Cosmetic - Enslave Chains Self New (Lord Jaraxxus)",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_SPELL_FEL_FIREBALL": {
+                "value": 1,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 72
+            },
+            "EVENT_SPELL_FEL_LIGHTNING": {
+                "value": 2,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 73
+            },
+            "EVENT_SPELL_INCINERATE_FLESH": {
+                "value": 3,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 74
+            },
+            "EVENT_SPELL_NETHER_POWER": {
+                "value": 4,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 75
+            },
+            "EVENT_SPELL_LEGION_FLAME": {
+                "value": 5,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 76
+            },
+            "EVENT_SUMMON_VOLCANO": {
+                "value": 6,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 77
+            },
+            "EVENT_SUMMON_NETHER_PORTAL": {
+                "value": 7,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 78
+            },
+            "EVENT_SPELL_FEL_STREAK": {
+                "value": 8,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 80
+            },
+            "EVENT_SPELL_SHIVAN_SLASH": {
+                "value": 9,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 82
+            },
+            "EVENT_SPELL_SPINNING_PAIN_SPIKE": {
+                "value": 10,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 83
+            },
+            "EVENT_SPELL_MISTRESS_KISS": {
+                "value": 11,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 84
+            }
+        },
+        "texts": {
+            "SAY_AGGRO": {
+                "value": 1,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 28
+            },
+            "EMOTE_LEGION_FLAME": {
+                "value": 2,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 29
+            },
+            "EMOTE_NETHER_PORTAL": {
+                "value": 3,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 30
+            },
+            "SAY_MISTRESS_OF_PAIN": {
+                "value": 4,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 31
+            },
+            "EMOTE_INCINERATE": {
+                "value": 5,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 32
+            },
+            "SAY_INCINERATE": {
+                "value": 6,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 33
+            },
+            "EMOTE_INFERNAL_ERUPTION": {
+                "value": 7,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 34
+            },
+            "SAY_INFERNAL_ERUPTION": {
+                "value": 8,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 35
+            },
+            "SAY_DEATH": {
+                "value": 10,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 36
+            },
+            "EMOTE_BERSERK": {
+                "value": 11,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 37
+            }
+        },
+        "actions": [],
+        "phases": [],
+        "npcs": {
+            "NPC_INFERNAL_VOLCANO": {
+                "value": 34813,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 42
+            },
+            "NPC_NETHER_PORTAL": {
+                "value": 34825,
+                "file": "boss_lord_jaraxxus.cpp",
+                "line": 43
+            }
+        },
+        "other": []
+    },
+    "events": [
+        {
+            "event": "EVENT_SPELL_FEL_FIREBALL",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_FEL_FIREBALL",
+                    "spellId": 66532,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 147
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 6000,
+                    "max": 8000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 111,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 11000,
+                    "max": 13000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 148,
+                    "schedule": 7
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_FEL_LIGHTNING",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_FEL_LIGHTNING",
+                    "spellId": 66528,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 152
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 6000,
+                    "max": 8000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 112,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 11000,
+                    "max": 19000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 153,
+                    "schedule": 8
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_INCINERATE_FLESH",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_INCINERATE_FLESH",
+                    "spellId": 66237,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 160
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_INCINERATE",
+                    "say": "$n has |cFF00FFFFIncinerate Flesh!|r",
+                    "type": "boss_emote",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 158
+                },
+                {
+                    "text": "SAY_INCINERATE",
+                    "say": "FLESH FROM BONE!",
+                    "type": "yell",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 159
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 16000,
+                    "max": 19000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 113,
+                    "schedule": 2,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 21000,
+                    "max": 27000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 162,
+                    "schedule": 9
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_NETHER_POWER",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_NETHER_POWER",
+                    "spellId": 66228,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 165
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 13000,
+                    "max": 26000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 114,
+                    "schedule": 3,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 42000,
+                    "max": 52000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 166,
+                    "schedule": 10
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_LEGION_FLAME",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_LEGION_FLAME",
+                    "spellId": 66197,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 172
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_LEGION_FLAME",
+                    "say": "$n has |cFFFF0000Legion Flames!|r\n",
+                    "type": "boss_emote",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 171
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 11000,
+                    "max": 29000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 115,
+                    "schedule": 4,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 30000,
+                    "max": 39000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 174,
+                    "schedule": 11
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SUMMON_NETHER_PORTAL",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_SUMMON_NETHER_PORTAL",
+                    "spellId": 66269,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 179
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_NETHER_PORTAL",
+                    "say": "%s creates a Nether Portal!",
+                    "type": "boss_emote",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 177
+                },
+                {
+                    "text": "SAY_MISTRESS_OF_PAIN",
+                    "say": "Come forth, sister! Your master calls!",
+                    "type": "yell",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 178
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 117,
+                    "schedule": 5,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                },
+                {
+                    "kind": "reschedule",
+                    "min": 60000,
+                    "max": 60000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 186,
+                    "schedule": 13,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_SUMMON_VOLCANO"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [
+                "EVENT_SUMMON_VOLCANO"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "enrage",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "enrage",
+                    "min": 600000,
+                    "max": 600000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 119,
+                    "schedule": 6,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SUMMON_VOLCANO",
+            "class": "boss_jaraxxus",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_SUMMON_VOLCANO",
+                    "spellId": 66258,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 185
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_INFERNAL_ERUPTION",
+                    "say": "%s creates an |cFF00FF00Infernal Volcano!|r",
+                    "type": "boss_emote",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 183
+                },
+                {
+                    "text": "SAY_INFERNAL_ERUPTION",
+                    "say": "IN-FER-NO!",
+                    "type": "yell",
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 184
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 60000,
+                    "max": 60000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 180,
+                    "schedule": 12,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_SUMMON_NETHER_PORTAL"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [
+                "EVENT_SUMMON_NETHER_PORTAL"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_FEL_STREAK",
+            "class": "npc_fel_infernal",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_FEL_STREAK_MORPH",
+                    "spellId": 66493,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 250
+                },
+                {
+                    "spell": "SPELL_FEL_STREAK",
+                    "spellId": 66494,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 251
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 10000,
+                    "max": 14000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 230,
+                    "schedule": 14,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 20000,
+                    "max": 21000,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 252,
+                    "schedule": 15
+                },
+                {
+                    "kind": "repeat",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "!(Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 255,
+                    "schedule": 16
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_SHIVAN_SLASH",
+            "class": "npc_mistress_of_pain",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_SHIVAN_SLASH",
+                    "spellId": 66378,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 307
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 7000,
+                    "max": 12000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 288,
+                    "schedule": 17,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 10000,
+                    "max": 16000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 308,
+                    "schedule": 20
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_SPINNING_PAIN_SPIKE",
+            "class": "npc_mistress_of_pain",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_SPINNING_PAIN_SPIKE",
+                    "spellId": 66283,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 140.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 312
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 11000,
+                    "max": 13000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 289,
+                    "schedule": 18,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 20000,
+                    "max": 22000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 313,
+                    "schedule": 21
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_MISTRESS_KISS",
+            "class": "npc_mistress_of_pain",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_MISTRESS_KISS",
+                    "spellId": 66336,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 316
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 7000,
+                    "max": 10000,
+                    "conditions": [
+                        "IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 291,
+                    "schedule": 19,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 25000,
+                    "max": 35000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_jaraxxus.cpp",
+                    "line": 317,
+                    "schedule": 22
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_FEL_FIREBALL",
+            "min": 6000,
+            "max": 8000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_FEL_FIREBALL, 6s, 8s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "6s, 8s",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 111,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_FEL_LIGHTNING",
+            "min": 6000,
+            "max": 8000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_FEL_LIGHTNING, 6s, 8s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "6s, 8s",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 112,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_INCINERATE_FLESH",
+            "min": 16000,
+            "max": 19000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_INCINERATE_FLESH, 16s, 19s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "16s, 19s",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 113,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_NETHER_POWER",
+            "min": 13000,
+            "max": 26000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_NETHER_POWER, 13s, 26s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "13s, 26s",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 114,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_LEGION_FLAME",
+            "min": 11000,
+            "max": 29000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_LEGION_FLAME, 11s, 29s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "11s, 29s",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 115,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SUMMON_NETHER_PORTAL",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.RescheduleEvent(EVENT_SUMMON_NETHER_PORTAL, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 117,
+            "retry": false
+        },
+        {
+            "kind": "enrage",
+            "event": "enrage",
+            "min": 600000,
+            "max": 600000,
+            "raw": "ScheduleEnrageTimer(SPELL_BERSERK, 10min, EMOTE_BERSERK)",
+            "receiver": null,
+            "group": null,
+            "phase": null,
+            "spell": "SPELL_BERSERK",
+            "text": "EMOTE_BERSERK",
+            "time": "10min",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 119,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_FEL_FIREBALL",
+            "min": 11000,
+            "max": 13000,
+            "raw": "events.Repeat(11s, 13s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "11s, 13s",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_FIREBALL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 148,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_FEL_LIGHTNING",
+            "min": 11000,
+            "max": 19000,
+            "raw": "events.Repeat(11s, 19s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "11s, 19s",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_LIGHTNING"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 153,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_INCINERATE_FLESH",
+            "min": 21000,
+            "max": 27000,
+            "raw": "events.Repeat(21s, 27s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "21s, 27s",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_INCINERATE_FLESH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 162,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_NETHER_POWER",
+            "min": 42000,
+            "max": 52000,
+            "raw": "events.Repeat(42s, 52s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "42s, 52s",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_NETHER_POWER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 166,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_LEGION_FLAME",
+            "min": 30000,
+            "max": 39000,
+            "raw": "events.Repeat(30s, 39s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "30s, 39s",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_LEGION_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 174,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SUMMON_VOLCANO",
+            "min": 60000,
+            "max": 60000,
+            "raw": "events.RescheduleEvent(EVENT_SUMMON_VOLCANO, 1min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1min",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_NETHER_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 180,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SUMMON_NETHER_PORTAL",
+            "min": 60000,
+            "max": 60000,
+            "raw": "events.RescheduleEvent(EVENT_SUMMON_NETHER_PORTAL, 1min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1min",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_VOLCANO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 186,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_FEL_STREAK",
+            "min": 10000,
+            "max": 14000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_FEL_STREAK, 10s, 14s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 14s",
+            "class": "npc_fel_infernal",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 230,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_FEL_STREAK",
+            "min": 20000,
+            "max": 21000,
+            "raw": "events.Repeat(20s, 21s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 21s",
+            "class": "npc_fel_infernal",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_STREAK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 252,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_FEL_STREAK",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.Repeat(5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "npc_fel_infernal",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_STREAK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 255,
+            "retry": true
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_SHIVAN_SLASH",
+            "min": 7000,
+            "max": 12000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_SHIVAN_SLASH, 7s, 12s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "7s, 12s",
+            "class": "npc_mistress_of_pain",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 288,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_SPINNING_PAIN_SPIKE",
+            "min": 11000,
+            "max": 13000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_SPINNING_PAIN_SPIKE, 11s, 13s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "11s, 13s",
+            "class": "npc_mistress_of_pain",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 289,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_MISTRESS_KISS",
+            "min": 7000,
+            "max": 10000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_MISTRESS_KISS, 7s, 10s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "7s, 10s",
+            "class": "npc_mistress_of_pain",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 291,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_SHIVAN_SLASH",
+            "min": 10000,
+            "max": 16000,
+            "raw": "events.Repeat(10s, 16s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 16s",
+            "class": "npc_mistress_of_pain",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SHIVAN_SLASH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 308,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_SPINNING_PAIN_SPIKE",
+            "min": 20000,
+            "max": 22000,
+            "raw": "events.Repeat(20s, 22s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 22s",
+            "class": "npc_mistress_of_pain",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SPINNING_PAIN_SPIKE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 313,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_MISTRESS_KISS",
+            "min": 25000,
+            "max": 35000,
+            "raw": "events.Repeat(25s, 35s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "25s, 35s",
+            "class": "npc_mistress_of_pain",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_MISTRESS_KISS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 317,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_LORD_JARAXXUS_HITTIN_YA",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_LORD_JARAXXUS_HITTIN_YA, true)",
+            "class": "boss_jaraxxus",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 98,
+            "spellId": 66327
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "ref",
+            "call": "ScheduleEnrageTimer",
+            "raw": "ScheduleEnrageTimer(SPELL_BERSERK, 10min, EMOTE_BERSERK)",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 119,
+            "spellId": 64238
+        },
+        {
+            "spell": "SPELL_JARAXXUS_CHAINS",
+            "role": "remove",
+            "call": "RemoveAura",
+            "raw": "me->RemoveAura(SPELL_JARAXXUS_CHAINS)",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 121,
+            "spellId": 67924
+        },
+        {
+            "spell": "SPELL_FEL_FIREBALL",
+            "role": "cast",
+            "call": "DoCastVictim",
+            "raw": "DoCastVictim(SPELL_FEL_FIREBALL)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_FIREBALL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 147,
+            "spellId": 66532
+        },
+        {
+            "spell": "SPELL_FEL_LIGHTNING",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(target, SPELL_FEL_LIGHTNING)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_LIGHTNING"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 152,
+            "spellId": 66528
+        },
+        {
+            "spell": "SPELL_INCINERATE_FLESH",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(target, SPELL_INCINERATE_FLESH)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_INCINERATE_FLESH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 160,
+            "spellId": 66237
+        },
+        {
+            "spell": "SPELL_NETHER_POWER",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_NETHER_POWER)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_NETHER_POWER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 165,
+            "spellId": 66228
+        },
+        {
+            "spell": "SPELL_LEGION_FLAME",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(target, SPELL_LEGION_FLAME)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_LEGION_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 172,
+            "spellId": 66197
+        },
+        {
+            "spell": "SPELL_SUMMON_NETHER_PORTAL",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_SUMMON_NETHER_PORTAL)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_NETHER_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 179,
+            "spellId": 66269
+        },
+        {
+            "spell": "SPELL_SUMMON_VOLCANO",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_SUMMON_VOLCANO)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_VOLCANO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 185,
+            "spellId": 66258
+        },
+        {
+            "spell": "SPELL_LORD_JARAXXUS_HITTIN_YA",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_LORD_JARAXXUS_HITTIN_YA, true)",
+            "class": "npc_fel_infernal",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 223,
+            "spellId": 66327
+        },
+        {
+            "spell": "SPELL_FEL_STREAK_MORPH",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(target, SPELL_FEL_STREAK_MORPH, true)",
+            "class": "npc_fel_infernal",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_STREAK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 250,
+            "spellId": 66493
+        },
+        {
+            "spell": "SPELL_FEL_STREAK",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(target, SPELL_FEL_STREAK, true)",
+            "class": "npc_fel_infernal",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_FEL_STREAK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 44.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 251,
+            "spellId": 66494
+        },
+        {
+            "spell": "SPELL_LORD_JARAXXUS_HITTIN_YA",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_LORD_JARAXXUS_HITTIN_YA, true)",
+            "class": "npc_mistress_of_pain",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 281,
+            "spellId": 66327
+        },
+        {
+            "spell": "SPELL_SHIVAN_SLASH",
+            "role": "cast",
+            "call": "DoCastVictim",
+            "raw": "DoCastVictim(SPELL_SHIVAN_SLASH)",
+            "class": "npc_mistress_of_pain",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SHIVAN_SLASH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 307,
+            "spellId": 66378
+        },
+        {
+            "spell": "SPELL_SPINNING_PAIN_SPIKE",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(target, SPELL_SPINNING_PAIN_SPIKE)",
+            "class": "npc_mistress_of_pain",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SPINNING_PAIN_SPIKE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 140.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 312,
+            "spellId": 66283
+        },
+        {
+            "spell": "SPELL_MISTRESS_KISS",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_MISTRESS_KISS)",
+            "class": "npc_mistress_of_pain",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_MISTRESS_KISS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 316,
+            "spellId": 66336
+        },
+        {
+            "spell": "SPELL_MISTRESS_KISS_INTERRUPT",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_MISTRESS_KISS_INTERRUPT })",
+            "class": "spell_mistress_kiss_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 343,
+            "spellId": 66359
+        },
+        {
+            "spell": "SPELL_MISTRESS_KISS_INTERRUPT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(target, SPELL_MISTRESS_KISS_INTERRUPT, true)",
+            "class": "spell_mistress_kiss_aura",
+            "method": "HandleEffectPeriodic",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* caster = GetCaster()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 354,
+            "spellId": 66359
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_jaraxxus",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 122,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 1,
+                    "id": 0,
+                    "text": "You face Jaraxxus, Eredar Lord of the Burning Legion!",
+                    "type": "yell",
+                    "sound": 16144,
+                    "comment": "Lord Jaraxxus - Aggro"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_INCINERATE",
+            "receiver": null,
+            "raw": "Talk(EMOTE_INCINERATE, target)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_INCINERATE_FLESH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 158,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 5,
+                    "id": 0,
+                    "text": "$n has |cFF00FFFFIncinerate Flesh!|r",
+                    "type": "boss_emote",
+                    "sound": 16149,
+                    "comment": "Lord Jaraxxus - Incinerate Flesh"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_INCINERATE",
+            "receiver": null,
+            "raw": "Talk(SAY_INCINERATE)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_INCINERATE_FLESH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 159,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 6,
+                    "id": 0,
+                    "text": "FLESH FROM BONE!",
+                    "type": "yell",
+                    "sound": 16149,
+                    "comment": "Lord Jaraxxus - Incinerate Flesh"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_LEGION_FLAME",
+            "receiver": null,
+            "raw": "Talk(EMOTE_LEGION_FLAME, target)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_LEGION_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true, true, -SPELL_LORD_JARAXXUS_HITTIN_YA_EFFECT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 171,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 2,
+                    "id": 0,
+                    "text": "$n has |cFFFF0000Legion Flames!|r\n",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Lord Jaraxxus - Legion Flame"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_NETHER_PORTAL",
+            "receiver": null,
+            "raw": "Talk(EMOTE_NETHER_PORTAL)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_NETHER_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 177,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 3,
+                    "id": 0,
+                    "text": "%s creates a Nether Portal!",
+                    "type": "boss_emote",
+                    "sound": 16150,
+                    "comment": "Lord Jaraxxus - Summing Nether Portal"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_MISTRESS_OF_PAIN",
+            "receiver": null,
+            "raw": "Talk(SAY_MISTRESS_OF_PAIN)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_NETHER_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 178,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 4,
+                    "id": 0,
+                    "text": "Come forth, sister! Your master calls!",
+                    "type": "yell",
+                    "sound": 16150,
+                    "comment": "Lord Jaraxxus - Summoning Mistress of Pain"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_INFERNAL_ERUPTION",
+            "receiver": null,
+            "raw": "Talk(EMOTE_INFERNAL_ERUPTION)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_VOLCANO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 183,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 7,
+                    "id": 0,
+                    "text": "%s creates an |cFF00FF00Infernal Volcano!|r",
+                    "type": "boss_emote",
+                    "sound": 16151,
+                    "comment": "Lord Jaraxxus - Summoning Infernal Volcano emote"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_INFERNAL_ERUPTION",
+            "receiver": null,
+            "raw": "Talk(SAY_INFERNAL_ERUPTION)",
+            "class": "boss_jaraxxus",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_VOLCANO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 184,
+            "group": 8,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 8,
+                    "id": 0,
+                    "text": "IN-FER-NO!",
+                    "type": "yell",
+                    "sound": 16151,
+                    "comment": "Lord Jaraxxus - Summoning Infernals"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_jaraxxus",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 198,
+            "group": 10,
+            "texts": [
+                {
+                    "npcId": 34780,
+                    "group": 10,
+                    "id": 0,
+                    "text": "Another will take my place. Your world is doomed...",
+                    "type": "yell",
+                    "sound": 16147,
+                    "comment": "Lord Jaraxxus - Death"
+                }
+            ],
+            "matchedBy": "class"
+        }
+    ],
+    "actions": [
+        {
+            "call": "SetData",
+            "args": [
+                "TYPE_FAILED",
+                "1"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(TYPE_FAILED, 1)",
+            "class": "boss_jaraxxus",
+            "method": "EnterEvadeMode",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 211
+        }
+    ],
+    "phaseTransitions": [],
+    "difficultyBranches": [
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_MISTRESS_KISS",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "min": 7000,
+            "max": 10000,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "events.RescheduleEvent(EVENT_SPELL_MISTRESS_KISS, 7s, 10s)",
+            "class": "npc_mistress_of_pain",
+            "file": "boss_lord_jaraxxus.cpp",
+            "line": 291
+        }
+    ],
+    "unparsed": []
+}

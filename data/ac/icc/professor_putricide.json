@@ -1,0 +1,5459 @@
+{
+    "raid": "icc",
+    "boss": "professor_putricide",
+    "name": "Professor Putricide",
+    "npcId": 36678,
+    "npcIds": [
+        36678
+    ],
+    "order": 7,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_professor_putricide.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "AbominationDespawner",
+            "base": null,
+            "scriptName": "AbominationDespawner",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 155
+        },
+        {
+            "name": "UnboundPlagueTargetSelector",
+            "base": null,
+            "scriptName": "UnboundPlagueTargetSelector",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 185
+        },
+        {
+            "name": "MalleableGooSelector",
+            "base": null,
+            "scriptName": "MalleableGooSelector",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 208
+        },
+        {
+            "name": "boss_professor_putricide",
+            "base": "CreatureScript",
+            "scriptName": "boss_professor_putricide",
+            "npcIds": [
+                36678
+            ],
+            "npcNames": [
+                "Professor Putricide"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 227
+        },
+        {
+            "name": "boss_professor_putricideAI",
+            "base": "BossAI",
+            "scriptName": "boss_professor_putricide",
+            "npcIds": [
+                36678
+            ],
+            "npcNames": [
+                "Professor Putricide"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_professor_putricide.cpp",
+            "line": 232
+        },
+        {
+            "name": "npc_putricide_oozeAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_putricide_oozeAI",
+            "npcIds": [
+                37697,
+                37562
+            ],
+            "npcNames": [
+                "Volatile Ooze",
+                "Gas Cloud"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 746
+        },
+        {
+            "name": "npc_volatile_ooze",
+            "base": "CreatureScript",
+            "scriptName": "npc_volatile_ooze",
+            "npcIds": [
+                37697
+            ],
+            "npcNames": [
+                "Volatile Ooze"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 835
+        },
+        {
+            "name": "npc_volatile_oozeAI",
+            "base": "npc_putricide_oozeAI",
+            "scriptName": "npc_volatile_ooze",
+            "npcIds": [
+                37697
+            ],
+            "npcNames": [
+                "Volatile Ooze"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 840
+        },
+        {
+            "name": "npc_gas_cloud",
+            "base": "CreatureScript",
+            "scriptName": "npc_gas_cloud",
+            "npcIds": [
+                37562
+            ],
+            "npcNames": [
+                "Gas Cloud"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 858
+        },
+        {
+            "name": "npc_gas_cloudAI",
+            "base": "npc_putricide_oozeAI",
+            "scriptName": "npc_gas_cloud",
+            "npcIds": [
+                37562
+            ],
+            "npcNames": [
+                "Gas Cloud"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 863
+        },
+        {
+            "name": "npc_putricide_mutated_abomination",
+            "base": "VehicleAI",
+            "scriptName": "npc_putricide_mutated_abomination",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 883
+        },
+        {
+            "name": "spell_putricide_slime_puddle",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_slime_puddle",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 916
+        },
+        {
+            "name": "spell_putricide_slime_puddle_spawn",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_slime_puddle_spawn",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 946
+        },
+        {
+            "name": "spell_putricide_grow_stacker_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_grow_stacker_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 966
+        },
+        {
+            "name": "spell_putricide_unstable_experiment",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_unstable_experiment",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 988
+        },
+        {
+            "name": "spell_putricide_tear_gas_effect",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_tear_gas_effect",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1029
+        },
+        {
+            "name": "spell_putricide_gaseous_bloat_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_gaseous_bloat_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1049
+        },
+        {
+            "name": "spell_putricide_ooze_channel",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_ooze_channel",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1093
+        },
+        {
+            "name": "spell_putricide_ooze_eruption_searcher",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_ooze_eruption_searcher",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1159
+        },
+        {
+            "name": "spell_putricide_mutated_plague_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_mutated_plague_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1184
+        },
+        {
+            "name": "spell_putricide_unbound_plague",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_unbound_plague",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1224
+        },
+        {
+            "name": "spell_putricide_unbound_plague_dmg_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_unbound_plague_dmg_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1287
+        },
+        {
+            "name": "spell_putricide_choking_gas_bomb",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_choking_gas_bomb",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1306
+        },
+        {
+            "name": "spell_putricide_clear_aura_effect_value",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_clear_aura_effect_value",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1330
+        },
+        {
+            "name": "spell_putricide_mutation_init",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_mutation_init",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1347
+        },
+        {
+            "name": "spell_putricide_mutation_init_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_mutation_init_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1401
+        },
+        {
+            "name": "spell_putricide_mutated_transformation",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_mutated_transformation",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1420
+        },
+        {
+            "name": "spell_putricide_mutated_transformation_dismiss_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_mutated_transformation_dismiss_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1490
+        },
+        {
+            "name": "spell_putricide_mutated_transformation_dmg",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_mutated_transformation_dmg",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1506
+        },
+        {
+            "name": "spell_putricide_eat_ooze",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_eat_ooze",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1522
+        },
+        {
+            "name": "spell_putricide_regurgitated_ooze",
+            "base": "SpellScript",
+            "scriptName": "spell_putricide_regurgitated_ooze",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1568
+        },
+        {
+            "name": "spell_putricide_ooze_tank_protection",
+            "base": "AuraScript",
+            "scriptName": "spell_putricide_ooze_tank_protection",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_professor_putricide.cpp",
+            "line": 1586
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_RELEASE_GAS_VISUAL": {
+                "value": 69125,
+                "file": "boss_professor_putricide.cpp",
+                "line": 56,
+                "spell": {
+                    "id": 69125,
+                    "name": "Gaseous Blight",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        71379
+                    ]
+                }
+            },
+            "SPELL_GASEOUS_BLIGHT_LARGE": {
+                "value": 69157,
+                "file": "boss_professor_putricide.cpp",
+                "line": 57,
+                "spell": {
+                    "id": 69157,
+                    "name": "Gaseous Blight",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69159,
+                        69126
+                    ]
+                }
+            },
+            "SPELL_GASEOUS_BLIGHT_MEDIUM": {
+                "value": 69162,
+                "file": "boss_professor_putricide.cpp",
+                "line": 58,
+                "spell": {
+                    "id": 69162,
+                    "name": "Gaseous Blight",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69161,
+                        69152
+                    ]
+                }
+            },
+            "SPELL_GASEOUS_BLIGHT_SMALL": {
+                "value": 69164,
+                "file": "boss_professor_putricide.cpp",
+                "line": 59,
+                "spell": {
+                    "id": 69164,
+                    "name": "Gaseous Blight",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69163,
+                        69154
+                    ]
+                }
+            },
+            "SPELL_SLIME_PUDDLE_TRIGGER": {
+                "value": 70341,
+                "file": "boss_professor_putricide.cpp",
+                "line": 64,
+                "spell": {
+                    "id": 70341,
+                    "name": "Slime Puddle",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        70342
+                    ]
+                }
+            },
+            "SPELL_MALLEABLE_GOO_BALCONY": {
+                "value": 72296,
+                "file": "boss_professor_putricide.cpp",
+                "line": 65,
+                "spell": {
+                    "id": 72296,
+                    "name": "Malleable Goo",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        72297
+                    ]
+                }
+            },
+            "SPELL_MALLEABLE_GOO": {
+                "value": 70852,
+                "file": "boss_professor_putricide.cpp",
+                "line": 66,
+                "spell": {
+                    "id": 70852,
+                    "name": "Malleable Goo",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        70853
+                    ]
+                }
+            },
+            "SPELL_UNSTABLE_EXPERIMENT": {
+                "value": 70351,
+                "file": "boss_professor_putricide.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 70351,
+                    "name": "Unstable Experiment",
+                    "client": true,
+                    "castTime": 2500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70351,
+                        "25N": 71966,
+                        "10H": 71967,
+                        "25H": 71968
+                    }
+                }
+            },
+            "SPELL_TEAR_GAS": {
+                "value": 71617,
+                "file": "boss_professor_putricide.cpp",
+                "line": 68,
+                "spell": {
+                    "id": 71617,
+                    "name": "Tear Gas",
+                    "client": true,
+                    "castTime": 2500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        71615,
+                        71618
+                    ]
+                }
+            },
+            "SPELL_TEAR_GAS_CREATURE": {
+                "value": 71618,
+                "file": "boss_professor_putricide.cpp",
+                "line": 69,
+                "spell": {
+                    "id": 71618,
+                    "name": "Tear Gas",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_TEAR_GAS_CANCEL": {
+                "value": 71620,
+                "file": "boss_professor_putricide.cpp",
+                "line": 70,
+                "spell": {
+                    "id": 71620,
+                    "name": "Tear Gas Cancel",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_TEAR_GAS_PERIODIC_TRIGGER": {
+                "value": 73170,
+                "file": "boss_professor_putricide.cpp",
+                "line": 71,
+                "spell": {
+                    "id": 73170,
+                    "name": "Tear Gas Periodic Trigger",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "triggers": [
+                        71618
+                    ]
+                }
+            },
+            "SPELL_CREATE_CONCOCTION": {
+                "value": 71621,
+                "file": "boss_professor_putricide.cpp",
+                "line": 72,
+                "spell": {
+                    "id": 71621,
+                    "name": "Create Concoction",
+                    "client": true,
+                    "castTime": 4000,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        71826,
+                        71827
+                    ],
+                    "variants": {
+                        "10N": 71621,
+                        "25N": 72850,
+                        "10H": 72851,
+                        "25H": 72852
+                    }
+                }
+            },
+            "SPELL_GUZZLE_POTIONS": {
+                "value": 71893,
+                "file": "boss_professor_putricide.cpp",
+                "line": 73,
+                "spell": {
+                    "id": 71893,
+                    "name": "Guzzle Potions",
+                    "client": true,
+                    "castTime": 4000,
+                    "duration": 8000,
+                    "cooldown": 0,
+                    "triggers": [
+                        71704,
+                        71603
+                    ],
+                    "variants": {
+                        "10N": 71893,
+                        "25N": 73120,
+                        "10H": 73121,
+                        "25H": 73122
+                    }
+                }
+            },
+            "SPELL_OOZE_TANK_PROTECTION": {
+                "value": 71770,
+                "file": "boss_professor_putricide.cpp",
+                "line": 74,
+                "spell": {
+                    "id": 71770,
+                    "name": "Ooze Spell Tank Protection",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70530,
+                        70812
+                    ]
+                }
+            },
+            "SPELL_CHOKING_GAS_BOMB": {
+                "value": 71255,
+                "file": "boss_professor_putricide.cpp",
+                "line": 75,
+                "spell": {
+                    "id": 71255,
+                    "name": "Choking Gas Bomb",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_OOZE_VARIABLE": {
+                "value": 74118,
+                "file": "boss_professor_putricide.cpp",
+                "line": 76,
+                "spell": {
+                    "id": 74118,
+                    "name": "Ooze Variable",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70352,
+                        "25N": 74118,
+                        "10H": 70352,
+                        "25H": 74118
+                    }
+                }
+            },
+            "SPELL_GAS_VARIABLE": {
+                "value": 74119,
+                "file": "boss_professor_putricide.cpp",
+                "line": 77,
+                "spell": {
+                    "id": 74119,
+                    "name": "Gas Variable",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70353,
+                        "25N": 74119,
+                        "10H": 70353,
+                        "25H": 74119
+                    }
+                }
+            },
+            "SPELL_UNBOUND_PLAGUE": {
+                "value": 70911,
+                "file": "boss_professor_putricide.cpp",
+                "line": 78,
+                "spell": {
+                    "id": 70911,
+                    "name": "Unbound Plague",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 60000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70911,
+                        "25N": 72854,
+                        "10H": 72855,
+                        "25H": 72856
+                    }
+                }
+            },
+            "SPELL_UNBOUND_PLAGUE_SEARCHER": {
+                "value": 70917,
+                "file": "boss_professor_putricide.cpp",
+                "line": 79,
+                "spell": {
+                    "id": 70917,
+                    "name": "Unbound Plague Search Periodic",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 60000,
+                    "cooldown": 0,
+                    "triggers": [
+                        70920
+                    ]
+                }
+            },
+            "SPELL_PLAGUE_SICKNESS": {
+                "value": 70953,
+                "file": "boss_professor_putricide.cpp",
+                "line": 80,
+                "spell": {
+                    "id": 70953,
+                    "name": "Plague Sickness",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 60000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70953,
+                        "25N": 73117,
+                        "10H": 70953,
+                        "25H": 73117
+                    }
+                }
+            },
+            "SPELL_UNBOUND_PLAGUE_PROTECTION": {
+                "value": 70955,
+                "file": "boss_professor_putricide.cpp",
+                "line": 81,
+                "spell": {
+                    "id": 70955,
+                    "name": "Unbound Plague Bounce Protection",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 5000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_MUTATED_PLAGUE": {
+                "value": 72451,
+                "file": "boss_professor_putricide.cpp",
+                "line": 82,
+                "spell": {
+                    "id": 72451,
+                    "name": "Mutated Plague",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 180000,
+                    "cooldown": 0,
+                    "triggers": [
+                        72454
+                    ],
+                    "variants": {
+                        "10N": 72451,
+                        "25N": 72463,
+                        "10H": 72671,
+                        "25H": 72672
+                    }
+                }
+            },
+            "SPELL_MUTATED_PLAGUE_CLEAR": {
+                "value": 72618,
+                "file": "boss_professor_putricide.cpp",
+                "line": 83,
+                "spell": {
+                    "id": 72618,
+                    "name": "Mutated Plague Clear",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_GROW_STACKER": {
+                "value": 70345,
+                "file": "boss_professor_putricide.cpp",
+                "line": 86,
+                "spell": {
+                    "id": 70345,
+                    "name": "Grow Stacker",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70347
+                    ]
+                }
+            },
+            "SPELL_GROW": {
+                "value": 70347,
+                "file": "boss_professor_putricide.cpp",
+                "line": 87,
+                "spell": {
+                    "id": 70347,
+                    "name": "Grow",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SLIME_PUDDLE_AURA": {
+                "value": 70343,
+                "file": "boss_professor_putricide.cpp",
+                "line": 88,
+                "spell": {
+                    "id": 70343,
+                    "name": "Slime Puddle",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70346
+                    ]
+                }
+            },
+            "SPELL_GASEOUS_BLOAT_PROC": {
+                "value": 70215,
+                "file": "boss_professor_putricide.cpp",
+                "line": 91,
+                "spell": {
+                    "id": 70215,
+                    "name": "Gaseous Bloat",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70215,
+                        "25N": 72858,
+                        "10H": 72859,
+                        "25H": 72860
+                    }
+                }
+            },
+            "SPELL_GASEOUS_BLOAT": {
+                "value": 70672,
+                "file": "boss_professor_putricide.cpp",
+                "line": 92,
+                "spell": {
+                    "id": 70672,
+                    "name": "Gaseous Bloat",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70812
+                    ],
+                    "variants": {
+                        "10N": 70672,
+                        "25N": 72455,
+                        "10H": 72832,
+                        "25H": 72833
+                    }
+                }
+            },
+            "SPELL_GASEOUS_BLOAT_PROTECTION": {
+                "value": 70812,
+                "file": "boss_professor_putricide.cpp",
+                "line": 93,
+                "spell": {
+                    "id": 70812,
+                    "name": "Gaseous Bloat Protection",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_EXPUNGED_GAS": {
+                "value": 70701,
+                "file": "boss_professor_putricide.cpp",
+                "line": 94,
+                "spell": {
+                    "id": 70701,
+                    "name": "Expunged Gas",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_OOZE_ERUPTION": {
+                "value": 70492,
+                "file": "boss_professor_putricide.cpp",
+                "line": 97,
+                "spell": {
+                    "id": 70492,
+                    "name": "Ooze Eruption",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 1000,
+                    "variants": {
+                        "10N": 70492,
+                        "25N": 72505,
+                        "10H": 72624,
+                        "25H": 72625
+                    }
+                }
+            },
+            "SPELL_VOLATILE_OOZE_ADHESIVE": {
+                "value": 70447,
+                "file": "boss_professor_putricide.cpp",
+                "line": 98,
+                "spell": {
+                    "id": 70447,
+                    "name": "Volatile Ooze Adhesive",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70530
+                    ],
+                    "variants": {
+                        "10N": 70447,
+                        "25N": 72836,
+                        "10H": 72837,
+                        "25H": 72838
+                    }
+                }
+            },
+            "SPELL_OOZE_ERUPTION_SEARCH_PERIODIC": {
+                "value": 70457,
+                "file": "boss_professor_putricide.cpp",
+                "line": 99,
+                "spell": {
+                    "id": 70457,
+                    "name": "Ooze Eruption Search Periodic",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70459
+                    ],
+                    "variants": {
+                        "10N": 70457,
+                        "25N": 72861,
+                        "10H": 72862,
+                        "25H": 72863
+                    }
+                }
+            },
+            "SPELL_VOLATILE_OOZE_PROTECTION": {
+                "value": 70530,
+                "file": "boss_professor_putricide.cpp",
+                "line": 100,
+                "spell": {
+                    "id": 70530,
+                    "name": "Volatile Ooze Beam Protection",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 25000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CHOKING_GAS_BOMB_PERIODIC": {
+                "value": 71259,
+                "file": "boss_professor_putricide.cpp",
+                "line": 103,
+                "spell": {
+                    "id": 71259,
+                    "name": "Choking Gas Bomb Periodic Trigger",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71278
+                    ]
+                }
+            },
+            "SPELL_CHOKING_GAS_EXPLOSION_TRIGGER": {
+                "value": 71280,
+                "file": "boss_professor_putricide.cpp",
+                "line": 104,
+                "spell": {
+                    "id": 71280,
+                    "name": "Choking Gas Bomb Periodic Explosion Trigger",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71279
+                    ]
+                }
+            },
+            "SPELL_ABOMINATION_VEHICLE_POWER_DRAIN": {
+                "value": 70385,
+                "file": "boss_professor_putricide.cpp",
+                "line": 107,
+                "spell": {
+                    "id": 70385,
+                    "name": "Abomination Vehicle Power Drain",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_MUTATED_TRANSFORMATION": {
+                "value": 70311,
+                "file": "boss_professor_putricide.cpp",
+                "line": 108,
+                "spell": {
+                    "id": 70311,
+                    "name": "Mutated Transformation",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_MUTATED_TRANSFORMATION_DAMAGE": {
+                "value": 70405,
+                "file": "boss_professor_putricide.cpp",
+                "line": 109,
+                "spell": {
+                    "id": 70405,
+                    "name": "Mutated Transformation",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70402
+                    ],
+                    "variants": {
+                        "10N": 70405,
+                        "25N": 72508,
+                        "10H": 72509,
+                        "25H": 72510
+                    }
+                }
+            },
+            "SPELL_MUTATED_TRANSFORMATION_NAME": {
+                "value": 72401,
+                "file": "boss_professor_putricide.cpp",
+                "line": 110,
+                "spell": {
+                    "id": 72401,
+                    "name": "Mutated Transformation Mirror Name",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_UNHOLY_INFUSION": {
+                "value": 71516,
+                "file": "boss_professor_putricide.cpp",
+                "line": 113,
+                "spell": {
+                    "id": 71516,
+                    "name": "Shadow Infusion",
+                    "client": true,
+                    "castTime": 4000,
+                    "duration": 360000,
+                    "cooldown": 1000
+                }
+            },
+            "SPELL_UNHOLY_INFUSION_CREDIT": {
+                "value": 71518,
+                "file": "boss_professor_putricide.cpp",
+                "line": 114,
+                "spell": {
+                    "id": 71518,
+                    "name": "Unholy Infusion Credit",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BERSERK2": {
+                "value": 47008,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 47008,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_NONE": {
+                "value": 0,
+                "file": "boss_professor_putricide.cpp",
+                "line": 126
+            },
+            "EVENT_BERSERK": {
+                "value": 1,
+                "file": "boss_professor_putricide.cpp",
+                "line": 127
+            },
+            "EVENT_SLIME_PUDDLE": {
+                "value": 2,
+                "file": "boss_professor_putricide.cpp",
+                "line": 128
+            },
+            "EVENT_UNSTABLE_EXPERIMENT": {
+                "value": 3,
+                "file": "boss_professor_putricide.cpp",
+                "line": 129
+            },
+            "EVENT_GO_TO_TABLE": {
+                "value": 4,
+                "file": "boss_professor_putricide.cpp",
+                "line": 130
+            },
+            "EVENT_TABLE_DRINK_STUFF": {
+                "value": 5,
+                "file": "boss_professor_putricide.cpp",
+                "line": 131
+            },
+            "EVENT_PHASE_TRANSITION": {
+                "value": 6,
+                "file": "boss_professor_putricide.cpp",
+                "line": 132
+            },
+            "EVENT_RESUME_ATTACK": {
+                "value": 7,
+                "file": "boss_professor_putricide.cpp",
+                "line": 133
+            },
+            "EVENT_UNBOUND_PLAGUE": {
+                "value": 8,
+                "file": "boss_professor_putricide.cpp",
+                "line": 134
+            },
+            "EVENT_MALLEABLE_GOO": {
+                "value": 9,
+                "file": "boss_professor_putricide.cpp",
+                "line": 135
+            },
+            "EVENT_CHOKING_GAS_BOMB": {
+                "value": 10,
+                "file": "boss_professor_putricide.cpp",
+                "line": 136
+            },
+            "EVENT_MUTATED_PLAGUE": {
+                "value": 11,
+                "file": "boss_professor_putricide.cpp",
+                "line": 137
+            }
+        },
+        "texts": {
+            "SAY_FESTERGUT_GASEOUS_BLIGHT": {
+                "value": 0,
+                "file": "boss_professor_putricide.cpp",
+                "line": 33
+            },
+            "SAY_FESTERGUT_DEATH": {
+                "value": 1,
+                "file": "boss_professor_putricide.cpp",
+                "line": 34
+            },
+            "SAY_ROTFACE_OOZE_FLOOD": {
+                "value": 2,
+                "file": "boss_professor_putricide.cpp",
+                "line": 37
+            },
+            "SAY_ROTFACE_DEATH": {
+                "value": 3,
+                "file": "boss_professor_putricide.cpp",
+                "line": 38
+            },
+            "SAY_AGGRO": {
+                "value": 4,
+                "file": "boss_professor_putricide.cpp",
+                "line": 41
+            },
+            "EMOTE_UNSTABLE_EXPERIMENT": {
+                "value": 5,
+                "file": "boss_professor_putricide.cpp",
+                "line": 42
+            },
+            "SAY_PHASE_TRANSITION_HEROIC": {
+                "value": 6,
+                "file": "boss_professor_putricide.cpp",
+                "line": 43
+            },
+            "SAY_TRANSFORM_1": {
+                "value": 7,
+                "file": "boss_professor_putricide.cpp",
+                "line": 44
+            },
+            "SAY_TRANSFORM_2": {
+                "value": 8,
+                "file": "boss_professor_putricide.cpp",
+                "line": 45
+            },
+            "EMOTE_MALLEABLE_GOO": {
+                "value": 9,
+                "file": "boss_professor_putricide.cpp",
+                "line": 46
+            },
+            "EMOTE_CHOKING_GAS_BOMB": {
+                "value": 10,
+                "file": "boss_professor_putricide.cpp",
+                "line": 47
+            },
+            "SAY_KILL": {
+                "value": 11,
+                "file": "boss_professor_putricide.cpp",
+                "line": 48
+            },
+            "SAY_BERSERK": {
+                "value": 12,
+                "file": "boss_professor_putricide.cpp",
+                "line": 49
+            },
+            "SAY_DEATH": {
+                "value": 13,
+                "file": "boss_professor_putricide.cpp",
+                "line": 50
+            }
+        },
+        "actions": [],
+        "phases": [],
+        "npcs": [],
+        "other": {
+            "DATA_EXPERIMENT_STAGE": {
+                "value": 1,
+                "file": "boss_professor_putricide.cpp",
+                "line": 119
+            },
+            "DATA_PHASE": {
+                "value": 2,
+                "file": "boss_professor_putricide.cpp",
+                "line": 120
+            },
+            "DATA_ABOMINATION": {
+                "value": 3,
+                "file": "boss_professor_putricide.cpp",
+                "line": 121
+            },
+            "POINT_FESTERGUT": {
+                "value": 366260,
+                "file": "boss_professor_putricide.cpp",
+                "line": 144
+            },
+            "POINT_ROTFACE": {
+                "value": 366270,
+                "file": "boss_professor_putricide.cpp",
+                "line": 145
+            },
+            "POINT_TABLE": {
+                "value": 366780,
+                "file": "boss_professor_putricide.cpp",
+                "line": 146
+            },
+            "POINT_TABLE_COMBAT": {
+                "value": 366781,
+                "file": "boss_professor_putricide.cpp",
+                "line": 147
+            }
+        }
+    },
+    "events": [
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK2",
+                    "spellId": 47008,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 543
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_BERSERK",
+                    "say": "Great news, everyone!",
+                    "type": "yell",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 542
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 600000,
+                    "max": 600000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 307,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SLIME_PUDDLE",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_SLIME_PUDDLE_TRIGGER",
+                    "spellId": 70341,
+                    "conditions": [
+                        "!targets.empty()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 551
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 10000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 308,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 35000,
+                    "max": 35000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 552,
+                    "schedule": 5
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_UNSTABLE_EXPERIMENT",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_UNSTABLE_EXPERIMENT",
+                    "spellId": 70351,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 557
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_UNSTABLE_EXPERIMENT",
+                    "say": "%s begins to cast Unstable Experiment!",
+                    "type": "boss_emote",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 556
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 35000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 309,
+                    "schedule": 2,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 35000,
+                    "max": 40000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 558,
+                    "schedule": 6
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": [
+                {
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 730,
+                    "from": {
+                        "type": "case",
+                        "method": "ChangePhase",
+                        "label": "2"
+                    }
+                }
+            ]
+        },
+        {
+            "event": "EVENT_UNBOUND_PLAGUE",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_UNBOUND_PLAGUE",
+                    "spellId": 70911,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 623
+                },
+                {
+                    "spell": "SPELL_UNBOUND_PLAGUE_SEARCHER",
+                    "spellId": 70917,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 624
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [
+                        "IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 311,
+                    "schedule": 3,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 90000,
+                    "max": 90000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 625,
+                    "schedule": 11
+                },
+                {
+                    "kind": "schedule",
+                    "min": 3500,
+                    "max": 3500,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [
+                        "!(Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me)))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 628,
+                    "schedule": 12
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_TABLE_DRINK_STUFF",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_CREATE_CONCOCTION",
+                    "spellId": 71621,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 570
+                },
+                {
+                    "spell": "SPELL_GUZZLE_POTIONS",
+                    "spellId": 71893,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 577
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "IsHeroic()"
+                            ],
+                            "min": 25000,
+                            "max": 25000,
+                            "difficulty": [
+                                "10H",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!IsHeroic()"
+                            ],
+                            "min": 0,
+                            "max": 0,
+                            "difficulty": [
+                                "10N",
+                                "25N"
+                            ]
+                        }
+                    ],
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 463,
+                    "schedule": 4,
+                    "from": {
+                        "type": "case",
+                        "method": "MovementInform",
+                        "label": "POINT_TABLE_COMBAT"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [
+                "EVENT_PHASE_TRANSITION"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_PHASE_TRANSITION",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [],
+            "talks": [
+                {
+                    "text": "SAY_TRANSFORM_1",
+                    "say": "Hrm, I don't feel a thing. Wha?! Where'd those come from?",
+                    "type": "yell",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 593
+                },
+                {
+                    "text": "SAY_TRANSFORM_2",
+                    "say": "Tastes like... Cherry! OH! Excuse me!",
+                    "type": "yell",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 600
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "unresolved": "unsupported expression: sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime()",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 571,
+                    "schedule": 7,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_TABLE_DRINK_STUFF"
+                    }
+                },
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "unresolved": "unsupported expression: sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime()",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 578,
+                    "schedule": 8,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_TABLE_DRINK_STUFF"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [
+                "EVENT_RESUME_ATTACK"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_RESUME_ATTACK",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TEAR_GAS_CANCEL",
+                    "spellId": 71620,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 614
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 5500,
+                    "max": 5500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 594,
+                    "schedule": 9,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_PHASE_TRANSITION"
+                    }
+                },
+                {
+                    "kind": "schedule",
+                    "min": 8500,
+                    "max": 8500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 601,
+                    "schedule": 10,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_PHASE_TRANSITION"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_MALLEABLE_GOO",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_MALLEABLE_GOO",
+                    "spellId": 70852,
+                    "conditions": [
+                        "Is25ManRaid()",
+                        "!targets.empty()"
+                    ],
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 640
+                },
+                {
+                    "spell": "SPELL_MALLEABLE_GOO",
+                    "spellId": 70852,
+                    "conditions": [
+                        "!Is25ManRaid()",
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, MalleableGooSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 648
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_MALLEABLE_GOO",
+                    "say": "|TInterface\\Icons\\inv_misc_herb_evergreenmoss.blp:16|t%s cast |cFF00FF00Malleable Goo!|r",
+                    "type": "boss_emote",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 638
+                },
+                {
+                    "text": "EMOTE_MALLEABLE_GOO",
+                    "say": "|TInterface\\Icons\\inv_misc_herb_evergreenmoss.blp:16|t%s cast |cFF00FF00Malleable Goo!|r",
+                    "type": "boss_emote",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 647
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "IsHeroic()"
+                            ],
+                            "min": 50000,
+                            "max": 53000,
+                            "difficulty": [
+                                "10H",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!IsHeroic()"
+                            ],
+                            "min": 25000,
+                            "max": 28000,
+                            "difficulty": [
+                                "10N",
+                                "25N"
+                            ]
+                        }
+                    ],
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 725,
+                    "schedule": 18,
+                    "from": {
+                        "type": "case",
+                        "method": "ChangePhase",
+                        "label": "1"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 25000,
+                    "max": 30000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 651,
+                    "schedule": 13
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_CHOKING_GAS_BOMB",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_CHOKING_GAS_BOMB",
+                    "spellId": 71255,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 655
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_CHOKING_GAS_BOMB",
+                    "say": "%s cast |cFFFF7F00Choking Gas Bomb!|r",
+                    "type": "boss_emote",
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 654
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "IsHeroic()"
+                            ],
+                            "min": 60000,
+                            "max": 65000,
+                            "difficulty": [
+                                "10H",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!IsHeroic()"
+                            ],
+                            "min": 35000,
+                            "max": 40000,
+                            "difficulty": [
+                                "10N",
+                                "25N"
+                            ]
+                        }
+                    ],
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 726,
+                    "schedule": 19,
+                    "from": {
+                        "type": "case",
+                        "method": "ChangePhase",
+                        "label": "1"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 35000,
+                    "max": 40000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 656,
+                    "schedule": 14
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_MUTATED_PLAGUE",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_MUTATED_PLAGUE",
+                    "spellId": 72451,
+                    "conditions": [
+                        "Unit* target = me->GetVictim()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 660
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 10000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 731,
+                    "schedule": 21,
+                    "from": {
+                        "type": "case",
+                        "method": "ChangePhase",
+                        "label": "2"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 10000,
+                    "group": "EVENT_GROUP_ABILITIES",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 661,
+                    "schedule": 15
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_GO_TO_TABLE",
+            "class": "boss_professor_putricideAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TEAR_GAS_PERIODIC_TRIGGER",
+                    "spellId": 73170,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 561
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 2500,
+                    "max": 2500,
+                    "conditions": [
+                        "!IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ],
+                    "retry": false,
+                    "file": "boss_professor_putricide.cpp",
+                    "line": 686,
+                    "schedule": 17,
+                    "from": {
+                        "type": "method",
+                        "method": "ChangePhase"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 600000,
+            "max": 600000,
+            "raw": "events.ScheduleEvent(EVENT_BERSERK, 10min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10min",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 307,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SLIME_PUDDLE",
+            "min": 10000,
+            "max": 10000,
+            "raw": "events.ScheduleEvent(EVENT_SLIME_PUDDLE, 10s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "10s",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 308,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNSTABLE_EXPERIMENT",
+            "min": 30000,
+            "max": 35000,
+            "raw": "events.ScheduleEvent(EVENT_UNSTABLE_EXPERIMENT, 30s, 35s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "30s, 35s",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 309,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNBOUND_PLAGUE",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_UNBOUND_PLAGUE, 20s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "20s",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 311,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_TABLE_DRINK_STUFF",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_TABLE_DRINK_STUFF, IsHeroic() ? 25s : 0ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "IsHeroic() ? 25s : 0ms",
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 25000,
+                    "max": 25000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 0,
+                    "max": 0,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "class": "boss_professor_putricideAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_TABLE_COMBAT"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 463,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SLIME_PUDDLE",
+            "min": 35000,
+            "max": 35000,
+            "raw": "events.ScheduleEvent(EVENT_SLIME_PUDDLE, 35s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "35s",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_PUDDLE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 552,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNSTABLE_EXPERIMENT",
+            "min": 35000,
+            "max": 40000,
+            "raw": "events.ScheduleEvent(EVENT_UNSTABLE_EXPERIMENT, 35s, 40s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "35s, 40s",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNSTABLE_EXPERIMENT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 558,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_PHASE_TRANSITION",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_PHASE_TRANSITION, Milliseconds(sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 2250))",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "Milliseconds(sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 2250)",
+            "unresolved": "unsupported expression: sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime()",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TABLE_DRINK_STUFF"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 571,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_PHASE_TRANSITION",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_PHASE_TRANSITION, Milliseconds(sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 2250))",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "Milliseconds(sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 2250)",
+            "unresolved": "unsupported expression: sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime()",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TABLE_DRINK_STUFF"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 578,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_RESUME_ATTACK",
+            "min": 5500,
+            "max": 5500,
+            "raw": "events.ScheduleEvent(EVENT_RESUME_ATTACK, 5500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5500ms",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PHASE_TRANSITION"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 594,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_RESUME_ATTACK",
+            "min": 8500,
+            "max": 8500,
+            "raw": "events.ScheduleEvent(EVENT_RESUME_ATTACK, 8500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "8500ms",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PHASE_TRANSITION"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 601,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNBOUND_PLAGUE",
+            "min": 90000,
+            "max": 90000,
+            "raw": "events.ScheduleEvent(EVENT_UNBOUND_PLAGUE, 90s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "90s",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNBOUND_PLAGUE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 625,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNBOUND_PLAGUE",
+            "min": 3500,
+            "max": 3500,
+            "raw": "events.ScheduleEvent(EVENT_UNBOUND_PLAGUE, 3500ms, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "3500ms",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNBOUND_PLAGUE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me)))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 628,
+            "retry": true
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MALLEABLE_GOO",
+            "min": 25000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_MALLEABLE_GOO, 25s, 30s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "25s, 30s",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MALLEABLE_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 651,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CHOKING_GAS_BOMB",
+            "min": 35000,
+            "max": 40000,
+            "raw": "events.ScheduleEvent(EVENT_CHOKING_GAS_BOMB, 35s, 40s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "35s, 40s",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CHOKING_GAS_BOMB"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 656,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MUTATED_PLAGUE",
+            "min": 10000,
+            "max": 10000,
+            "raw": "events.ScheduleEvent(EVENT_MUTATED_PLAGUE, 10s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "10s",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MUTATED_PLAGUE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 661,
+            "retry": false
+        },
+        {
+            "kind": "delay",
+            "event": null,
+            "min": null,
+            "max": null,
+            "raw": "events.DelayEvents(24s + heroicDelay, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "24s + heroicDelay",
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 49000,
+                    "max": 49000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 24000,
+                    "max": 24000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 681,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GO_TO_TABLE",
+            "min": 2500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_GO_TO_TABLE, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "2500ms",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 686,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MALLEABLE_GOO",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_MALLEABLE_GOO, randtime(25s, 28s) + heroicDelay, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "randtime(25s, 28s) + heroicDelay",
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 50000,
+                    "max": 53000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 25000,
+                    "max": 28000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 725,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CHOKING_GAS_BOMB",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_CHOKING_GAS_BOMB, randtime(35s, 40s) + heroicDelay, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "randtime(35s, 40s) + heroicDelay",
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 60000,
+                    "max": 65000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 35000,
+                    "max": 40000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 726,
+            "retry": false
+        },
+        {
+            "kind": "cancel",
+            "event": "EVENT_UNSTABLE_EXPERIMENT",
+            "min": null,
+            "max": null,
+            "raw": "events.CancelEvent(EVENT_UNSTABLE_EXPERIMENT)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 730,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MUTATED_PLAGUE",
+            "min": 10000,
+            "max": 10000,
+            "raw": "events.ScheduleEvent(EVENT_MUTATED_PLAGUE, 10s, EVENT_GROUP_ABILITIES)",
+            "receiver": "events",
+            "group": "EVENT_GROUP_ABILITIES",
+            "phase": null,
+            "time": "10s",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 731,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_OOZE_TANK_PROTECTION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_OOZE_TANK_PROTECTION, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 305,
+            "spellId": 71770
+        },
+        {
+            "spell": "SPELL_GAS_VARIABLE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_GAS_VARIABLE)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 313,
+            "spellId": 74119
+        },
+        {
+            "spell": "SPELL_OOZE_VARIABLE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_OOZE_VARIABLE)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 314,
+            "spellId": 74118
+        },
+        {
+            "spell": "SPELL_GAS_VARIABLE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_GAS_VARIABLE)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 332,
+            "spellId": 74119
+        },
+        {
+            "spell": "SPELL_OOZE_VARIABLE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_OOZE_VARIABLE)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 333,
+            "spellId": 74118
+        },
+        {
+            "spell": "SPELL_UNHOLY_INFUSION_CREDIT",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_UNHOLY_INFUSION_CREDIT, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Is25ManRaid() && me->HasAura(SPELL_SHADOWS_FATE)"
+            ],
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 348,
+            "spellId": 71518
+        },
+        {
+            "spell": "SPELL_MUTATED_PLAGUE_CLEAR",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell((Unit*)nullptr, SPELL_MUTATED_PLAGUE_CLEAR, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 350,
+            "spellId": 72618
+        },
+        {
+            "spell": "SPELL_GROW",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_GROW, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_GROWING_OOZE_PUDDLE"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 368,
+            "spellId": 70347
+        },
+        {
+            "spell": "SPELL_GASEOUS_BLOAT_PROC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_GASEOUS_BLOAT_PROC, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_GAS_CLOUD"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 373,
+            "spellId": 70215
+        },
+        {
+            "spell": "SPELL_OOZE_ERUPTION_SEARCH_PERIODIC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_OOZE_ERUPTION_SEARCH_PERIODIC, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_VOLATILE_OOZE"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 379,
+            "spellId": 70457
+        },
+        {
+            "spell": "SPELL_CHOKING_GAS_BOMB_PERIODIC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_CHOKING_GAS_BOMB_PERIODIC, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_CHOKING_GAS_BOMB"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 383,
+            "spellId": 71259
+        },
+        {
+            "spell": "SPELL_CHOKING_GAS_EXPLOSION_TRIGGER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_CHOKING_GAS_EXPLOSION_TRIGGER, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_CHOKING_GAS_BOMB"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 384,
+            "spellId": 71280
+        },
+        {
+            "spell": "SPELL_GASEOUS_BLIGHT_LARGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "c->CastSpell(c, SPELL_GASEOUS_BLIGHT_LARGE, true, nullptr, nullptr, c->GetGUID())",
+            "class": "boss_professor_putricideAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_FESTERGUT"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* c = instance->instance->GetCreature(instance->GetGuidData(DATA_FESTERGUT))",
+                "c->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 433,
+            "spellId": 69157
+        },
+        {
+            "spell": "SPELL_RELEASE_GAS_VISUAL",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(me, SPELL_RELEASE_GAS_VISUAL, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_FESTERGUT_GAS"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 480,
+            "spellId": 69125
+        },
+        {
+            "spell": "SPELL_BERSERK2",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(me, SPELL_BERSERK2)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 543,
+            "spellId": 47008
+        },
+        {
+            "spell": "SPELL_SLIME_PUDDLE_TRIGGER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(*itr, SPELL_SLIME_PUDDLE_TRIGGER, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_PUDDLE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!targets.empty()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 551,
+            "spellId": 70341
+        },
+        {
+            "spell": "SPELL_UNSTABLE_EXPERIMENT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_UNSTABLE_EXPERIMENT, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNSTABLE_EXPERIMENT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 557,
+            "spellId": 70351
+        },
+        {
+            "spell": "SPELL_TEAR_GAS_PERIODIC_TRIGGER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TEAR_GAS_PERIODIC_TRIGGER, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GO_TO_TABLE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 561,
+            "spellId": 73170
+        },
+        {
+            "spell": "SPELL_CREATE_CONCOCTION",
+            "role": "ref",
+            "call": "GetSpellInfo",
+            "raw": "SpellInfo const* spell = sSpellMgr->GetSpellInfo(SPELL_CREATE_CONCOCTION)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TABLE_DRINK_STUFF"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 569,
+            "spellId": 71621
+        },
+        {
+            "spell": "SPELL_CREATE_CONCOCTION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_CREATE_CONCOCTION, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TABLE_DRINK_STUFF"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 570,
+            "spellId": 71621
+        },
+        {
+            "spell": "SPELL_GUZZLE_POTIONS",
+            "role": "ref",
+            "call": "GetSpellInfo",
+            "raw": "SpellInfo const* spell = sSpellMgr->GetSpellInfo(SPELL_GUZZLE_POTIONS)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TABLE_DRINK_STUFF"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 576,
+            "spellId": 71893
+        },
+        {
+            "spell": "SPELL_GUZZLE_POTIONS",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_GUZZLE_POTIONS, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TABLE_DRINK_STUFF"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 577,
+            "spellId": 71893
+        },
+        {
+            "spell": "SPELL_TEAR_GAS_PERIODIC_TRIGGER",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_TEAR_GAS_PERIODIC_TRIGGER)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_RESUME_ATTACK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 613,
+            "spellId": 73170
+        },
+        {
+            "spell": "SPELL_TEAR_GAS_CANCEL",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_TEAR_GAS_CANCEL)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_RESUME_ATTACK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 614,
+            "spellId": 71620
+        },
+        {
+            "spell": "SPELL_GAS_VARIABLE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_GAS_VARIABLE)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_RESUME_ATTACK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 617,
+            "spellId": 74119
+        },
+        {
+            "spell": "SPELL_OOZE_VARIABLE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_OOZE_VARIABLE)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_RESUME_ATTACK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 618,
+            "spellId": 74118
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_UNBOUND_PLAGUE, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNBOUND_PLAGUE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 623,
+            "spellId": 70911
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE_SEARCHER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_UNBOUND_PLAGUE_SEARCHER, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNBOUND_PLAGUE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, UnboundPlagueTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 624,
+            "spellId": 70917
+        },
+        {
+            "spell": "SPELL_MALLEABLE_GOO",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(*itr, SPELL_MALLEABLE_GOO, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MALLEABLE_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Is25ManRaid()",
+                "!targets.empty()"
+            ],
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 640,
+            "spellId": 70852
+        },
+        {
+            "spell": "SPELL_MALLEABLE_GOO",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_MALLEABLE_GOO, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MALLEABLE_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!Is25ManRaid()",
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, MalleableGooSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "10H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 648,
+            "spellId": 70852
+        },
+        {
+            "spell": "SPELL_CHOKING_GAS_BOMB",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_CHOKING_GAS_BOMB, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CHOKING_GAS_BOMB"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 655,
+            "spellId": 71255
+        },
+        {
+            "spell": "SPELL_MUTATED_PLAGUE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_MUTATED_PLAGUE, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MUTATED_PLAGUE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = me->GetVictim()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 660,
+            "spellId": 72451
+        },
+        {
+            "spell": "SPELL_TEAR_GAS",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TEAR_GAS, false)",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 685,
+            "spellId": 71617
+        },
+        {
+            "spell": "SPELL_UNSTABLE_EXPERIMENT",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(me, SPELL_UNSTABLE_EXPERIMENT, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 691,
+            "spellId": 70351
+        },
+        {
+            "spell": "SPELL_UNSTABLE_EXPERIMENT",
+            "role": "cast",
+            "call": "DoCast",
+            "raw": "DoCast(me, SPELL_UNSTABLE_EXPERIMENT, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 692,
+            "spellId": 70351
+        },
+        {
+            "spell": "SPELL_OOZE_VARIABLE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "(*itr)->CastSpell(*itr, SPELL_OOZE_VARIABLE, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()",
+                "Is25ManRaid()"
+            ],
+            "difficulty": [
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 710,
+            "spellId": 74118
+        },
+        {
+            "spell": "SPELL_GAS_VARIABLE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "(*itr)->CastSpell(*itr, SPELL_GAS_VARIABLE, true)",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()",
+                "Is25ManRaid()"
+            ],
+            "difficulty": [
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 715,
+            "spellId": 74119
+        },
+        {
+            "spell": "SPELL_OOZE_ERUPTION",
+            "role": "ref",
+            "call": "npc_putricide_oozeAI",
+            "raw": "npc_volatile_oozeAI(Creature* creature) : npc_putricide_oozeAI(creature, SPELL_OOZE_ERUPTION)",
+            "class": "npc_volatile_oozeAI",
+            "method": null,
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 841,
+            "spellId": 70492
+        },
+        {
+            "spell": "SPELL_VOLATILE_OOZE_ADHESIVE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_VOLATILE_OOZE_ADHESIVE, false)",
+            "class": "npc_volatile_oozeAI",
+            "method": "CastMainSpell",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 847,
+            "spellId": 70447
+        },
+        {
+            "spell": "SPELL_EXPUNGED_GAS",
+            "role": "ref",
+            "call": "npc_putricide_oozeAI",
+            "raw": "npc_gas_cloudAI(Creature* creature) : npc_putricide_oozeAI(creature, SPELL_EXPUNGED_GAS)",
+            "class": "npc_gas_cloudAI",
+            "method": null,
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 864,
+            "spellId": 70701
+        },
+        {
+            "spell": "SPELL_GASEOUS_BLOAT",
+            "role": "cast",
+            "call": "CastCustomSpell",
+            "raw": "me->CastCustomSpell(SPELL_GASEOUS_BLOAT, SPELLVALUE_AURA_STACK, 10, me, false)",
+            "class": "npc_gas_cloudAI",
+            "method": "CastMainSpell",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 870,
+            "spellId": 70672
+        },
+        {
+            "spell": "SPELL_TEAR_GAS_CREATURE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_TEAR_GAS_CREATURE })",
+            "class": "spell_putricide_grow_stacker_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 971,
+            "spellId": 71618
+        },
+        {
+            "spell": "SPELL_GASEOUS_BLOAT",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_GASEOUS_BLOAT, SPELL_EXPUNGED_GAS })",
+            "class": "spell_putricide_gaseous_bloat_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1054,
+            "spellId": 70672
+        },
+        {
+            "spell": "SPELL_EXPUNGED_GAS",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_GASEOUS_BLOAT, SPELL_EXPUNGED_GAS })",
+            "class": "spell_putricide_gaseous_bloat_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1054,
+            "spellId": 70701
+        },
+        {
+            "spell": "SPELL_EXPUNGED_GAS",
+            "role": "cast",
+            "call": "CastCustomSpell",
+            "raw": "eventInfo.GetActor()->CastCustomSpell(SPELL_EXPUNGED_GAS, SPELLVALUE_BASE_POINT0, damage, nullptr, true)",
+            "class": "spell_putricide_gaseous_bloat_aura",
+            "method": "HandleProc",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1081,
+            "spellId": 70701
+        },
+        {
+            "spell": "SPELL_VOLATILE_OOZE_PROTECTION",
+            "role": "ref",
+            "call": "UnitAuraCheck",
+            "raw": "targets.remove_if(Acore::UnitAuraCheck(true, SPELL_VOLATILE_OOZE_PROTECTION))",
+            "class": "spell_putricide_ooze_channel",
+            "method": "SelectTarget",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1112,
+            "spellId": 70530
+        },
+        {
+            "spell": "SPELL_GASEOUS_BLOAT_PROTECTION",
+            "role": "ref",
+            "call": "UnitAuraCheck",
+            "raw": "targets.remove_if(Acore::UnitAuraCheck(true, SPELL_GASEOUS_BLOAT_PROTECTION))",
+            "class": "spell_putricide_ooze_channel",
+            "method": "SelectTarget",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1113,
+            "spellId": 70812
+        },
+        {
+            "spell": "SPELL_OOZE_ERUPTION",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_OOZE_ERUPTION })",
+            "class": "spell_putricide_ooze_eruption_searcher",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1164,
+            "spellId": 70492
+        },
+        {
+            "spell": "SPELL_VOLATILE_OOZE_ADHESIVE",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "uint32 adhesiveId = sSpellMgr->GetSpellIdForDifficulty(SPELL_VOLATILE_OOZE_ADHESIVE, GetCaster())",
+            "class": "spell_putricide_ooze_eruption_searcher",
+            "method": "HandleDummy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1169,
+            "spellId": 70447
+        },
+        {
+            "spell": "SPELL_OOZE_ERUPTION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetHitUnit(), SPELL_OOZE_ERUPTION, true)",
+            "class": "spell_putricide_ooze_eruption_searcher",
+            "method": "HandleDummy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "GetHitUnit()->HasAura(adhesiveId)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1173,
+            "spellId": 70492
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNBOUND_PLAGUE, SPELL_UNBOUND_PLAGUE_SEARCHER })",
+            "class": "spell_putricide_unbound_plague",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1229,
+            "spellId": 70911
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE_SEARCHER",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNBOUND_PLAGUE, SPELL_UNBOUND_PLAGUE_SEARCHER })",
+            "class": "spell_putricide_unbound_plague",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1229,
+            "spellId": 70917
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "targets.remove_if(Acore::UnitAuraCheck(true, sSpellMgr->GetSpellIdForDifficulty(SPELL_UNBOUND_PLAGUE, GetCaster())))",
+            "class": "spell_putricide_unbound_plague",
+            "method": "FilterTargets",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1243,
+            "spellId": 70911
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "uint32 plagueId = sSpellMgr->GetSpellIdForDifficulty(SPELL_UNBOUND_PLAGUE, GetCaster())",
+            "class": "spell_putricide_unbound_plague",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1256,
+            "spellId": 70911
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE_SEARCHER",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetCaster()->RemoveAurasDueToSpell(SPELL_UNBOUND_PLAGUE_SEARCHER)",
+            "class": "spell_putricide_unbound_plague",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!GetHitUnit()->HasAura(plagueId)",
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)",
+                "Aura* oldPlague = GetCaster()->GetAura(plagueId, professor->GetGUID())",
+                "Aura* newPlague = professor->AddAura(plagueId, GetHitUnit())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1269,
+            "spellId": 70917
+        },
+        {
+            "spell": "SPELL_PLAGUE_SICKNESS",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_PLAGUE_SICKNESS, true)",
+            "class": "spell_putricide_unbound_plague",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!GetHitUnit()->HasAura(plagueId)",
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)",
+                "Aura* oldPlague = GetCaster()->GetAura(plagueId, professor->GetGUID())",
+                "Aura* newPlague = professor->AddAura(plagueId, GetHitUnit())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1270,
+            "spellId": 70953
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE_PROTECTION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_UNBOUND_PLAGUE_PROTECTION, true)",
+            "class": "spell_putricide_unbound_plague",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!GetHitUnit()->HasAura(plagueId)",
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)",
+                "Aura* oldPlague = GetCaster()->GetAura(plagueId, professor->GetGUID())",
+                "Aura* newPlague = professor->AddAura(plagueId, GetHitUnit())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1271,
+            "spellId": 70955
+        },
+        {
+            "spell": "SPELL_UNBOUND_PLAGUE_SEARCHER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "professor->CastSpell(GetHitUnit(), SPELL_UNBOUND_PLAGUE_SEARCHER, true)",
+            "class": "spell_putricide_unbound_plague",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!GetHitUnit()->HasAura(plagueId)",
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)",
+                "Aura* oldPlague = GetCaster()->GetAura(plagueId, professor->GetGUID())",
+                "Aura* newPlague = professor->AddAura(plagueId, GetHitUnit())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1272,
+            "spellId": 70917
+        },
+        {
+            "spell": "SPELL_ABOMINATION_VEHICLE_POWER_DRAIN",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_ABOMINATION_VEHICLE_POWER_DRAIN, SPELL_MUTATED_TRANSFORMATION_DAMAGE, SPELL_MUTATED_TRANSFORMATION_NAME, VEHICLE_SPELL_RIDE_HARDCODED })",
+            "class": "spell_putricide_mutated_transformation",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1426,
+            "spellId": 70385
+        },
+        {
+            "spell": "SPELL_MUTATED_TRANSFORMATION_DAMAGE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_ABOMINATION_VEHICLE_POWER_DRAIN, SPELL_MUTATED_TRANSFORMATION_DAMAGE, SPELL_MUTATED_TRANSFORMATION_NAME, VEHICLE_SPELL_RIDE_HARDCODED })",
+            "class": "spell_putricide_mutated_transformation",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1427,
+            "spellId": 70405
+        },
+        {
+            "spell": "SPELL_MUTATED_TRANSFORMATION_NAME",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_ABOMINATION_VEHICLE_POWER_DRAIN, SPELL_MUTATED_TRANSFORMATION_DAMAGE, SPELL_MUTATED_TRANSFORMATION_NAME, VEHICLE_SPELL_RIDE_HARDCODED })",
+            "class": "spell_putricide_mutated_transformation",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1428,
+            "spellId": 72401
+        },
+        {
+            "spell": "SPELL_ABOMINATION_VEHICLE_POWER_DRAIN",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_ABOMINATION_VEHICLE_POWER_DRAIN, true)",
+            "class": "spell_putricide_mutated_transformation",
+            "method": "HandleSummon",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1467,
+            "spellId": 70385
+        },
+        {
+            "spell": "SPELL_MUTATED_TRANSFORMATION_DAMAGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_MUTATED_TRANSFORMATION_DAMAGE, true)",
+            "class": "spell_putricide_mutated_transformation",
+            "method": "HandleSummon",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1468,
+            "spellId": 70405
+        },
+        {
+            "spell": "SPELL_MUTATED_TRANSFORMATION_NAME",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(summon, SPELL_MUTATED_TRANSFORMATION_NAME, true)",
+            "class": "spell_putricide_mutated_transformation",
+            "method": "HandleSummon",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1469,
+            "spellId": 72401
+        },
+        {
+            "spell": "SPELL_GROW_STACKER",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_GROW_STACKER })",
+            "class": "spell_putricide_eat_ooze",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1527,
+            "spellId": 70345
+        },
+        {
+            "spell": "SPELL_GROW_STACKER",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "target->RemoveAurasDueToSpell(SPELL_GROW_STACKER)",
+            "class": "spell_putricide_eat_ooze",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* grow = target->GetAura(uint32(GetEffectValue()))",
+                "grow->GetStackAmount() <= 3"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1551,
+            "spellId": 70345
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 317,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 4,
+                    "id": 0,
+                    "text": "Good news, everyone! I think I've perfected a plague that will destroy all life on Azeroth!",
+                    "type": "yell",
+                    "sound": 17114,
+                    "comment": "Professor Putricide - SAY_AGGRO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_KILL)",
+            "class": "boss_professor_putricideAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 339,
+            "group": 11,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 11,
+                    "id": 0,
+                    "text": "Hrm, interesting...",
+                    "type": "yell",
+                    "sound": 17115,
+                    "comment": "Professor Putricide - SAY_KILL_1"
+                },
+                {
+                    "npcId": 36678,
+                    "group": 11,
+                    "id": 1,
+                    "text": "That was unexpected!",
+                    "type": "yell",
+                    "sound": 17116,
+                    "comment": "Professor Putricide - SAY_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 345,
+            "group": 13,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 13,
+                    "id": 0,
+                    "text": "Bad news, everyone... I don't think I'm going to make it...",
+                    "type": "yell",
+                    "sound": 17117,
+                    "comment": "Professor Putricide - SAY_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_FESTERGUT_GASEOUS_BLIGHT",
+            "receiver": null,
+            "raw": "Talk(SAY_FESTERGUT_GASEOUS_BLIGHT)",
+            "class": "boss_professor_putricideAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_FESTERGUT_GAS"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 479,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Just an ordinary gas cloud, but watch out because that's no ordinary gas cloud!",
+                    "type": "yell",
+                    "sound": 17119,
+                    "comment": "Professor Putricide - SAY_GASEOUS_BLIGHT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_FESTERGUT_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_FESTERGUT_DEATH)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "sayFestergutDeathTimer",
+                "sayFestergutDeathTimer <= diff"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 500,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 1,
+                    "id": 0,
+                    "text": "Oh Festergut, you were always my favorite -- next to Rotface.  The good news is that you left behind so much gas. I can practically taste it!",
+                    "type": "yell",
+                    "sound": 17124,
+                    "comment": "Professor Putricide - SAY_FESTERGUT_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_ROTFACE_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_ROTFACE_DEATH)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!sayFestergutDeathTimer",
+                "sayRotfaceDeathTimer",
+                "sayRotfaceDeathTimer <= diff"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 511,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 3,
+                    "id": 0,
+                    "text": "Terrible news, everyone. Rotface is dead, but great news everyone! He left behind plenty of ooze for me to use! What? I'm a poet and I didn't know it... Astounding!",
+                    "type": "yell",
+                    "sound": 17146,
+                    "comment": "Professor Putricide - SAY_ROTFACE_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_BERSERK)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 542,
+            "group": 12,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 12,
+                    "id": 0,
+                    "text": "Great news, everyone!",
+                    "type": "yell",
+                    "sound": 17118,
+                    "comment": "Professor Putricide - SAY_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_UNSTABLE_EXPERIMENT",
+            "receiver": null,
+            "raw": "Talk(EMOTE_UNSTABLE_EXPERIMENT)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_UNSTABLE_EXPERIMENT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 556,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 5,
+                    "id": 0,
+                    "text": "%s begins to cast Unstable Experiment!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Professor Putricide - EMOTE_UNSTABLE_EXPERIMENT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TRANSFORM_1",
+            "receiver": null,
+            "raw": "Talk(SAY_TRANSFORM_1)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PHASE_TRANSITION"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 593,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 7,
+                    "id": 0,
+                    "text": "Hrm, I don't feel a thing. Wha?! Where'd those come from?",
+                    "type": "yell",
+                    "sound": 17120,
+                    "comment": "Professor Putricide - SAY_TRANSFORM_1"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TRANSFORM_2",
+            "receiver": null,
+            "raw": "Talk(SAY_TRANSFORM_2)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PHASE_TRANSITION"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 600,
+            "group": 8,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 8,
+                    "id": 0,
+                    "text": "Tastes like... Cherry! OH! Excuse me!",
+                    "type": "yell",
+                    "sound": 17121,
+                    "comment": "Professor Putricide - SAY_TRANSFORM_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_MALLEABLE_GOO",
+            "receiver": null,
+            "raw": "Talk(EMOTE_MALLEABLE_GOO)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MALLEABLE_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Is25ManRaid()",
+                "!targets.empty()"
+            ],
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 638,
+            "group": 9,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 9,
+                    "id": 0,
+                    "text": "|TInterface\\Icons\\inv_misc_herb_evergreenmoss.blp:16|t%s cast |cFF00FF00Malleable Goo!|r",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Professor Putricide - EMOTE_MALLEABLE_GOO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_MALLEABLE_GOO",
+            "receiver": null,
+            "raw": "Talk(EMOTE_MALLEABLE_GOO)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MALLEABLE_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!Is25ManRaid()",
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, MalleableGooSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "10H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 647,
+            "group": 9,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 9,
+                    "id": 0,
+                    "text": "|TInterface\\Icons\\inv_misc_herb_evergreenmoss.blp:16|t%s cast |cFF00FF00Malleable Goo!|r",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Professor Putricide - EMOTE_MALLEABLE_GOO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_CHOKING_GAS_BOMB",
+            "receiver": null,
+            "raw": "Talk(EMOTE_CHOKING_GAS_BOMB)",
+            "class": "boss_professor_putricideAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CHOKING_GAS_BOMB"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 654,
+            "group": 10,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 10,
+                    "id": 0,
+                    "text": "%s cast |cFFFF7F00Choking Gas Bomb!|r",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Professor Putricide - EMOTE_CHOKING_GAS_BOMB"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_PHASE_TRANSITION_HEROIC",
+            "receiver": null,
+            "raw": "Talk(SAY_PHASE_TRANSITION_HEROIC)",
+            "class": "boss_professor_putricideAI",
+            "method": "ChangePhase",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 690,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 36678,
+                    "group": 6,
+                    "id": 0,
+                    "text": "Two oozes, one room. So many delightful possibilities!",
+                    "type": "yell",
+                    "sound": 17122,
+                    "comment": "Professor Putricide - SAY_PHASE_TRANSITION_HEROIC"
+                }
+            ],
+            "matchedBy": "class"
+        }
+    ],
+    "actions": [
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_PROFESSOR_PUTRICIDE",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_PROFESSOR_PUTRICIDE, IN_PROGRESS)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 319
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_NAUSEA_ACHIEVEMENT",
+                "uint32(true)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_NAUSEA_ACHIEVEMENT, uint32(true))",
+            "class": "boss_professor_putricideAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 320
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_PROFESSOR_PUTRICIDE",
+                "FAIL"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_PROFESSOR_PUTRICIDE, FAIL)",
+            "class": "boss_professor_putricideAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "bEnteredCombat"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 329
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_FESTERGUT",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_FESTERGUT, IN_PROGRESS)",
+            "class": "boss_professor_putricideAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_FESTERGUT"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* c = instance->instance->GetCreature(instance->GetGuidData(DATA_FESTERGUT))",
+                "c->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 430
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_FESTERGUT_GAS"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_FESTERGUT_GAS)",
+            "class": "boss_professor_putricideAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_FESTERGUT"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* c = instance->instance->GetCreature(instance->GetGuidData(DATA_FESTERGUT))",
+                "c->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 432
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_ROTFACE",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_ROTFACE, IN_PROGRESS)",
+            "class": "boss_professor_putricideAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_ROTFACE"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* c = instance->instance->GetCreature(instance->GetGuidData(DATA_ROTFACE))",
+                "c->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 446
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_EXPERIMENT_STAGE",
+                "stage ? 0 : 1"
+            ],
+            "receiver": "creature",
+            "raw": "AI()->SetData(DATA_EXPERIMENT_STAGE, stage ? 0 : 1)",
+            "class": "spell_putricide_unstable_experiment",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1000
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_NAUSEA_ACHIEVEMENT",
+                "uint32(false)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_NAUSEA_ACHIEVEMENT, uint32(false))",
+            "class": "spell_putricide_regurgitated_ooze",
+            "method": "ExtraEffect",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* instance = GetCaster()->GetInstanceScript()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_professor_putricide.cpp",
+            "line": 1575
+        }
+    ],
+    "phaseTransitions": [],
+    "difficultyBranches": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNBOUND_PLAGUE",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "min": 20000,
+            "max": 20000,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "events.ScheduleEvent(EVENT_UNBOUND_PLAGUE, 20s, EVENT_GROUP_ABILITIES)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 311
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_UNHOLY_INFUSION_CREDIT",
+            "spellId": 71518,
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "conditions": [
+                "Is25ManRaid() && me->HasAura(SPELL_SHADOWS_FATE)"
+            ],
+            "raw": "DoCastAOE(SPELL_UNHOLY_INFUSION_CREDIT, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 348
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_TABLE_DRINK_STUFF",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 25000,
+                    "max": 25000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 0,
+                    "max": 0,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_TABLE_DRINK_STUFF, IsHeroic() ? 25s : 0ms)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 463
+        },
+        {
+            "kind": "talk",
+            "text": "EMOTE_MALLEABLE_GOO",
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "conditions": [
+                "Is25ManRaid()",
+                "!targets.empty()"
+            ],
+            "raw": "Talk(EMOTE_MALLEABLE_GOO)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 638
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_MALLEABLE_GOO",
+            "spellId": 70852,
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "conditions": [
+                "Is25ManRaid()",
+                "!targets.empty()"
+            ],
+            "raw": "me->CastSpell(*itr, SPELL_MALLEABLE_GOO, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 640
+        },
+        {
+            "kind": "talk",
+            "text": "EMOTE_MALLEABLE_GOO",
+            "difficulty": [
+                "10N",
+                "10H"
+            ],
+            "conditions": [
+                "!Is25ManRaid()",
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, MalleableGooSelector(me))"
+            ],
+            "raw": "Talk(EMOTE_MALLEABLE_GOO)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 647
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_MALLEABLE_GOO",
+            "spellId": 70852,
+            "difficulty": [
+                "10N",
+                "10H"
+            ],
+            "conditions": [
+                "!Is25ManRaid()",
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, MalleableGooSelector(me))"
+            ],
+            "raw": "me->CastSpell(target, SPELL_MALLEABLE_GOO, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 648
+        },
+        {
+            "kind": "delay",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 49000,
+                    "max": 49000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 24000,
+                    "max": 24000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.DelayEvents(24s + heroicDelay, EVENT_GROUP_ABILITIES)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 681
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_TEAR_GAS",
+            "spellId": 71617,
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "raw": "me->CastSpell(me, SPELL_TEAR_GAS, false)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 685
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GO_TO_TABLE",
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "min": 2500,
+            "max": 2500,
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "raw": "events.ScheduleEvent(EVENT_GO_TO_TABLE, 2500ms)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 686
+        },
+        {
+            "kind": "talk",
+            "text": "SAY_PHASE_TRANSITION_HEROIC",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "Talk(SAY_PHASE_TRANSITION_HEROIC)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 690
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_UNSTABLE_EXPERIMENT",
+            "spellId": 70351,
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "DoCast(me, SPELL_UNSTABLE_EXPERIMENT, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 691
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_UNSTABLE_EXPERIMENT",
+            "spellId": 70351,
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "DoCast(me, SPELL_UNSTABLE_EXPERIMENT, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 692
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_OOZE_VARIABLE",
+            "spellId": 74118,
+            "difficulty": [
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()",
+                "Is25ManRaid()"
+            ],
+            "raw": "(*itr)->CastSpell(*itr, SPELL_OOZE_VARIABLE, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 710
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_GAS_VARIABLE",
+            "spellId": 74119,
+            "difficulty": [
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()",
+                "Is25ManRaid()"
+            ],
+            "raw": "(*itr)->CastSpell(*itr, SPELL_GAS_VARIABLE, true)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 715
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MALLEABLE_GOO",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 50000,
+                    "max": 53000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 25000,
+                    "max": 28000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_MALLEABLE_GOO, randtime(25s, 28s) + heroicDelay, EVENT_GROUP_ABILITIES)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 725
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CHOKING_GAS_BOMB",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 60000,
+                    "max": 65000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 35000,
+                    "max": 40000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_CHOKING_GAS_BOMB, randtime(35s, 40s) + heroicDelay, EVENT_GROUP_ABILITIES)",
+            "class": "boss_professor_putricideAI",
+            "file": "boss_professor_putricide.cpp",
+            "line": 726
+        }
+    ],
+    "unparsed": [
+        {
+            "kind": "schedule",
+            "reason": "unsupported expression: sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime()",
+            "raw": "events.ScheduleEvent(EVENT_PHASE_TRANSITION, Milliseconds(sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 2250))",
+            "file": "boss_professor_putricide.cpp",
+            "line": 571
+        },
+        {
+            "kind": "schedule",
+            "reason": "unsupported expression: sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime()",
+            "raw": "events.ScheduleEvent(EVENT_PHASE_TRANSITION, Milliseconds(sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 2250))",
+            "file": "boss_professor_putricide.cpp",
+            "line": 578
+        }
+    ]
+}

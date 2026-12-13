@@ -1,0 +1,4562 @@
+{
+    "raid": "icc",
+    "boss": "blood_queen_lanathel",
+    "name": "Blood-Queen Lana'thel",
+    "npcId": 37955,
+    "npcIds": [
+        37955
+    ],
+    "order": 9,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_blood_queen_lana_thel.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "VampiricBiteTargetSelector",
+            "base": null,
+            "scriptName": "VampiricBiteTargetSelector",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 131
+        },
+        {
+            "name": "boss_blood_queen_lana_thel",
+            "base": "CreatureScript",
+            "scriptName": "boss_blood_queen_lana_thel",
+            "npcIds": [
+                37955
+            ],
+            "npcNames": [
+                "Blood-Queen Lana'thel"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 156
+        },
+        {
+            "name": "boss_blood_queen_lana_thelAI",
+            "base": "BossAI",
+            "scriptName": "boss_blood_queen_lana_thel",
+            "npcIds": [
+                37955
+            ],
+            "npcNames": [
+                "Blood-Queen Lana'thel"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 161
+        },
+        {
+            "name": "spell_blood_queen_pact_of_the_darkfallen_dmg_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_blood_queen_pact_of_the_darkfallen_dmg_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 597
+        },
+        {
+            "name": "spell_blood_queen_pact_of_the_darkfallen",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_queen_pact_of_the_darkfallen",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 625
+        },
+        {
+            "name": "spell_blood_queen_pact_of_the_darkfallen_dmg_target",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_queen_pact_of_the_darkfallen_dmg_target",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 659
+        },
+        {
+            "name": "BloodboltHitCheck",
+            "base": null,
+            "scriptName": "BloodboltHitCheck",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 675
+        },
+        {
+            "name": "spell_blood_queen_bloodbolt",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_queen_bloodbolt",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 689
+        },
+        {
+            "name": "spell_blood_queen_frenzied_bloodthirst_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_blood_queen_frenzied_bloodthirst_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 726
+        },
+        {
+            "name": "spell_blood_queen_essence_of_the_blood_queen_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_blood_queen_essence_of_the_blood_queen_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 766
+        },
+        {
+            "name": "spell_blood_queen_vampiric_bite",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_queen_vampiric_bite",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 796
+        },
+        {
+            "name": "spell_blood_queen_swarming_shadows_floor_dmg",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_queen_swarming_shadows_floor_dmg",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 873
+        },
+        {
+            "name": "spell_blood_queen_presence_of_the_darkfallen",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_queen_presence_of_the_darkfallen",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 888
+        },
+        {
+            "name": "achievement_once_bitten_twice_shy",
+            "base": "AchievementCriteriaScript",
+            "scriptName": "achievement_once_bitten_twice_shy",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 908
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_SHROUD_OF_SORROW": {
+                "value": 70986,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 48,
+                "spell": {
+                    "id": 70986,
+                    "name": "Shroud of Sorrow",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70985
+                    ],
+                    "variants": {
+                        "10N": 70986,
+                        "25N": 72981,
+                        "10H": 72982,
+                        "25H": 72983
+                    }
+                }
+            },
+            "SPELL_FRENZIED_BLOODTHIRST_VISUAL": {
+                "value": 71949,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 49,
+                "spell": {
+                    "id": 71949,
+                    "name": "Frenzied Bloodthirst Visual",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_VAMPIRIC_BITE": {
+                "value": 71726,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 50,
+                "spell": {
+                    "id": 71726,
+                    "name": "Vampiric Bite",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        70867
+                    ],
+                    "variants": {
+                        "10N": 71726,
+                        "25N": 71727,
+                        "10H": 71728,
+                        "25H": 71729
+                    }
+                }
+            },
+            "SPELL_VAMPIRIC_BITE_DUMMY": {
+                "value": 71837,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 51,
+                "spell": {
+                    "id": 71837,
+                    "name": "Vampiric Bite",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_ESSENCE_OF_BLOOD_QUEEN": {
+                "value": 70867,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 52,
+                "spell": {
+                    "id": 70867,
+                    "name": "Essence of the Blood Queen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 75000,
+                    "cooldown": 0,
+                    "triggers": [
+                        70877
+                    ],
+                    "variants": {
+                        "10N": 70867,
+                        "25N": 71473,
+                        "10H": 71532,
+                        "25H": 71533
+                    }
+                }
+            },
+            "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR": {
+                "value": 70879,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 53,
+                "spell": {
+                    "id": 70879,
+                    "name": "Essence of the Blood Queen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 75000,
+                    "cooldown": 0,
+                    "triggers": [
+                        70877
+                    ],
+                    "variants": {
+                        "10N": 70879,
+                        "25N": 71525,
+                        "10H": 71530,
+                        "25H": 71531
+                    }
+                }
+            },
+            "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_HEAL": {
+                "value": 70872,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 54,
+                "spell": {
+                    "id": 70872,
+                    "name": "Essence of the Blood Queen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_FRENZIED_BLOODTHIRST": {
+                "value": 70877,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 55,
+                "spell": {
+                    "id": 70877,
+                    "name": "Frenzied Bloodthirst",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70877,
+                        "25N": 71474,
+                        "10H": 70877,
+                        "25H": 71474
+                    }
+                }
+            },
+            "SPELL_UNCONTROLLABLE_FRENZY": {
+                "value": 70923,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 56,
+                "spell": {
+                    "id": 70923,
+                    "name": "Uncontrollable Frenzy",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY": {
+                "value": 70994,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 57,
+                "spell": {
+                    "id": 70994,
+                    "name": "Presence of the Darkfallen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70994,
+                        "25N": 71962,
+                        "10H": 71963,
+                        "25H": 71964
+                    }
+                }
+            },
+            "SPELL_PRESENCE_OF_THE_DARKFALLEN_EFFECT": {
+                "value": 70995,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 58,
+                "spell": {
+                    "id": 70995,
+                    "name": "Presence of the Darkfallen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_PRESENCE_OF_THE_DARKFALLEN_SE": {
+                "value": 71952,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 59,
+                "spell": {
+                    "id": 71952,
+                    "name": "Presence of the Darkfallen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BLOOD_MIRROR_DAMAGE": {
+                "value": 70821,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 60,
+                "spell": {
+                    "id": 70821,
+                    "name": "Blood Mirror",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BLOOD_MIRROR_VISUAL": {
+                "value": 71510,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 61,
+                "spell": {
+                    "id": 71510,
+                    "name": "Blood Mirror",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BLOOD_MIRROR_DUMMY": {
+                "value": 70838,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 62,
+                "spell": {
+                    "id": 70838,
+                    "name": "Blood Mirror",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DELIRIOUS_SLASH": {
+                "value": 71623,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 63,
+                "spell": {
+                    "id": 71623,
+                    "name": "Delirious Slash",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71623,
+                        "25N": 71624,
+                        "10H": 71625,
+                        "25H": 71626
+                    }
+                }
+            },
+            "SPELL_PACT_OF_THE_DARKFALLEN_TARGET": {
+                "value": 71336,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 64,
+                "spell": {
+                    "id": 71336,
+                    "name": "Pact of the Darkfallen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 3000
+                }
+            },
+            "SPELL_PACT_OF_THE_DARKFALLEN": {
+                "value": 71340,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 65,
+                "spell": {
+                    "id": 71340,
+                    "name": "Pact of the Darkfallen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 28000,
+                    "cooldown": 0,
+                    "triggers": [
+                        71390
+                    ]
+                }
+            },
+            "SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE": {
+                "value": 71341,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 66,
+                "spell": {
+                    "id": 71341,
+                    "name": "Pact of the Darkfallen",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SWARMING_SHADOWS": {
+                "value": 71264,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 71264,
+                    "name": "Swarming Shadows",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 2000,
+                    "cooldown": 0,
+                    "triggers": [
+                        71265,
+                        72985
+                    ]
+                }
+            },
+            "SPELL_TWILIGHT_BLOODBOLT_TARGET": {
+                "value": 71445,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 68,
+                "spell": {
+                    "id": 71445,
+                    "name": "Twilight Bloodbolt",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 3000
+                }
+            },
+            "SPELL_TWILIGHT_BLOODBOLT": {
+                "value": 71818,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 69,
+                "spell": {
+                    "id": 71818,
+                    "name": "Twilight Bloodbolt",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71818,
+                        "25N": 71819,
+                        "10H": 71820,
+                        "25H": 71821
+                    }
+                }
+            },
+            "SPELL_TWILIGHT_BLOODBOLT_FROM_WHIRL": {
+                "value": 71446,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 70,
+                "spell": {
+                    "id": 71446,
+                    "name": "Twilight Bloodbolt",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71446,
+                        "25N": 71478,
+                        "10H": 71479,
+                        "25H": 71480
+                    }
+                }
+            },
+            "SPELL_INCITE_TERROR": {
+                "value": 73070,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 71,
+                "spell": {
+                    "id": 73070,
+                    "name": "Incite Terror",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 4000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BLOODBOLT_WHIRL": {
+                "value": 71772,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 72,
+                "spell": {
+                    "id": 71772,
+                    "name": "Bloodbolt Whirl",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 6000,
+                    "cooldown": 0,
+                    "triggers": [
+                        71899
+                    ]
+                }
+            },
+            "SPELL_ANNIHILATE": {
+                "value": 71322,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 73,
+                "spell": {
+                    "id": 71322,
+                    "name": "Annihilate",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CLEAR_ALL_STATUS_AILMENTS": {
+                "value": 70939,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 74,
+                "spell": {
+                    "id": 70939,
+                    "name": "Blood Queen Lana'thel - Clear all Status Ailments",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BLOOD_INFUSION_CREDIT": {
+                "value": 72934,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 80,
+                "spell": {
+                    "id": 72934,
+                    "name": "Quest Credit",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_GUSHING_WOUND": {
+                "value": 72132,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 81,
+                "spell": {
+                    "id": 72132,
+                    "name": "Gushing Wound",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_THIRST_QUENCHED": {
+                "value": 72154,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 82,
+                "spell": {
+                    "id": 72154,
+                    "name": "Thirst Quenched",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 360000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BERSERK": {
+                "value": 26662,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 26662,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 300000,
+                    "cooldown": 0,
+                    "triggers": [
+                        64112
+                    ]
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_NONE": {
+                "value": 0,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 99
+            },
+            "EVENT_BERSERK": {
+                "value": 1,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 100
+            },
+            "EVENT_VAMPIRIC_BITE": {
+                "value": 2,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 101
+            },
+            "EVENT_BLOOD_MIRROR": {
+                "value": 3,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 102
+            },
+            "EVENT_DELIRIOUS_SLASH": {
+                "value": 4,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 103
+            },
+            "EVENT_PACT_OF_THE_DARKFALLEN": {
+                "value": 5,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 104
+            },
+            "EVENT_SWARMING_SHADOWS": {
+                "value": 6,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 105
+            },
+            "EVENT_TWILIGHT_BLOODBOLT": {
+                "value": 7,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 106
+            },
+            "EVENT_AIR_PHASE": {
+                "value": 8,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 107
+            },
+            "EVENT_AIR_START_FLYING": {
+                "value": 9,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 108
+            },
+            "EVENT_AIR_FLY_DOWN": {
+                "value": 10,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 109
+            }
+        },
+        "texts": {
+            "SAY_AGGRO": {
+                "value": 0,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 31
+            },
+            "SAY_VAMPIRIC_BITE": {
+                "value": 1,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 32
+            },
+            "SAY_MIND_CONTROL": {
+                "value": 2,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 33
+            },
+            "EMOTE_BLOODTHIRST": {
+                "value": 3,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 34
+            },
+            "SAY_SWARMING_SHADOWS": {
+                "value": 4,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 35
+            },
+            "EMOTE_SWARMING_SHADOWS": {
+                "value": 5,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 36
+            },
+            "SAY_PACT_OF_THE_DARKFALLEN": {
+                "value": 6,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 37
+            },
+            "SAY_AIR_PHASE": {
+                "value": 7,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 38
+            },
+            "SAY_KILL": {
+                "value": 8,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 39
+            },
+            "SAY_WIPE": {
+                "value": 9,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 40
+            },
+            "SAY_BERSERK": {
+                "value": 10,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 41
+            },
+            "SAY_DEATH": {
+                "value": 11,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 42
+            },
+            "EMOTE_BERSERK_RAID": {
+                "value": 12,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 43
+            }
+        },
+        "actions": [],
+        "phases": [],
+        "npcs": [],
+        "other": {
+            "QUEST_BLOOD_INFUSION": {
+                "value": 24756,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 79
+            },
+            "GUID_VAMPIRE": {
+                "value": 1,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 114
+            },
+            "GUID_BLOODBOLT": {
+                "value": 2,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 115
+            },
+            "POINT_CENTER": {
+                "value": 1,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 120
+            },
+            "POINT_AIR": {
+                "value": 2,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 121
+            },
+            "POINT_GROUND": {
+                "value": 3,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 122
+            },
+            "POINT_MINCHAR": {
+                "value": 4,
+                "file": "boss_blood_queen_lana_thel.cpp",
+                "line": 123
+            }
+        }
+    },
+    "events": [
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK",
+                    "spellId": 26662,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 347
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_BERSERK_RAID",
+                    "say": "%s goes into a berserker rage!",
+                    "type": "boss_emote",
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 345
+                },
+                {
+                    "text": "SAY_BERSERK",
+                    "say": "This ends NOW!",
+                    "type": "yell",
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 346
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 330000,
+                    "max": 330000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 215,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_VAMPIRIC_BITE",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_VAMPIRIC_BITE",
+                    "spellId": 71726,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 353
+                },
+                {
+                    "spell": "SPELL_VAMPIRIC_BITE_DUMMY",
+                    "spellId": 71837,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 354
+                },
+                {
+                    "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY",
+                    "spellId": 70994,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 357
+                },
+                {
+                    "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_SE",
+                    "spellId": 71952,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 358
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_VAMPIRIC_BITE",
+                    "say": "Just a taste...",
+                    "type": "yell",
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 355
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 216,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BLOOD_MIRROR",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BLOOD_MIRROR_DAMAGE",
+                    "spellId": 70821,
+                    "conditions": [
+                        "me->GetVictim()",
+                        "!myList.empty()",
+                        "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                        "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 398
+                },
+                {
+                    "spell": "SPELL_BLOOD_MIRROR_DUMMY",
+                    "spellId": 70838,
+                    "conditions": [
+                        "me->GetVictim()",
+                        "!myList.empty()",
+                        "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                        "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 399
+                },
+                {
+                    "spell": "SPELL_BLOOD_MIRROR_VISUAL",
+                    "spellId": 71510,
+                    "conditions": [
+                        "me->GetVictim()",
+                        "!myList.empty()",
+                        "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                        "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 400
+                },
+                {
+                    "spell": "SPELL_GUSHING_WOUND",
+                    "spellId": 72132,
+                    "conditions": [
+                        "me->GetVictim()",
+                        "!myList.empty()",
+                        "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                        "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)",
+                        "Is25ManRaid() && target->GetQuestStatus(QUEST_BLOOD_INFUSION) == QUEST_STATUS_INCOMPLETE && target->HasAura(SPELL_UNSATED_CRAVING) && !target->HasAura(SPELL_THIRST_QUENCHED) && !target->HasAura(SPELL_GUSHING_WOUND)"
+                    ],
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 404
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 2500,
+                    "max": 2500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 217,
+                    "schedule": 2,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 2500,
+                    "max": 2500,
+                    "conditions": [
+                        "me->GetVictim()",
+                        "!myList.empty()",
+                        "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                        "target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 392,
+                    "schedule": 13
+                },
+                {
+                    "kind": "schedule",
+                    "min": 2500,
+                    "max": 2500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 408,
+                    "schedule": 14
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_DELIRIOUS_SLASH",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_DELIRIOUS_SLASH",
+                    "spellId": 71623,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "target"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 426
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 12000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 218,
+                    "schedule": 3,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "!target"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 423,
+                    "schedule": 15
+                },
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 24000,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "target"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 427,
+                    "schedule": 16
+                },
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 430,
+                    "schedule": 17
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_PACT_OF_THE_DARKFALLEN",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_PACT_OF_THE_DARKFALLEN",
+                    "spellId": 71340,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "myList.size() > 1"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 446
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_PACT_OF_THE_DARKFALLEN",
+                    "say": "Can you handle this?",
+                    "type": "yell",
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 444
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 219,
+                    "schedule": 4,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                },
+                {
+                    "kind": "reschedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 320,
+                    "schedule": 11,
+                    "from": {
+                        "type": "case",
+                        "method": "MovementInform",
+                        "label": "POINT_GROUND"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 30000,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "myList.size() > 1"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 447,
+                    "schedule": 18
+                },
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "!(myList.size() > 1)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 450,
+                    "schedule": 19
+                },
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 453,
+                    "schedule": 20
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SWARMING_SHADOWS",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_SWARMING_SHADOWS",
+                    "spellId": 71264,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)",
+                        "!myList.empty()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 471
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_SWARMING_SHADOWS",
+                    "say": "Shadows amass and swarm around $n!",
+                    "type": "boss_emote",
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 469
+                },
+                {
+                    "text": "SAY_SWARMING_SHADOWS",
+                    "say": "SUFFER!",
+                    "type": "yell",
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 470
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 30000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 220,
+                    "schedule": 5,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                },
+                {
+                    "kind": "reschedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 321,
+                    "schedule": 12,
+                    "from": {
+                        "type": "case",
+                        "method": "MovementInform",
+                        "label": "POINT_GROUND"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 30000,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 474,
+                    "schedule": 21
+                },
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 477,
+                    "schedule": 22
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_TWILIGHT_BLOODBOLT",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TWILIGHT_BLOODBOLT",
+                    "spellId": 71818,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 491
+                },
+                {
+                    "spell": "SPELL_TWILIGHT_BLOODBOLT_TARGET",
+                    "spellId": 71445,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 492
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 221,
+                    "schedule": 6,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 15000,
+                    "conditions": [
+                        "!me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 493,
+                    "schedule": 23
+                },
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "me->HasReactState(REACT_PASSIVE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": true,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 496,
+                    "schedule": 24
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_AIR_PHASE",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "Is25ManRaid()"
+                            ],
+                            "min": 127000,
+                            "max": 127000,
+                            "difficulty": [
+                                "25N",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!Is25ManRaid()"
+                            ],
+                            "min": 124000,
+                            "max": 124000,
+                            "difficulty": [
+                                "10N",
+                                "10H"
+                            ]
+                        }
+                    ],
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 222,
+                    "schedule": 7,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                },
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "Is25ManRaid()"
+                            ],
+                            "min": 100000,
+                            "max": 100000,
+                            "difficulty": [
+                                "25N",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!Is25ManRaid()"
+                            ],
+                            "min": 120000,
+                            "max": 120000,
+                            "difficulty": [
+                                "10N",
+                                "10H"
+                            ]
+                        }
+                    ],
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 305,
+                    "schedule": 8,
+                    "from": {
+                        "type": "case",
+                        "method": "MovementInform",
+                        "label": "POINT_CENTER"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_AIR_START_FLYING",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 2500,
+                    "max": 2500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 306,
+                    "schedule": 9,
+                    "from": {
+                        "type": "case",
+                        "method": "MovementInform",
+                        "label": "POINT_CENTER"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_AIR_FLY_DOWN",
+            "class": "boss_blood_queen_lana_thelAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 7000,
+                    "max": 7000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_queen_lana_thel.cpp",
+                    "line": 312,
+                    "schedule": 10,
+                    "from": {
+                        "type": "case",
+                        "method": "MovementInform",
+                        "label": "POINT_AIR"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 330000,
+            "max": 330000,
+            "raw": "events.ScheduleEvent(EVENT_BERSERK, 330s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "330s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 215,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_VAMPIRIC_BITE",
+            "min": 15000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_VAMPIRIC_BITE, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 216,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BLOOD_MIRROR",
+            "min": 2500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_BLOOD_MIRROR, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "2500ms",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 217,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DELIRIOUS_SLASH",
+            "min": 10000,
+            "max": 12000,
+            "raw": "events.ScheduleEvent(EVENT_DELIRIOUS_SLASH, 10s, 12s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 12s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 218,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_PACT_OF_THE_DARKFALLEN",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_PACT_OF_THE_DARKFALLEN, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 219,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SWARMING_SHADOWS",
+            "min": 30000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_SWARMING_SHADOWS, 30s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "30s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 220,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_TWILIGHT_BLOODBOLT",
+            "min": 15000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_TWILIGHT_BLOODBOLT, 15s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 25s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 221,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_AIR_PHASE",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_AIR_PHASE, Is25ManRaid() ? 127s : 124s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "Is25ManRaid() ? 127s : 124s",
+            "variants": [
+                {
+                    "conds": [
+                        "Is25ManRaid()"
+                    ],
+                    "min": 127000,
+                    "max": 127000,
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!Is25ManRaid()"
+                    ],
+                    "min": 124000,
+                    "max": 124000,
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ]
+                }
+            ],
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 222,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_AIR_PHASE",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_AIR_PHASE, Is25ManRaid() ? 100s : 120s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "Is25ManRaid() ? 100s : 120s",
+            "variants": [
+                {
+                    "conds": [
+                        "Is25ManRaid()"
+                    ],
+                    "min": 100000,
+                    "max": 100000,
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!Is25ManRaid()"
+                    ],
+                    "min": 120000,
+                    "max": 120000,
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ]
+                }
+            ],
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_CENTER"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 305,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_AIR_START_FLYING",
+            "min": 2500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_AIR_START_FLYING, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "2500ms",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_CENTER"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 306,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_AIR_FLY_DOWN",
+            "min": 7000,
+            "max": 7000,
+            "raw": "events.ScheduleEvent(EVENT_AIR_FLY_DOWN, 7s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "7s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_AIR"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 312,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_PACT_OF_THE_DARKFALLEN",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.RescheduleEvent(EVENT_PACT_OF_THE_DARKFALLEN, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_GROUND"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 320,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SWARMING_SHADOWS",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.RescheduleEvent(EVENT_SWARMING_SHADOWS, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_GROUND"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 321,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BLOOD_MIRROR",
+            "min": 2500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_BLOOD_MIRROR, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "2500ms",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 392,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BLOOD_MIRROR",
+            "min": 2500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_BLOOD_MIRROR, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "2500ms",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 408,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DELIRIOUS_SLASH",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_DELIRIOUS_SLASH, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DELIRIOUS_SLASH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "!target"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 423,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DELIRIOUS_SLASH",
+            "min": 20000,
+            "max": 24000,
+            "raw": "events.ScheduleEvent(EVENT_DELIRIOUS_SLASH, 20s, 24s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 24s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DELIRIOUS_SLASH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "target"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 427,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DELIRIOUS_SLASH",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_DELIRIOUS_SLASH, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DELIRIOUS_SLASH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 430,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_PACT_OF_THE_DARKFALLEN",
+            "min": 30000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_PACT_OF_THE_DARKFALLEN, 30s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "30s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PACT_OF_THE_DARKFALLEN"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "myList.size() > 1"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 447,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_PACT_OF_THE_DARKFALLEN",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_PACT_OF_THE_DARKFALLEN, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PACT_OF_THE_DARKFALLEN"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "!(myList.size() > 1)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 450,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_PACT_OF_THE_DARKFALLEN",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_PACT_OF_THE_DARKFALLEN, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PACT_OF_THE_DARKFALLEN"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 453,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SWARMING_SHADOWS",
+            "min": 30000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_SWARMING_SHADOWS, 30s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "30s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SWARMING_SHADOWS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 474,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SWARMING_SHADOWS",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_SWARMING_SHADOWS, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SWARMING_SHADOWS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 477,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_TWILIGHT_BLOODBOLT",
+            "min": 10000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_TWILIGHT_BLOODBOLT, 10s, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 15s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TWILIGHT_BLOODBOLT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 493,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_TWILIGHT_BLOODBOLT",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_TWILIGHT_BLOODBOLT, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TWILIGHT_BLOODBOLT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 496,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_ESSENCE_OF_BLOOD_QUEEN",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "return unit->HasAnyAuras( sSpellMgr->GetSpellIdForDifficulty(SPELL_ESSENCE_OF_BLOOD_QUEEN, unit), sSpellMgr->GetSpellIdForDifficulty(SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, unit), sSpellMgr->GetSpellIdForDifficulty(SPEL...",
+            "class": null,
+            "method": "IsVampire",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 91,
+            "spellId": 70867
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "return unit->HasAnyAuras( sSpellMgr->GetSpellIdForDifficulty(SPELL_ESSENCE_OF_BLOOD_QUEEN, unit), sSpellMgr->GetSpellIdForDifficulty(SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, unit), sSpellMgr->GetSpellIdForDifficulty(SPEL...",
+            "class": null,
+            "method": "IsVampire",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 92,
+            "spellId": 70879
+        },
+        {
+            "spell": "SPELL_FRENZIED_BLOODTHIRST",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "return unit->HasAnyAuras( sSpellMgr->GetSpellIdForDifficulty(SPELL_ESSENCE_OF_BLOOD_QUEEN, unit), sSpellMgr->GetSpellIdForDifficulty(SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, unit), sSpellMgr->GetSpellIdForDifficulty(SPEL...",
+            "class": null,
+            "method": "IsVampire",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 93,
+            "spellId": 70877
+        },
+        {
+            "spell": "SPELL_SHROUD_OF_SORROW",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_SHROUD_OF_SORROW, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 212,
+            "spellId": 70986
+        },
+        {
+            "spell": "SPELL_FRENZIED_BLOODTHIRST_VISUAL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_FRENZIED_BLOODTHIRST_VISUAL, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 213,
+            "spellId": 71949
+        },
+        {
+            "spell": "SPELL_CLEAR_ALL_STATUS_AILMENTS",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_CLEAR_ALL_STATUS_AILMENTS, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 232,
+            "spellId": 70939
+        },
+        {
+            "spell": "SPELL_BLOOD_INFUSION_CREDIT",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_BLOOD_INFUSION_CREDIT, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Is25ManRaid() && me->HasAura(SPELL_SHADOWS_FATE)"
+            ],
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 242,
+            "spellId": 72934
+        },
+        {
+            "spell": "SPELL_INCITE_TERROR",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INCITE_TERROR, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_CENTER"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 304,
+            "spellId": 73070
+        },
+        {
+            "spell": "SPELL_BLOODBOLT_WHIRL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BLOODBOLT_WHIRL, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_AIR"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 310,
+            "spellId": 71772
+        },
+        {
+            "spell": "SPELL_ANNIHILATE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_ANNIHILATE, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_MINCHAR"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 324,
+            "spellId": 71322
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BERSERK, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 347,
+            "spellId": 26662
+        },
+        {
+            "spell": "SPELL_VAMPIRIC_BITE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_VAMPIRIC_BITE, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VAMPIRIC_BITE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 353,
+            "spellId": 71726
+        },
+        {
+            "spell": "SPELL_VAMPIRIC_BITE_DUMMY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell((Unit*)nullptr, SPELL_VAMPIRIC_BITE_DUMMY, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VAMPIRIC_BITE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 354,
+            "spellId": 71837
+        },
+        {
+            "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "target->CastSpell(target, SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY, TRIGGERED_FULL_MASK)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VAMPIRIC_BITE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 357,
+            "spellId": 70994
+        },
+        {
+            "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_SE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "target->CastSpell(target, SPELL_PRESENCE_OF_THE_DARKFALLEN_SE, TRIGGERED_FULL_MASK)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VAMPIRIC_BITE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 358,
+            "spellId": 71952
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_DAMAGE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "prevTank->RemoveAurasDueToSpell(SPELL_BLOOD_MIRROR_DAMAGE)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "Player* prevTank = ObjectAccessor::GetPlayer(*me, _tankGUID)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 381,
+            "spellId": 70821
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_VISUAL",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "prevTank->RemoveAurasDueToSpell(SPELL_BLOOD_MIRROR_VISUAL)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "Player* prevTank = ObjectAccessor::GetPlayer(*me, _tankGUID)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 382,
+            "spellId": 71510
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_DUMMY",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "prevOfftank->RemoveAurasDueToSpell(SPELL_BLOOD_MIRROR_DUMMY)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "_offtankGUID",
+                "Player* prevOfftank = ObjectAccessor::GetPlayer(*me, _offtankGUID)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 386,
+            "spellId": 70838
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_DAMAGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "target->CastSpell(me->GetVictim(), SPELL_BLOOD_MIRROR_DAMAGE, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 398,
+            "spellId": 70821
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_DUMMY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->GetVictim()->CastSpell(target, SPELL_BLOOD_MIRROR_DUMMY, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 399,
+            "spellId": 70838
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_VISUAL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_BLOOD_MIRROR_VISUAL, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 400,
+            "spellId": 71510
+        },
+        {
+            "spell": "SPELL_GUSHING_WOUND",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "target->CastSpell(target, SPELL_GUSHING_WOUND, TRIGGERED_FULL_MASK)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLOOD_MIRROR"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)",
+                "Is25ManRaid() && target->GetQuestStatus(QUEST_BLOOD_INFUSION) == QUEST_STATUS_INCOMPLETE && target->HasAura(SPELL_UNSATED_CRAVING) && !target->HasAura(SPELL_THIRST_QUENCHED) && !target->HasAura(SPELL_GUSHING_WOUND)"
+            ],
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 404,
+            "spellId": 72132
+        },
+        {
+            "spell": "SPELL_DELIRIOUS_SLASH",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_DELIRIOUS_SLASH, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DELIRIOUS_SLASH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "target"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 426,
+            "spellId": 71623
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(*itr, SPELL_PACT_OF_THE_DARKFALLEN, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PACT_OF_THE_DARKFALLEN"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "myList.size() > 1"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 446,
+            "spellId": 71340
+        },
+        {
+            "spell": "SPELL_SWARMING_SHADOWS",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_SWARMING_SHADOWS, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SWARMING_SHADOWS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "!myList.empty()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 471,
+            "spellId": 71264
+        },
+        {
+            "spell": "SPELL_TWILIGHT_BLOODBOLT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(*itr, SPELL_TWILIGHT_BLOODBOLT, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TWILIGHT_BLOODBOLT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 491,
+            "spellId": 71818
+        },
+        {
+            "spell": "SPELL_TWILIGHT_BLOODBOLT_TARGET",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TWILIGHT_BLOODBOLT_TARGET, false)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_TWILIGHT_BLOODBOLT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 492,
+            "spellId": 71445
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_BLOOD_QUEEN",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_ESSENCE_OF_BLOOD_QUEEN)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 522,
+            "spellId": 70867
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 523,
+            "spellId": 70879
+        },
+        {
+            "spell": "SPELL_FRENZIED_BLOODTHIRST",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_FRENZIED_BLOODTHIRST)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 524,
+            "spellId": 70877
+        },
+        {
+            "spell": "SPELL_FRENZIED_BLOODTHIRST_VISUAL",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_FRENZIED_BLOODTHIRST_VISUAL)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 525,
+            "spellId": 71949
+        },
+        {
+            "spell": "SPELL_UNCONTROLLABLE_FRENZY",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_UNCONTROLLABLE_FRENZY)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 526,
+            "spellId": 70923
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_DAMAGE",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_BLOOD_MIRROR_DAMAGE)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 527,
+            "spellId": 70821
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_VISUAL",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_BLOOD_MIRROR_VISUAL)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 528,
+            "spellId": 71510
+        },
+        {
+            "spell": "SPELL_BLOOD_MIRROR_DUMMY",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_BLOOD_MIRROR_DUMMY)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 529,
+            "spellId": 70838
+        },
+        {
+            "spell": "SPELL_DELIRIOUS_SLASH",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_DELIRIOUS_SLASH)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 530,
+            "spellId": 71623
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_PACT_OF_THE_DARKFALLEN)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 531,
+            "spellId": 71340
+        },
+        {
+            "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "CleanAuras",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 532,
+            "spellId": 70994
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE })",
+            "class": "spell_blood_queen_pact_of_the_darkfallen_dmg_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 602,
+            "spellId": 71341
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE",
+            "role": "ref",
+            "call": "AssertSpellInfo",
+            "raw": "SpellInfo const* damageSpell = sSpellMgr->AssertSpellInfo(SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE)",
+            "class": "spell_blood_queen_pact_of_the_darkfallen_dmg_aura",
+            "method": "PeriodicTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 610,
+            "spellId": 71341
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE",
+            "role": "cast",
+            "call": "CastCustomSpell",
+            "raw": "GetTarget()->CastCustomSpell(SPELL_PACT_OF_THE_DARKFALLEN_DAMAGE, SPELLVALUE_BASE_POINT0, damage, GetTarget(), true)",
+            "class": "spell_blood_queen_pact_of_the_darkfallen_dmg_aura",
+            "method": "PeriodicTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 615,
+            "spellId": 71341
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN",
+            "role": "ref",
+            "call": "UnitAuraCheck",
+            "raw": "targets.remove_if(Acore::UnitAuraCheck(false, SPELL_PACT_OF_THE_DARKFALLEN))",
+            "class": "spell_blood_queen_pact_of_the_darkfallen",
+            "method": "FilterTargets",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 630,
+            "spellId": 71340
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN",
+            "role": "remove",
+            "call": "DoRemoveAurasDueToSpellOnPlayers",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_PACT_OF_THE_DARKFALLEN)",
+            "class": "spell_blood_queen_pact_of_the_darkfallen",
+            "method": "FilterTargets",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* instance = GetCaster()->GetInstanceScript()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 648,
+            "spellId": 71340
+        },
+        {
+            "spell": "SPELL_PACT_OF_THE_DARKFALLEN",
+            "role": "ref",
+            "call": "UnitAuraCheck",
+            "raw": "unitList.remove_if(Acore::UnitAuraCheck(true, SPELL_PACT_OF_THE_DARKFALLEN))",
+            "class": "spell_blood_queen_pact_of_the_darkfallen_dmg_target",
+            "method": "FilterTargets",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 664,
+            "spellId": 71340
+        },
+        {
+            "spell": "SPELL_TWILIGHT_BLOODBOLT_FROM_WHIRL",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_TWILIGHT_BLOODBOLT_FROM_WHIRL })",
+            "class": "spell_blood_queen_bloodbolt",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 694,
+            "spellId": 71446
+        },
+        {
+            "spell": "SPELL_TWILIGHT_BLOODBOLT_FROM_WHIRL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetHitUnit(), SPELL_TWILIGHT_BLOODBOLT_FROM_WHIRL, true)",
+            "class": "spell_blood_queen_bloodbolt",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 715,
+            "spellId": 71446
+        },
+        {
+            "spell": "SPELL_UNCONTROLLABLE_FRENZY",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNCONTROLLABLE_FRENZY })",
+            "class": "spell_blood_queen_frenzied_bloodthirst_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 731,
+            "spellId": 70923
+        },
+        {
+            "spell": "SPELL_UNCONTROLLABLE_FRENZY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "bloodQueen->CastSpell(target, SPELL_UNCONTROLLABLE_FRENZY, true)",
+            "class": "spell_blood_queen_frenzied_bloodthirst_aura",
+            "method": "OnRemove",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "bloodQueen->IsAlive() && bloodQueen->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 754,
+            "spellId": 70923
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_HEAL",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_HEAL })",
+            "class": "spell_blood_queen_essence_of_the_blood_queen_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 771,
+            "spellId": 70872
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_HEAL",
+            "role": "cast",
+            "call": "CastCustomSpell",
+            "raw": "GetTarget()->CastCustomSpell(SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_HEAL, SPELLVALUE_BASE_POINT0, heal, GetTarget(), TRIGGERED_FULL_MASK, nullptr, aurEff)",
+            "class": "spell_blood_queen_essence_of_the_blood_queen_aura",
+            "method": "OnProc",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 786,
+            "spellId": 70872
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo( { SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, SPELL_FRENZIED_BLOODTHIRST, SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY })",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 803,
+            "spellId": 70879
+        },
+        {
+            "spell": "SPELL_FRENZIED_BLOODTHIRST",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo( { SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, SPELL_FRENZIED_BLOODTHIRST, SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY })",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 804,
+            "spellId": 70877
+        },
+        {
+            "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo( { SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, SPELL_FRENZIED_BLOODTHIRST, SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY })",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 805,
+            "spellId": 70994
+        },
+        {
+            "spell": "SPELL_FRENZIED_BLOODTHIRST",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "uint32 spellId = sSpellMgr->GetSpellIdForDifficulty(SPELL_FRENZIED_BLOODTHIRST, GetCaster())",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "OnCast",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 838,
+            "spellId": 70877
+        },
+        {
+            "spell": "SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_ESSENCE_OF_THE_BLOOD_QUEEN_PLR, TRIGGERED_FULL_MASK)",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "OnCast",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 840,
+            "spellId": 70879
+        },
+        {
+            "spell": "SPELL_THIRST_QUENCHED",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_THIRST_QUENCHED, TRIGGERED_FULL_MASK)",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "OnCast",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* aura = GetCaster()->GetAura(SPELL_GUSHING_WOUND)",
+                "aura->GetStackAmount() == 3"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 846,
+            "spellId": 72154
+        },
+        {
+            "spell": "SPELL_GUSHING_WOUND",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_GUSHING_WOUND, TRIGGERED_FULL_MASK)",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "OnCast",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* aura = GetCaster()->GetAura(SPELL_GUSHING_WOUND)",
+                "!(aura->GetStackAmount() == 3)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 850,
+            "spellId": 72132
+        },
+        {
+            "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetHitUnit()->CastSpell(GetHitUnit(), SPELL_PRESENCE_OF_THE_DARKFALLEN_DUMMY, TRIGGERED_FULL_MASK)",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "HandlePresence",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 860,
+            "spellId": 70994
+        },
+        {
+            "spell": "SPELL_PRESENCE_OF_THE_DARKFALLEN_SE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetHitUnit()->CastSpell(GetHitUnit(), SPELL_PRESENCE_OF_THE_DARKFALLEN_SE, TRIGGERED_FULL_MASK)",
+            "class": "spell_blood_queen_vampiric_bite",
+            "method": "HandlePresence",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 861,
+            "spellId": 71952
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 227,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 0,
+                    "id": 0,
+                    "text": "You have made an... unwise... decision.",
+                    "type": "yell",
+                    "sound": 16782,
+                    "comment": "Blood-Queen Lana'thel - SAY_AGGRO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 239,
+            "group": 11,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 11,
+                    "id": 0,
+                    "text": "But... we were getting along... so... well...",
+                    "type": "yell",
+                    "sound": 16794,
+                    "comment": "Blood-Queen Lana'thel - SAY_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_KILL)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 293,
+            "group": 8,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 8,
+                    "id": 0,
+                    "text": "Really...? Is that all you've got?",
+                    "type": "yell",
+                    "sound": 16791,
+                    "comment": "Blood-Queen Lana'thel - SAY_KILL"
+                },
+                {
+                    "npcId": 37955,
+                    "group": 8,
+                    "id": 1,
+                    "text": "Such a pity.",
+                    "type": "yell",
+                    "sound": 16792,
+                    "comment": "Blood-Queen Lana'thel - SAY_KILL"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_AIR_PHASE",
+            "receiver": null,
+            "raw": "Talk(SAY_AIR_PHASE)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [
+                "POINT_AIR"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 311,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 7,
+                    "id": 0,
+                    "text": "Here it comes...",
+                    "type": "yell",
+                    "sound": 16788,
+                    "comment": "Blood-Queen Lana'thel - SAY_AIR_PHASE"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_BERSERK_RAID",
+            "receiver": null,
+            "raw": "Talk(EMOTE_BERSERK_RAID)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 345,
+            "group": 12,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 12,
+                    "id": 0,
+                    "text": "%s goes into a berserker rage!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "blood queen lana thel EMOTE_BERSERK_RAID"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_BERSERK)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 346,
+            "group": 10,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 10,
+                    "id": 0,
+                    "text": "This ends NOW!",
+                    "type": "yell",
+                    "sound": 16793,
+                    "comment": "Blood-Queen Lana'thel - SAY_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VAMPIRIC_BITE",
+            "receiver": null,
+            "raw": "Talk(SAY_VAMPIRIC_BITE)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VAMPIRIC_BITE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::MaxThreat, 0, VampiricBiteTargetSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 355,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 1,
+                    "id": 0,
+                    "text": "Just a taste...",
+                    "type": "yell",
+                    "sound": 16783,
+                    "comment": "Blood-Queen Lana'thel - SAY_VAMPIRIC_BITE"
+                },
+                {
+                    "npcId": 37955,
+                    "group": 1,
+                    "id": 1,
+                    "text": "Know my hunger!",
+                    "type": "yell",
+                    "sound": 16784,
+                    "comment": "Blood-Queen Lana'thel - SAY_VAMPIRIC_BITE"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_PACT_OF_THE_DARKFALLEN",
+            "receiver": null,
+            "raw": "Talk(SAY_PACT_OF_THE_DARKFALLEN)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_PACT_OF_THE_DARKFALLEN"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "myList.size() > 1"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 444,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 6,
+                    "id": 0,
+                    "text": "Can you handle this?",
+                    "type": "yell",
+                    "sound": 16787,
+                    "comment": "Blood-Queen Lana'thel - SAY_PACT_OF_THE_DARKFALLEN"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_SWARMING_SHADOWS",
+            "receiver": null,
+            "raw": "Talk(EMOTE_SWARMING_SHADOWS, target)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SWARMING_SHADOWS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "!myList.empty()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 469,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 5,
+                    "id": 0,
+                    "text": "Shadows amass and swarm around $n!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Blood-Queen Lana'thel - EMOTE_SWARMING_SHADOWS"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_SWARMING_SHADOWS",
+            "receiver": null,
+            "raw": "Talk(SAY_SWARMING_SHADOWS)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SWARMING_SHADOWS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasReactState(REACT_PASSIVE)",
+                "!myList.empty()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 470,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 4,
+                    "id": 0,
+                    "text": "SUFFER!",
+                    "type": "yell",
+                    "sound": 16786,
+                    "comment": "Blood-Queen Lana'thel - SAY_SWARMING_SHADOWS"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_BLOODTHIRST",
+            "receiver": "bloodQueen",
+            "raw": "AI()->Talk(EMOTE_BLOODTHIRST, GetTarget())",
+            "class": "spell_blood_queen_frenzied_bloodthirst_aura",
+            "method": "OnApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* instance = GetTarget()->GetInstanceScript()",
+                "Creature* bloodQueen = instance->GetCreature(DATA_BLOOD_QUEEN_LANA_THEL)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 738,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 3,
+                    "id": 0,
+                    "text": "You thirst for blood!",
+                    "type": "boss_whisper",
+                    "sound": 0,
+                    "comment": "Blood-Queen Lana'thel - EMOTE_BLOODTHIRST"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "SAY_MIND_CONTROL",
+            "receiver": "bloodQueen",
+            "raw": "AI()->Talk(SAY_MIND_CONTROL)",
+            "class": "spell_blood_queen_frenzied_bloodthirst_aura",
+            "method": "OnRemove",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "bloodQueen->IsAlive() && bloodQueen->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 753,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 37955,
+                    "group": 2,
+                    "id": 0,
+                    "text": "Yes! Feed, my precious one! You are mine now!",
+                    "type": "yell",
+                    "sound": 16790,
+                    "comment": "Blood-Queen Lana'thel - SAY_MIND_CONTROL"
+                }
+            ],
+            "matchedBy": "comment"
+        }
+    ],
+    "actions": [
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_QUEEN_LANA_THEL",
+                "FAIL"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_QUEEN_LANA_THEL, FAIL)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "bEnteredCombat",
+                "me->IsAlive() && instance->GetBossState(DATA_BLOOD_QUEEN_LANA_THEL) != DONE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 195
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_QUEEN_LANA_THEL",
+                "NOT_STARTED"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_QUEEN_LANA_THEL, NOT_STARTED)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "instance->GetBossState(DATA_BLOOD_QUEEN_LANA_THEL) != DONE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 199
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_QUEEN_LANA_THEL",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_QUEEN_LANA_THEL, IN_PROGRESS)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "instance->GetBossState(DATA_BLOOD_QUEEN_LANA_THEL) != DONE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 230
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_BLOOD_QUICKENING_STATE",
+                "DONE"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_BLOOD_QUICKENING_STATE, DONE)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_creditBloodQuickening"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 248
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_BLOOD_QUICKENING_STATE",
+                "DONE"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_BLOOD_QUICKENING_STATE, DONE)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "method": "GoToMinchar",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 268
+        }
+    ],
+    "phaseTransitions": [],
+    "difficultyBranches": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_AIR_PHASE",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "Is25ManRaid()"
+                    ],
+                    "min": 127000,
+                    "max": 127000,
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!Is25ManRaid()"
+                    ],
+                    "min": 124000,
+                    "max": 124000,
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_AIR_PHASE, Is25ManRaid() ? 127s : 124s)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 222
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_BLOOD_INFUSION_CREDIT",
+            "spellId": 72934,
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "conditions": [
+                "Is25ManRaid() && me->HasAura(SPELL_SHADOWS_FATE)"
+            ],
+            "raw": "DoCastAOE(SPELL_BLOOD_INFUSION_CREDIT, true)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 242
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_AIR_PHASE",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "Is25ManRaid()"
+                    ],
+                    "min": 100000,
+                    "max": 100000,
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!Is25ManRaid()"
+                    ],
+                    "min": 120000,
+                    "max": 120000,
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_AIR_PHASE, Is25ManRaid() ? 100s : 120s)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 305
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_GUSHING_WOUND",
+            "spellId": 72132,
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "conditions": [
+                "me->GetVictim()",
+                "!myList.empty()",
+                "me->GetVictim()->GetGUID() != _tankGUID || target->GetGUID() != _offtankGUID",
+                "!(target->GetDistance(me->GetVictim()) > 39.0f || me->GetDistance(me->GetVictim()) > 39.0f)",
+                "Is25ManRaid() && target->GetQuestStatus(QUEST_BLOOD_INFUSION) == QUEST_STATUS_INCOMPLETE && target->HasAura(SPELL_UNSATED_CRAVING) && !target->HasAura(SPELL_THIRST_QUENCHED) && !target->HasAura(SPELL_GUSHING_WOUND)"
+            ],
+            "raw": "target->CastSpell(target, SPELL_GUSHING_WOUND, TRIGGERED_FULL_MASK)",
+            "class": "boss_blood_queen_lana_thelAI",
+            "file": "boss_blood_queen_lana_thel.cpp",
+            "line": 404
+        }
+    ],
+    "unparsed": []
+}

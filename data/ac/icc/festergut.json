@@ -1,0 +1,2461 @@
+{
+    "raid": "icc",
+    "boss": "festergut",
+    "name": "Festergut",
+    "npcId": 36626,
+    "npcIds": [
+        36626
+    ],
+    "order": 5,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_festergut.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "boss_festergut",
+            "base": "CreatureScript",
+            "scriptName": "boss_festergut",
+            "npcIds": [
+                36626
+            ],
+            "npcNames": [
+                "Festergut"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 85
+        },
+        {
+            "name": "boss_festergutAI",
+            "base": "BossAI",
+            "scriptName": "boss_festergut",
+            "npcIds": [
+                36626
+            ],
+            "npcNames": [
+                "Festergut"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_festergut.cpp",
+            "line": 90
+        },
+        {
+            "name": "spell_festergut_pungent_blight",
+            "base": "SpellScript",
+            "scriptName": "spell_festergut_pungent_blight",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 277
+        },
+        {
+            "name": "spell_festergut_blighted_spores_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_festergut_blighted_spores_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 317
+        },
+        {
+            "name": "spell_festergut_gastric_bloat",
+            "base": "SpellScript",
+            "scriptName": "spell_festergut_gastric_bloat",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 351
+        },
+        {
+            "name": "spell_festergut_gaseous_blight",
+            "base": "SpellScript",
+            "scriptName": "spell_festergut_gaseous_blight",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 376
+        },
+        {
+            "name": "achievement_flu_shot_shortage",
+            "base": "AchievementCriteriaScript",
+            "scriptName": "achievement_flu_shot_shortage",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 404
+        },
+        {
+            "name": "npc_stinky_icc",
+            "base": "CreatureScript",
+            "scriptName": "npc_stinky_icc",
+            "npcIds": [
+                37025
+            ],
+            "npcNames": [
+                "Stinky"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 418
+        },
+        {
+            "name": "npc_stinky_iccAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_stinky_icc",
+            "npcIds": [
+                37025
+            ],
+            "npcNames": [
+                "Stinky"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_festergut.cpp",
+            "line": 423
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_INHALE_BLIGHT": {
+                "value": 69165,
+                "file": "boss_festergut.cpp",
+                "line": 48,
+                "spell": {
+                    "id": 69165,
+                    "name": "Inhale Blight",
+                    "client": true,
+                    "castTime": 3500,
+                    "duration": null,
+                    "cooldown": 30000,
+                    "triggers": [
+                        69166
+                    ]
+                }
+            },
+            "SPELL_PUNGENT_BLIGHT": {
+                "value": 69195,
+                "file": "boss_festergut.cpp",
+                "line": 49,
+                "spell": {
+                    "id": 69195,
+                    "name": "Pungent Blight",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": null,
+                    "cooldown": 30000,
+                    "triggers": [
+                        69157
+                    ],
+                    "variants": {
+                        "10N": 69195,
+                        "25N": 71219,
+                        "10H": 73031,
+                        "25H": 73032
+                    }
+                }
+            },
+            "SPELL_GASTRIC_BLOAT": {
+                "value": 72219,
+                "file": "boss_festergut.cpp",
+                "line": 50,
+                "spell": {
+                    "id": 72219,
+                    "name": "Gastric Bloat",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 100000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 72219,
+                        "25N": 72551,
+                        "10H": 72552,
+                        "25H": 72553
+                    }
+                }
+            },
+            "SPELL_GASTRIC_EXPLOSION": {
+                "value": 72227,
+                "file": "boss_festergut.cpp",
+                "line": 51,
+                "spell": {
+                    "id": 72227,
+                    "name": "Gastric Explosion",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 72227,
+                        "25N": 72228,
+                        "10H": 72229,
+                        "25H": 72230
+                    }
+                }
+            },
+            "SPELL_GAS_SPORE": {
+                "value": 69278,
+                "file": "boss_festergut.cpp",
+                "line": 52,
+                "spell": {
+                    "id": 69278,
+                    "name": "Gas Spore",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 90000,
+                    "cooldown": 20000,
+                    "triggers": [
+                        69279
+                    ],
+                    "variants": {
+                        "10N": 69278,
+                        "25N": 71221,
+                        "10H": 69278,
+                        "25H": 71221
+                    }
+                }
+            },
+            "SPELL_VILE_GAS": {
+                "value": 69240,
+                "file": "boss_festergut.cpp",
+                "line": 53,
+                "spell": {
+                    "id": 69240,
+                    "name": "Vile Gas",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 6000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69248,
+                        69244
+                    ],
+                    "variants": {
+                        "10N": 69240,
+                        "25N": 71218,
+                        "10H": 73019,
+                        "25H": 73020
+                    }
+                }
+            },
+            "SPELL_INOCULATED": {
+                "value": 69291,
+                "file": "boss_festergut.cpp",
+                "line": 54,
+                "spell": {
+                    "id": 69291,
+                    "name": "Inoculated",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 120000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 69291,
+                        "25N": 72101,
+                        "10H": 72102,
+                        "25H": 72103
+                    }
+                }
+            },
+            "SPELL_MALLABLE_GOO_H": {
+                "value": 72296,
+                "file": "boss_festergut.cpp",
+                "line": 55,
+                "spell": {
+                    "id": 72296,
+                    "name": "Malleable Goo",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        72297
+                    ]
+                }
+            },
+            "SPELL_MORTAL_WOUND": {
+                "value": 71127,
+                "file": "boss_festergut.cpp",
+                "line": 58,
+                "spell": {
+                    "id": 71127,
+                    "name": "Mortal Wound",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DECIMATE": {
+                "value": 71123,
+                "file": "boss_festergut.cpp",
+                "line": 59,
+                "spell": {
+                    "id": 71123,
+                    "name": "Decimate",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": 3000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_PLAGUE_STENCH": {
+                "value": 71805,
+                "file": "boss_festergut.cpp",
+                "line": 60,
+                "spell": {
+                    "id": 71805,
+                    "name": "Plague Stench",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71160
+                    ]
+                }
+            },
+            "SPELL_BERSERK2": {
+                "value": 47008,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 47008,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_ORANGE_BLIGHT_RESIDUE": {
+                "value": 72144,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 72144,
+                    "name": "Orange Blight Residue",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_NONE": {
+                "value": 0,
+                "file": "boss_festergut.cpp",
+                "line": 71
+            },
+            "EVENT_BERSERK": {
+                "value": 1,
+                "file": "boss_festergut.cpp",
+                "line": 72
+            },
+            "EVENT_INHALE_BLIGHT": {
+                "value": 2,
+                "file": "boss_festergut.cpp",
+                "line": 73
+            },
+            "EVENT_VILE_GAS": {
+                "value": 3,
+                "file": "boss_festergut.cpp",
+                "line": 74
+            },
+            "EVENT_GAS_SPORE": {
+                "value": 4,
+                "file": "boss_festergut.cpp",
+                "line": 75
+            },
+            "EVENT_GASTRIC_BLOAT": {
+                "value": 5,
+                "file": "boss_festergut.cpp",
+                "line": 76
+            },
+            "EVENT_FESTERGUT_GOO": {
+                "value": 6,
+                "file": "boss_festergut.cpp",
+                "line": 77
+            },
+            "EVENT_DECIMATE": {
+                "value": 7,
+                "file": "boss_festergut.cpp",
+                "line": 80
+            },
+            "EVENT_MORTAL_WOUND": {
+                "value": 8,
+                "file": "boss_festergut.cpp",
+                "line": 81
+            }
+        },
+        "texts": {
+            "SAY_STINKY_DEAD": {
+                "value": 0,
+                "file": "boss_festergut.cpp",
+                "line": 33
+            },
+            "SAY_AGGRO": {
+                "value": 1,
+                "file": "boss_festergut.cpp",
+                "line": 34
+            },
+            "EMOTE_GAS_SPORE": {
+                "value": 2,
+                "file": "boss_festergut.cpp",
+                "line": 35
+            },
+            "EMOTE_WARN_GAS_SPORE": {
+                "value": 3,
+                "file": "boss_festergut.cpp",
+                "line": 36
+            },
+            "SAY_PUNGENT_BLIGHT": {
+                "value": 4,
+                "file": "boss_festergut.cpp",
+                "line": 37
+            },
+            "EMOTE_WARN_PUNGENT_BLIGHT": {
+                "value": 5,
+                "file": "boss_festergut.cpp",
+                "line": 38
+            },
+            "EMOTE_PUNGENT_BLIGHT": {
+                "value": 6,
+                "file": "boss_festergut.cpp",
+                "line": 39
+            },
+            "SAY_KILL": {
+                "value": 7,
+                "file": "boss_festergut.cpp",
+                "line": 40
+            },
+            "SAY_BERSERK": {
+                "value": 8,
+                "file": "boss_festergut.cpp",
+                "line": 41
+            },
+            "SAY_DEATH": {
+                "value": 9,
+                "file": "boss_festergut.cpp",
+                "line": 42
+            }
+        },
+        "actions": [],
+        "phases": [],
+        "npcs": [],
+        "other": []
+    },
+    "events": [
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_festergutAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK2",
+                    "spellId": 47008,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 193
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_BERSERK",
+                    "say": "Fun time over!",
+                    "type": "yell",
+                    "file": "boss_festergut.cpp",
+                    "line": 194
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 300000,
+                    "max": 300000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 123,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_INHALE_BLIGHT",
+            "class": "boss_festergutAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_PUNGENT_BLIGHT",
+                    "spellId": 69195,
+                    "conditions": [
+                        "_inhaleCounter == 3"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 202
+                },
+                {
+                    "spell": "SPELL_INHALE_BLIGHT",
+                    "spellId": 69165,
+                    "conditions": [
+                        "!(_inhaleCounter == 3)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 208
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_WARN_PUNGENT_BLIGHT",
+                    "say": "%s begins to cast |cFFFF7F00Pungent Blight!|r",
+                    "type": "boss_emote",
+                    "file": "boss_festergut.cpp",
+                    "line": 200
+                },
+                {
+                    "text": "SAY_PUNGENT_BLIGHT",
+                    "say": "I not feel so good...",
+                    "type": "yell",
+                    "file": "boss_festergut.cpp",
+                    "line": 201
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 25000,
+                    "max": 30000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 124,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 34000,
+                    "max": 34000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 215,
+                    "schedule": 7
+                }
+            ],
+            "triggers": [
+                "EVENT_GAS_SPORE"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_GAS_SPORE",
+            "class": "boss_festergutAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_GAS_SPORE",
+                    "spellId": 69278,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 220
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_WARN_GAS_SPORE",
+                    "say": "%s releases Gas Spores!",
+                    "type": "boss_emote",
+                    "file": "boss_festergut.cpp",
+                    "line": 218
+                },
+                {
+                    "text": "EMOTE_GAS_SPORE",
+                    "say": "%s farts.",
+                    "type": "emote",
+                    "file": "boss_festergut.cpp",
+                    "line": 219
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 125,
+                    "schedule": 2,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                },
+                {
+                    "kind": "reschedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [
+                        "_inhaleCounter == 3"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 204,
+                    "schedule": 6,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_INHALE_BLIGHT"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 40000,
+                    "max": 45000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 221,
+                    "schedule": 8
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_VILE_GAS",
+            "class": "boss_festergutAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_VILE_GAS",
+                    "spellId": 69240,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, minDist, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 234
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 40000,
+                    "group": "1",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 126,
+                    "schedule": 3,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 28000,
+                    "max": 35000,
+                    "group": "1",
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 235,
+                    "schedule": 10
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_GASTRIC_BLOAT",
+            "class": "boss_festergutAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_GASTRIC_BLOAT",
+                    "spellId": 72219,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 239
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 12500,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 127,
+                    "schedule": 4,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 17500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 240,
+                    "schedule": 11
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_FESTERGUT_GOO",
+            "class": "boss_festergutAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_MALLABLE_GOO_H",
+                    "spellId": 72296,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, NonTankTargetSelector(me))",
+                        "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 245
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [
+                        "IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 129,
+                    "schedule": 5,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 247,
+                    "schedule": 12
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_DECIMATE",
+            "class": "npc_stinky_iccAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_DECIMATE",
+                    "spellId": 71123,
+                    "conditions": [
+                        "uint32 eventId = events.ExecuteEvent()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 454
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 435,
+                    "schedule": 13,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [
+                        "uint32 eventId = events.ExecuteEvent()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 455,
+                    "schedule": 15
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_MORTAL_WOUND",
+            "class": "npc_stinky_iccAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_MORTAL_WOUND",
+                    "spellId": 71127,
+                    "conditions": [
+                        "uint32 eventId = events.ExecuteEvent()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_festergut.cpp",
+                    "line": 458
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 1500,
+                    "max": 2500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 436,
+                    "schedule": 14,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 1500,
+                    "max": 2500,
+                    "conditions": [
+                        "uint32 eventId = events.ExecuteEvent()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_festergut.cpp",
+                    "line": 459,
+                    "schedule": 16
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 300000,
+            "max": 300000,
+            "raw": "events.ScheduleEvent(EVENT_BERSERK, 5min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5min",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 123,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_INHALE_BLIGHT",
+            "min": 25000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_INHALE_BLIGHT, 25s, 30s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "25s, 30s",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 124,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GAS_SPORE",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_GAS_SPORE, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 125,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_VILE_GAS",
+            "min": 30000,
+            "max": 40000,
+            "raw": "events.ScheduleEvent(EVENT_VILE_GAS, 30s, 40s, 1)",
+            "receiver": "events",
+            "group": "1",
+            "phase": null,
+            "time": "30s, 40s",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 126,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GASTRIC_BLOAT",
+            "min": 12500,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_GASTRIC_BLOAT, 12s + 500ms, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "12s + 500ms, 15s",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 127,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_FESTERGUT_GOO",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_FESTERGUT_GOO, 15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 129,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_GAS_SPORE",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.RescheduleEvent(EVENT_GAS_SPORE, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INHALE_BLIGHT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_inhaleCounter == 3"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 204,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_INHALE_BLIGHT",
+            "min": 34000,
+            "max": 34000,
+            "raw": "events.ScheduleEvent(EVENT_INHALE_BLIGHT, 34s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "34s",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INHALE_BLIGHT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 215,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GAS_SPORE",
+            "min": 40000,
+            "max": 45000,
+            "raw": "events.ScheduleEvent(EVENT_GAS_SPORE, 40s, 45s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "40s, 45s",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GAS_SPORE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 221,
+            "retry": false
+        },
+        {
+            "kind": "delayToMax",
+            "event": null,
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.DelayEventsToMax(20s, 1)",
+            "receiver": "events",
+            "group": "1",
+            "phase": null,
+            "time": "20s",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GAS_SPORE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 222,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_VILE_GAS",
+            "min": 28000,
+            "max": 35000,
+            "raw": "events.ScheduleEvent(EVENT_VILE_GAS, 28s, 35s, 1)",
+            "receiver": "events",
+            "group": "1",
+            "phase": null,
+            "time": "28s, 35s",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VILE_GAS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 235,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GASTRIC_BLOAT",
+            "min": 15000,
+            "max": 17500,
+            "raw": "events.ScheduleEvent(EVENT_GASTRIC_BLOAT, 15s, 17s + 500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 17s + 500ms",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GASTRIC_BLOAT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 240,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_FESTERGUT_GOO",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_FESTERGUT_GOO, 15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_FESTERGUT_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 247,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DECIMATE",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_DECIMATE, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_stinky_iccAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 435,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MORTAL_WOUND",
+            "min": 1500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_MORTAL_WOUND, 1500ms, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1500ms, 2500ms",
+            "class": "npc_stinky_iccAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 436,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DECIMATE",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_DECIMATE, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_stinky_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DECIMATE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "uint32 eventId = events.ExecuteEvent()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 455,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MORTAL_WOUND",
+            "min": 1500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_MORTAL_WOUND, 1500ms, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1500ms, 2500ms",
+            "class": "npc_stinky_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MORTAL_WOUND"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "uint32 eventId = events.ExecuteEvent()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 459,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_BERSERK2",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BERSERK2, true)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 193,
+            "spellId": 47008
+        },
+        {
+            "spell": "SPELL_PUNGENT_BLIGHT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_PUNGENT_BLIGHT, false)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INHALE_BLIGHT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_inhaleCounter == 3"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 202,
+            "spellId": 69195
+        },
+        {
+            "spell": "SPELL_INHALE_BLIGHT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INHALE_BLIGHT, false)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INHALE_BLIGHT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(_inhaleCounter == 3)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 208,
+            "spellId": 69165
+        },
+        {
+            "spell": "SPELL_GAS_SPORE",
+            "role": "cast",
+            "call": "CastCustomSpell",
+            "raw": "me->CastCustomSpell(SPELL_GAS_SPORE, SPELLVALUE_MAX_TARGETS, RAID_MODE<int32>(2, 3, 2, 3), me)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GAS_SPORE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 220,
+            "spellId": 69278
+        },
+        {
+            "spell": "SPELL_VILE_GAS",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_VILE_GAS, false)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_VILE_GAS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, minDist, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 234,
+            "spellId": 69240
+        },
+        {
+            "spell": "SPELL_GASTRIC_BLOAT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_GASTRIC_BLOAT, false)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GASTRIC_BLOAT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 239,
+            "spellId": 72219
+        },
+        {
+            "spell": "SPELL_MALLABLE_GOO_H",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "professor->CastSpell(target, SPELL_MALLABLE_GOO_H, true)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_FESTERGUT_GOO"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, NonTankTargetSelector(me))",
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 245,
+            "spellId": 72296
+        },
+        {
+            "spell": "SPELL_INOCULATED",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "target->RemoveAurasDueToSpell(sSpellMgr->GetSpellIdForDifficulty(SPELL_INOCULATED, GetCaster()))",
+            "class": "spell_festergut_pungent_blight",
+            "method": "HandleHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = GetHitUnit()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 306,
+            "spellId": 69291
+        },
+        {
+            "spell": "SPELL_INOCULATED",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_INOCULATED })",
+            "class": "spell_festergut_blighted_spores_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 322,
+            "spellId": 69291
+        },
+        {
+            "spell": "SPELL_INOCULATED",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "uint32 inoculatedId = sSpellMgr->GetSpellIdForDifficulty(SPELL_INOCULATED, GetTarget())",
+            "class": "spell_festergut_blighted_spores_aura",
+            "method": "ExtraEffect",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 330,
+            "spellId": 69291
+        },
+        {
+            "spell": "SPELL_INOCULATED",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetTarget()->CastSpell(GetTarget(), SPELL_INOCULATED, true)",
+            "class": "spell_festergut_blighted_spores_aura",
+            "method": "ExtraEffect",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 338,
+            "spellId": 69291
+        },
+        {
+            "spell": "SPELL_GASTRIC_EXPLOSION",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_GASTRIC_EXPLOSION })",
+            "class": "spell_festergut_gastric_bloat",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 356,
+            "spellId": 72227
+        },
+        {
+            "spell": "SPELL_GASTRIC_EXPLOSION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetHitUnit()->CastSpell(GetHitUnit(), SPELL_GASTRIC_EXPLOSION, true)",
+            "class": "spell_festergut_gastric_bloat",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 366,
+            "spellId": 72227
+        },
+        {
+            "spell": "SPELL_ORANGE_BLIGHT_RESIDUE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_ORANGE_BLIGHT_RESIDUE })",
+            "class": "spell_festergut_gaseous_blight",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 381,
+            "spellId": 72144
+        },
+        {
+            "spell": "SPELL_ORANGE_BLIGHT_RESIDUE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "p->CastSpell(p, SPELL_ORANGE_BLIGHT_RESIDUE, true)",
+            "class": "spell_festergut_gaseous_blight",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Player* p = GetHitUnit()->ToPlayer()",
+                "Map* map = GetCaster()->GetMap()",
+                "p->GetQuestStatus(questId) == QUEST_STATUS_INCOMPLETE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 392,
+            "spellId": 72144
+        },
+        {
+            "spell": "SPELL_PLAGUE_STENCH",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_PLAGUE_STENCH, true)",
+            "class": "npc_stinky_iccAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 434,
+            "spellId": 71805
+        },
+        {
+            "spell": "SPELL_DECIMATE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_DECIMATE, false)",
+            "class": "npc_stinky_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DECIMATE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "uint32 eventId = events.ExecuteEvent()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 454,
+            "spellId": 71123
+        },
+        {
+            "spell": "SPELL_MORTAL_WOUND",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_MORTAL_WOUND, false)",
+            "class": "npc_stinky_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MORTAL_WOUND"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "uint32 eventId = events.ExecuteEvent()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 458,
+            "spellId": 71127
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 132,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 1,
+                    "id": 0,
+                    "text": "Fun time?",
+                    "type": "yell",
+                    "sound": 16901,
+                    "comment": "Festergut - SAY_AGGRO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_festergutAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 144,
+            "group": 9,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 9,
+                    "id": 0,
+                    "text": "Da ... Ddy...",
+                    "type": "yell",
+                    "sound": 16904,
+                    "comment": "Festergut - SAY_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_KILL)",
+            "class": "boss_festergutAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 167,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 7,
+                    "id": 0,
+                    "text": "Daddy, I did it!",
+                    "type": "yell",
+                    "sound": 16902,
+                    "comment": "Festergut - SAY_KILL_1"
+                },
+                {
+                    "npcId": 36626,
+                    "group": 7,
+                    "id": 1,
+                    "text": "Dead, dead, dead!",
+                    "type": "yell",
+                    "sound": 16903,
+                    "comment": "Festergut - SAY_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_BERSERK)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 194,
+            "group": 8,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 8,
+                    "id": 0,
+                    "text": "Fun time over!",
+                    "type": "yell",
+                    "sound": 16905,
+                    "comment": "Festergut - SAY_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_WARN_PUNGENT_BLIGHT",
+            "receiver": null,
+            "raw": "Talk(EMOTE_WARN_PUNGENT_BLIGHT)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INHALE_BLIGHT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_inhaleCounter == 3"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 200,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 5,
+                    "id": 0,
+                    "text": "%s begins to cast |cFFFF7F00Pungent Blight!|r",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Festergut - EMOTE_WARN_PUNGENT_BLIGHT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_PUNGENT_BLIGHT",
+            "receiver": null,
+            "raw": "Talk(SAY_PUNGENT_BLIGHT)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INHALE_BLIGHT"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_inhaleCounter == 3"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 201,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 4,
+                    "id": 0,
+                    "text": "I not feel so good...",
+                    "type": "yell",
+                    "sound": 16906,
+                    "comment": "Festergut - SAY_PUNGENT_BLIGHT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_WARN_GAS_SPORE",
+            "receiver": null,
+            "raw": "Talk(EMOTE_WARN_GAS_SPORE)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GAS_SPORE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 218,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 3,
+                    "id": 0,
+                    "text": "%s releases Gas Spores!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Festergut - EMOTE_WARN_GAS_SPORE"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_GAS_SPORE",
+            "receiver": null,
+            "raw": "Talk(EMOTE_GAS_SPORE)",
+            "class": "boss_festergutAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GAS_SPORE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 219,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 2,
+                    "id": 0,
+                    "text": "%s farts.",
+                    "type": "emote",
+                    "sound": 16911,
+                    "comment": "Festergut - EMOTE_GAS_SPORE"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_PUNGENT_BLIGHT",
+            "receiver": "caster->ToCreature()",
+            "raw": "AI()->Talk(EMOTE_PUNGENT_BLIGHT)",
+            "class": "spell_festergut_pungent_blight",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 296,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 6,
+                    "id": 0,
+                    "text": "%s vomits.",
+                    "type": "emote",
+                    "sound": 0,
+                    "comment": "Festergut - EMOTE_PUNGENT_BLIGHT"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "SAY_STINKY_DEAD",
+            "receiver": "festergut",
+            "raw": "AI()->Talk(SAY_STINKY_DEAD)",
+            "class": "npc_stinky_iccAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* _instance = me->GetInstanceScript()",
+                "Creature* festergut = _instance->GetCreature(DATA_FESTERGUT)",
+                "festergut->IsAlive()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 474,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 36626,
+                    "group": 0,
+                    "id": 0,
+                    "text": "No! You killed Stinky! You Pay!",
+                    "type": "yell",
+                    "sound": 16907,
+                    "comment": "Festergut - SAY_STINKY_DEAD"
+                }
+            ],
+            "matchedBy": "comment"
+        }
+    ],
+    "actions": [
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_FESTERGUT_COMBAT"
+            ],
+            "receiver": "professor",
+            "raw": "AI()->DoAction(ACTION_FESTERGUT_COMBAT)",
+            "class": "boss_festergutAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 138
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_FESTERGUT_DEATH"
+            ],
+            "receiver": "professor",
+            "raw": "AI()->DoAction(ACTION_FESTERGUT_DEATH)",
+            "class": "boss_festergutAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 146
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_FESTERGUT",
+                "FAIL"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_FESTERGUT, FAIL)",
+            "class": "boss_festergutAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 154
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_FESTERGUT_GAS"
+            ],
+            "receiver": "professor",
+            "raw": "AI()->DoAction(ACTION_FESTERGUT_GAS)",
+            "class": "spell_festergut_pungent_blight",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* inst = caster->GetInstanceScript()",
+                "Creature* professor = inst->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 300
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_INOCULATED_STACK",
+                "inoculatedStack"
+            ],
+            "receiver": "festergut",
+            "raw": "AI()->SetData(DATA_INOCULATED_STACK, inoculatedStack)",
+            "class": "spell_festergut_blighted_spores_aura",
+            "method": "ExtraEffect",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* instance = GetTarget()->GetInstanceScript()",
+                "Creature* festergut = instance->GetCreature(DATA_FESTERGUT)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_festergut.cpp",
+            "line": 341
+        }
+    ],
+    "phaseTransitions": [],
+    "difficultyBranches": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_FESTERGUT_GOO",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "min": 15000,
+            "max": 20000,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "events.ScheduleEvent(EVENT_FESTERGUT_GOO, 15s, 20s)",
+            "class": "boss_festergutAI",
+            "file": "boss_festergut.cpp",
+            "line": 129
+        },
+        {
+            "kind": "raid_mode",
+            "values": {
+                "10N": "2",
+                "25N": "3",
+                "10H": "2",
+                "25H": "3"
+            },
+            "raw": "me->CastCustomSpell(SPELL_GAS_SPORE, SPELLVALUE_MAX_TARGETS, RAID_MODE<int32>(2, 3, 2, 3), me)",
+            "class": "boss_festergutAI",
+            "file": "boss_festergut.cpp",
+            "line": 220
+        },
+        {
+            "kind": "raid_mode",
+            "values": {
+                "10N": "3",
+                "25N": "8",
+                "10H": "3",
+                "25H": "8"
+            },
+            "raw": "uint32 minTargets = RAID_MODE<uint32>(3, 8, 3, 8)",
+            "class": "boss_festergutAI",
+            "file": "boss_festergut.cpp",
+            "line": 227
+        }
+    ],
+    "unparsed": []
+}

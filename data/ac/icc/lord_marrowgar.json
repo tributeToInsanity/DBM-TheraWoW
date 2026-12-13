@@ -1,0 +1,2653 @@
+{
+    "raid": "icc",
+    "boss": "lord_marrowgar",
+    "name": "Lord Marrowgar",
+    "npcId": 36612,
+    "npcIds": [
+        36612
+    ],
+    "order": 1,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_lord_marrowgar.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "BoneStormMoveTargetSelector",
+            "base": null,
+            "scriptName": "BoneStormMoveTargetSelector",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 86
+        },
+        {
+            "name": "boss_lord_marrowgar",
+            "base": "BossAI",
+            "scriptName": "boss_lord_marrowgar",
+            "npcIds": [
+                36612
+            ],
+            "npcNames": [
+                "Lord Marrowgar"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 111
+        },
+        {
+            "name": "npc_coldflame",
+            "base": "CreatureScript",
+            "scriptName": "npc_coldflame",
+            "npcIds": [
+                36672
+            ],
+            "npcNames": [
+                "Coldflame"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 330
+        },
+        {
+            "name": "npc_coldflameAI",
+            "base": "NullCreatureAI",
+            "scriptName": "npc_coldflame",
+            "npcIds": [
+                36672
+            ],
+            "npcNames": [
+                "Coldflame"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 335
+        },
+        {
+            "name": "npc_bone_spike",
+            "base": "CreatureScript",
+            "scriptName": "npc_bone_spike",
+            "npcIds": [
+                36619,
+                38711,
+                38712
+            ],
+            "npcNames": [
+                "Bone Spike",
+                "Bone Spike",
+                "Bone Spike"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 386
+        },
+        {
+            "name": "npc_bone_spikeAI",
+            "base": "NullCreatureAI",
+            "scriptName": "npc_bone_spike",
+            "npcIds": [
+                36619,
+                38711,
+                38712
+            ],
+            "npcNames": [
+                "Bone Spike",
+                "Bone Spike",
+                "Bone Spike"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 391
+        },
+        {
+            "name": "spell_marrowgar_coldflame",
+            "base": "SpellScript",
+            "scriptName": "spell_marrowgar_coldflame",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 499
+        },
+        {
+            "name": "spell_marrowgar_bone_spike_graveyard",
+            "base": "SpellScript",
+            "scriptName": "spell_marrowgar_bone_spike_graveyard",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 544
+        },
+        {
+            "name": "spell_marrowgar_coldflame_bonestorm",
+            "base": "SpellScript",
+            "scriptName": "spell_marrowgar_coldflame_bonestorm",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 595
+        },
+        {
+            "name": "spell_marrowgar_bone_storm",
+            "base": "SpellScript",
+            "scriptName": "spell_marrowgar_bone_storm",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 624
+        },
+        {
+            "name": "spell_marrowgar_bone_slice",
+            "base": "SpellScript",
+            "scriptName": "spell_marrowgar_bone_slice",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 642
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_BONE_SLICE": {
+                "value": 69055,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 45,
+                "spell": {
+                    "id": 69055,
+                    "name": "Bone Slice",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 69055,
+                        "25N": 70814,
+                        "10H": 69055,
+                        "25H": 70814
+                    }
+                }
+            },
+            "SPELL_BONE_STORM": {
+                "value": 69076,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 46,
+                "spell": {
+                    "id": 69076,
+                    "name": "Bone Storm",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": 60000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69075
+                    ]
+                }
+            },
+            "SPELL_BONE_SPIKE_GRAVEYARD": {
+                "value": 69057,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 47,
+                "spell": {
+                    "id": 69057,
+                    "name": "Bone Spike Graveyard",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": 3000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 69057,
+                        "25N": 70826,
+                        "10H": 72088,
+                        "25H": 72089
+                    }
+                }
+            },
+            "SPELL_COLDFLAME_NORMAL": {
+                "value": 69140,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 48,
+                "spell": {
+                    "id": 69140,
+                    "name": "Coldflame",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_COLDFLAME_BONE_STORM": {
+                "value": 72705,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 49,
+                "spell": {
+                    "id": 72705,
+                    "name": "Coldflame",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_IMPALED": {
+                "value": 69065,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 52,
+                "spell": {
+                    "id": 69065,
+                    "name": "Impaled",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_RIDE_VEHICLE": {
+                "value": 46598,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 53,
+                "spell": {
+                    "id": 46598,
+                    "name": "Ride Vehicle Hardcoded",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_COLDFLAME_PASSIVE": {
+                "value": 69145,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 56,
+                "spell": {
+                    "id": 69145,
+                    "name": "Coldflame",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69147
+                    ]
+                }
+            },
+            "SPELL_COLDFLAME_SUMMON": {
+                "value": 69147,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 57,
+                "spell": {
+                    "id": 69147,
+                    "name": "Coldflame",
+                    "client": true,
+                    "castTime": 200,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        69146,
+                        33801
+                    ]
+                }
+            },
+            "SPELL_BERSERK": {
+                "value": 26662,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 26662,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 300000,
+                    "cooldown": 0,
+                    "triggers": [
+                        64112
+                    ]
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_ENABLE_BONE_SLICE": {
+                "value": 1,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 62
+            },
+            "EVENT_SPELL_BONE_SPIKE_GRAVEYARD": {
+                "value": 2,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 63
+            },
+            "EVENT_SPELL_COLDFLAME": {
+                "value": 3,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 64
+            },
+            "EVENT_SPELL_COLDFLAME_BONE_STORM": {
+                "value": 4,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 65
+            },
+            "EVENT_WARN_BONE_STORM": {
+                "value": 5,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 66
+            },
+            "EVENT_BEGIN_BONE_STORM": {
+                "value": 6,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 67
+            },
+            "EVENT_BONE_STORM_MOVE": {
+                "value": 7,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 68
+            },
+            "EVENT_END_BONE_STORM": {
+                "value": 8,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 69
+            },
+            "EVENT_ENRAGE": {
+                "value": 9,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 70
+            }
+        },
+        "texts": {
+            "SAY_ENTER_ZONE": {
+                "value": 0,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 32
+            },
+            "SAY_AGGRO": {
+                "value": 1,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 33
+            },
+            "SAY_BONE_STORM": {
+                "value": 2,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 34
+            },
+            "SAY_BONESPIKE": {
+                "value": 3,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 35
+            },
+            "SAY_KILL": {
+                "value": 4,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 36
+            },
+            "SAY_DEATH": {
+                "value": 5,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 37
+            },
+            "SAY_BERSERK": {
+                "value": 6,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 38
+            },
+            "EMOTE_BONE_STORM": {
+                "value": 7,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 39
+            }
+        },
+        "actions": {
+            "ACTION_CLEAR_SPIKE_IMMUNITIES": {
+                "value": 1,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 75
+            }
+        },
+        "phases": [],
+        "npcs": [],
+        "other": {
+            "DATA_SPIKE_IMMUNE": {
+                "value": 1,
+                "file": "boss_lord_marrowgar.cpp",
+                "line": 80
+            }
+        }
+    },
+    "events": [
+        {
+            "event": "EVENT_ENABLE_BONE_SLICE",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 10000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 127,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                },
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 10000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 267,
+                    "schedule": 14,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_END_BONE_STORM"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_BONE_SPIKE_GRAVEYARD",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BONE_SPIKE_GRAVEYARD",
+                    "spellId": 69057,
+                    "conditions": [
+                        "IsHeroic() || !a"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 200
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 128,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                },
+                {
+                    "kind": "reschedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [
+                        "!IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 269,
+                    "schedule": 15,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_END_BONE_STORM"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 201,
+                    "schedule": 5
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_COLDFLAME",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_COLDFLAME_NORMAL",
+                    "spellId": 69140,
+                    "conditions": [
+                        "!me->HasAura(SPELL_BONE_STORM)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 206
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 129,
+                    "schedule": 2,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 207,
+                    "schedule": 6
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_WARN_BONE_STORM",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BONE_STORM",
+                    "spellId": 69076,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 217
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_BONE_STORM",
+                    "say": "%s creates a whirling storm of bone!",
+                    "type": "boss_emote",
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 214
+                },
+                {
+                    "text": "SAY_BONE_STORM",
+                    "say": "BONE STORM!",
+                    "type": "yell",
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 215
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 45000,
+                    "max": 50000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 130,
+                    "schedule": 3,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 90000,
+                    "max": 95000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 221,
+                    "schedule": 7
+                }
+            ],
+            "triggers": [
+                "EVENT_BEGIN_BONE_STORM"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_ENRAGE",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK",
+                    "spellId": 26662,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 272
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_BERSERK",
+                    "say": "THE MASTER'S RAGE COURSES THROUGH ME!",
+                    "type": "yell",
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 273
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 600000,
+                    "max": 600000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 131,
+                    "schedule": 4,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BEGIN_BONE_STORM",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 3050,
+                    "max": 3050,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 222,
+                    "schedule": 8,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_WARN_BONE_STORM"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [
+                "EVENT_BONE_STORM_MOVE",
+                "EVENT_END_BONE_STORM"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BONE_STORM_MOVE",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 0,
+                    "max": 0,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 229,
+                    "schedule": 9,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_BEGIN_BONE_STORM"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 1,
+                    "max": 1,
+                    "conditions": [
+                        "me->GetMotionMaster()->GetCurrentMovementGeneratorType() == POINT_MOTION_TYPE"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 237,
+                    "schedule": 11
+                },
+                {
+                    "kind": "repeat",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "!(me->GetMotionMaster()->GetCurrentMovementGeneratorType() == POINT_MOTION_TYPE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 240,
+                    "schedule": 12
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": [
+                {
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 266,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_END_BONE_STORM"
+                    }
+                }
+            ]
+        },
+        {
+            "event": "EVENT_END_BONE_STORM",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "10N"
+                            ],
+                            "min": 20001,
+                            "max": 20001,
+                            "difficulty": [
+                                "10N"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "25N"
+                            ],
+                            "min": 30001,
+                            "max": 30001,
+                            "difficulty": [
+                                "25N"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "10H"
+                            ],
+                            "min": 20001,
+                            "max": 20001,
+                            "difficulty": [
+                                "10H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "25H"
+                            ],
+                            "min": 30001,
+                            "max": 30001,
+                            "difficulty": [
+                                "25H"
+                            ]
+                        }
+                    ],
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 230,
+                    "schedule": 10,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_BEGIN_BONE_STORM"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [
+                "EVENT_ENABLE_BONE_SLICE",
+                "EVENT_SPELL_BONE_SPIKE_GRAVEYARD"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_COLDFLAME_BONE_STORM",
+            "class": "boss_lord_marrowgar",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_COLDFLAME_BONE_STORM",
+                    "spellId": 72705,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 210
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 0,
+                    "max": 0,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 291,
+                    "schedule": 16,
+                    "from": {
+                        "type": "method",
+                        "method": "MovementInform"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "1",
+            "class": "npc_coldflameAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_COLDFLAME_SUMMON",
+                    "spellId": 69147,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 361
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 450,
+                    "max": 450,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 344,
+                    "schedule": 17,
+                    "from": {
+                        "type": "method",
+                        "method": "IsSummonedBy"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 450,
+                    "max": 450,
+                    "conditions": [
+                        "me->IsWithinLOS(nx, ny, 42.5f)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 369,
+                    "schedule": 19
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "2",
+            "class": "npc_coldflameAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 12000,
+                    "max": 12000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 345,
+                    "schedule": 18,
+                    "from": {
+                        "type": "method",
+                        "method": "IsSummonedBy"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "1",
+            "class": "npc_bone_spikeAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 8000,
+                    "max": 8000,
+                    "conditions": [
+                        "Unit* summonerUnit = summoner->ToUnit()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_lord_marrowgar.cpp",
+                    "line": 452,
+                    "schedule": 20,
+                    "from": {
+                        "type": "method",
+                        "method": "IsSummonedBy"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_ENABLE_BONE_SLICE",
+            "min": 10000,
+            "max": 10000,
+            "raw": "events.ScheduleEvent(EVENT_ENABLE_BONE_SLICE, 10s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s",
+            "class": "boss_lord_marrowgar",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 127,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SPELL_BONE_SPIKE_GRAVEYARD",
+            "min": 10000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_SPELL_BONE_SPIKE_GRAVEYARD, 10s, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 15s",
+            "class": "boss_lord_marrowgar",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 128,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SPELL_COLDFLAME",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_SPELL_COLDFLAME, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_lord_marrowgar",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 129,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_WARN_BONE_STORM",
+            "min": 45000,
+            "max": 50000,
+            "raw": "events.ScheduleEvent(EVENT_WARN_BONE_STORM, 45s, 50s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "45s, 50s",
+            "class": "boss_lord_marrowgar",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 130,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ENRAGE",
+            "min": 600000,
+            "max": 600000,
+            "raw": "events.ScheduleEvent(EVENT_ENRAGE, 10min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10min",
+            "class": "boss_lord_marrowgar",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 131,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_BONE_SPIKE_GRAVEYARD",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.Repeat(15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_BONE_SPIKE_GRAVEYARD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 201,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_COLDFLAME",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.Repeat(5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_COLDFLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 207,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_WARN_BONE_STORM",
+            "min": 90000,
+            "max": 95000,
+            "raw": "events.Repeat(90s, 95s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "90s, 95s",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_WARN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 221,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BEGIN_BONE_STORM",
+            "min": 3050,
+            "max": 3050,
+            "raw": "events.ScheduleEvent(EVENT_BEGIN_BONE_STORM, 3050ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "3050ms",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_WARN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 222,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BONE_STORM_MOVE",
+            "min": 0,
+            "max": 0,
+            "raw": "events.ScheduleEvent(EVENT_BONE_STORM_MOVE, 0ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "0ms",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BEGIN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 229,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_END_BONE_STORM",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_END_BONE_STORM, Milliseconds(_boneStormDuration + 1))",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "Milliseconds(_boneStormDuration + 1)",
+            "variants": [
+                {
+                    "conds": [
+                        "10N"
+                    ],
+                    "min": 20001,
+                    "max": 20001,
+                    "difficulty": [
+                        "10N"
+                    ]
+                },
+                {
+                    "conds": [
+                        "25N"
+                    ],
+                    "min": 30001,
+                    "max": 30001,
+                    "difficulty": [
+                        "25N"
+                    ]
+                },
+                {
+                    "conds": [
+                        "10H"
+                    ],
+                    "min": 20001,
+                    "max": 20001,
+                    "difficulty": [
+                        "10H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "25H"
+                    ],
+                    "min": 30001,
+                    "max": 30001,
+                    "difficulty": [
+                        "25H"
+                    ]
+                }
+            ],
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BEGIN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 230,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_BONE_STORM_MOVE",
+            "min": 1,
+            "max": 1,
+            "raw": "events.Repeat(1ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1ms",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BONE_STORM_MOVE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetMotionMaster()->GetCurrentMovementGeneratorType() == POINT_MOTION_TYPE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 237,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_BONE_STORM_MOVE",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.Repeat(5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BONE_STORM_MOVE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(me->GetMotionMaster()->GetCurrentMovementGeneratorType() == POINT_MOTION_TYPE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 240,
+            "retry": false
+        },
+        {
+            "kind": "cancel",
+            "event": "EVENT_BONE_STORM_MOVE",
+            "min": null,
+            "max": null,
+            "raw": "events.CancelEvent(EVENT_BONE_STORM_MOVE)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_END_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 266,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ENABLE_BONE_SLICE",
+            "min": 10000,
+            "max": 10000,
+            "raw": "events.ScheduleEvent(EVENT_ENABLE_BONE_SLICE, 10s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_END_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 267,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_BONE_SPIKE_GRAVEYARD",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_BONE_SPIKE_GRAVEYARD, 15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_END_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 269,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SPELL_COLDFLAME_BONE_STORM",
+            "min": 0,
+            "max": 0,
+            "raw": "events.ScheduleEvent(EVENT_SPELL_COLDFLAME_BONE_STORM, 0ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "0ms",
+            "class": "boss_lord_marrowgar",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 291,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "1",
+            "min": 450,
+            "max": 450,
+            "raw": "events.ScheduleEvent(1, 450ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "450ms",
+            "class": "npc_coldflameAI",
+            "method": "IsSummonedBy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 344,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "2",
+            "min": 12000,
+            "max": 12000,
+            "raw": "events.ScheduleEvent(2, 12s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "12s",
+            "class": "npc_coldflameAI",
+            "method": "IsSummonedBy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 345,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "1",
+            "min": 450,
+            "max": 450,
+            "raw": "events.Repeat(450ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "450ms",
+            "class": "npc_coldflameAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "1"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->IsWithinLOS(nx, ny, 42.5f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 369,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "1",
+            "min": 8000,
+            "max": 8000,
+            "raw": "events.ScheduleEvent(1, 8s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "8s",
+            "class": "npc_bone_spikeAI",
+            "method": "IsSummonedBy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* summonerUnit = summoner->ToUnit()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 452,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_BONE_STORM",
+            "role": "ref",
+            "call": "HasAura",
+            "raw": "bool a = me->HasAura(SPELL_BONE_STORM)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_BONE_SPIKE_GRAVEYARD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 198,
+            "spellId": 69076
+        },
+        {
+            "spell": "SPELL_BONE_SPIKE_GRAVEYARD",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BONE_SPIKE_GRAVEYARD, a)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_BONE_SPIKE_GRAVEYARD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic() || !a"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 200,
+            "spellId": 69057
+        },
+        {
+            "spell": "SPELL_COLDFLAME_NORMAL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell((Unit*)nullptr, SPELL_COLDFLAME_NORMAL, false)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_COLDFLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasAura(SPELL_BONE_STORM)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 206,
+            "spellId": 69140
+        },
+        {
+            "spell": "SPELL_COLDFLAME_BONE_STORM",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_COLDFLAME_BONE_STORM, false)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_COLDFLAME_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 210,
+            "spellId": 72705
+        },
+        {
+            "spell": "SPELL_BONE_STORM",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BONE_STORM, false)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_WARN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 217,
+            "spellId": 69076
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BERSERK, true)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_ENRAGE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 272,
+            "spellId": 26662
+        },
+        {
+            "spell": "SPELL_BONE_SLICE",
+            "role": "cast",
+            "call": "DoCastVictim",
+            "raw": "DoCastVictim(SPELL_BONE_SLICE)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_boneSlice && !me->GetCurrentSpell(CURRENT_MELEE_SPELL)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 281,
+            "spellId": 69055
+        },
+        {
+            "spell": "SPELL_COLDFLAME_SUMMON",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_COLDFLAME_SUMMON, true)",
+            "class": "npc_coldflameAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "1"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 361,
+            "spellId": 69147
+        },
+        {
+            "spell": "SPELL_IMPALED",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "trapped->RemoveAurasDueToSpell(SPELL_IMPALED)",
+            "class": "npc_bone_spikeAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* trapped = summ->GetSummonerUnit()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 413,
+            "spellId": 69065
+        },
+        {
+            "spell": "SPELL_IMPALED",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(summonerUnit, SPELL_IMPALED, true)",
+            "class": "npc_bone_spikeAI",
+            "method": "IsSummonedBy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* summonerUnit = summoner->ToUnit()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 446,
+            "spellId": 69065
+        },
+        {
+            "spell": "SPELL_RIDE_VEHICLE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summonerUnit->CastSpell(me, SPELL_RIDE_VEHICLE, true)",
+            "class": "npc_bone_spikeAI",
+            "method": "IsSummonedBy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* summonerUnit = summoner->ToUnit()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 447,
+            "spellId": 46598
+        },
+        {
+            "spell": "SPELL_IMPALED",
+            "role": "ref",
+            "call": "SelectTarget",
+            "raw": "Unit* target = GetCaster()->GetAI()->SelectTarget(SelectTargetMethod::Random, 0, -1.0f, true, false, -SPELL_IMPALED)",
+            "class": "spell_marrowgar_coldflame",
+            "method": "SelectTarget",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 505,
+            "spellId": 69065
+        },
+        {
+            "spell": "SPELL_IMPALED",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_IMPALED })",
+            "class": "spell_marrowgar_bone_spike_graveyard",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 549,
+            "spellId": 69065
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_lord_marrowgar",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 143,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 1,
+                    "id": 0,
+                    "text": "The Scourge will wash over this world as a swarm of death and destruction!",
+                    "type": "yell",
+                    "sound": 16941,
+                    "comment": "Lord Marrowgar - SAY_AGGRO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_BONE_STORM",
+            "receiver": null,
+            "raw": "Talk(EMOTE_BONE_STORM)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_WARN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 214,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 7,
+                    "id": 0,
+                    "text": "%s creates a whirling storm of bone!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Lord Marrowgar - SAY_BONE_STORM_EMOTE"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BONE_STORM",
+            "receiver": null,
+            "raw": "Talk(SAY_BONE_STORM)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_WARN_BONE_STORM"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 215,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 2,
+                    "id": 0,
+                    "text": "BONE STORM!",
+                    "type": "yell",
+                    "sound": 16946,
+                    "comment": "Lord Marrowgar - SAY_BONE_STORM"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_BERSERK)",
+            "class": "boss_lord_marrowgar",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_ENRAGE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 273,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 6,
+                    "id": 0,
+                    "text": "THE MASTER'S RAGE COURSES THROUGH ME!",
+                    "type": "yell",
+                    "sound": 16945,
+                    "comment": "Lord Marrowgar - SAY_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_lord_marrowgar",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 296,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 5,
+                    "id": 0,
+                    "text": "I see... Only darkness.",
+                    "type": "yell",
+                    "sound": 16944,
+                    "comment": "Lord Marrowgar - SAY_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_KILL)",
+            "class": "boss_lord_marrowgar",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 309,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 4,
+                    "id": 0,
+                    "text": "More bones for the offering!",
+                    "type": "yell",
+                    "sound": 16942,
+                    "comment": "Lord Marrowgar - SAY_KILL_1"
+                },
+                {
+                    "npcId": 36612,
+                    "group": 4,
+                    "id": 1,
+                    "text": "Languish in damnation!",
+                    "type": "yell",
+                    "sound": 16943,
+                    "comment": "Lord Marrowgar - SAY_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_ENTER_ZONE",
+            "receiver": null,
+            "raw": "Talk(SAY_ENTER_ZONE)",
+            "class": "boss_lord_marrowgar",
+            "method": "MoveInLineOfSight",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!_introDone && me->IsAlive() && who->IsPlayer() && me->GetExactDist2dSq(who) <= 10000.0f"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 316,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 0,
+                    "id": 0,
+                    "text": "This is the beginning AND the end, mortals. None may enter the master's sanctum!",
+                    "type": "yell",
+                    "sound": 16950,
+                    "comment": "Lord Marrowgar - SAY_ENTER_ZONE"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BONESPIKE",
+            "receiver": "marrowgarAI",
+            "raw": "marrowgarAI->Talk(SAY_BONESPIKE)",
+            "class": "spell_marrowgar_bone_spike_graveyard",
+            "method": "HandleSpikes",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* marrowgar = GetCaster()->ToCreature()",
+                "didHit"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 584,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 36612,
+                    "group": 3,
+                    "id": 0,
+                    "text": "Bound by bone!",
+                    "type": "yell",
+                    "sound": 16947,
+                    "comment": "Lord Marrowgar - SAY_BONESPIKE_1"
+                },
+                {
+                    "npcId": 36612,
+                    "group": 3,
+                    "id": 1,
+                    "text": "Stick around!",
+                    "type": "yell",
+                    "sound": 16948,
+                    "comment": "Lord Marrowgar - SAY_BONESPIKE_2"
+                },
+                {
+                    "npcId": 36612,
+                    "group": 3,
+                    "id": 2,
+                    "text": "The only escape is death!",
+                    "type": "yell",
+                    "sound": 16949,
+                    "comment": "Lord Marrowgar - SAY_BONESPIKE_3"
+                }
+            ],
+            "matchedBy": "group"
+        }
+    ],
+    "actions": [
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_BONED_ACHIEVEMENT",
+                "uint32(true)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_BONED_ACHIEVEMENT, uint32(true))",
+            "class": "boss_lord_marrowgar",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 138
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_LORD_MARROWGAR",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_LORD_MARROWGAR, IN_PROGRESS)",
+            "class": "boss_lord_marrowgar",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 146
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_LORD_MARROWGAR",
+                "FAIL"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_LORD_MARROWGAR, FAIL)",
+            "class": "boss_lord_marrowgar",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 303
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "-1337"
+            ],
+            "receiver": null,
+            "raw": "DoAction(-1337)",
+            "class": "npc_bone_spikeAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 425
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "-1337"
+            ],
+            "receiver": "u->ToCreature()",
+            "raw": "AI()->DoAction(-1337)",
+            "class": "npc_bone_spikeAI",
+            "method": "IsSummonedBy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* summonerUnit = summoner->ToUnit()",
+                "Vehicle* v = summonerUnit->GetVehicle()",
+                "Unit* u = v->GetBase()",
+                "u->GetEntry() == NPC_BONE_SPIKE && u->IsCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 440
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "-1337"
+            ],
+            "receiver": null,
+            "raw": "DoAction(-1337)",
+            "class": "npc_bone_spikeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "TempSummon* summ = me->ToTempSummon()",
+                "Unit* trapped = summ->GetSummonerUnit()",
+                "!trapped->IsOnVehicle(me) || !trapped->IsAlive() || !me->GetInstanceScript() || me->GetInstanceScript()->GetBossState(DATA_LORD_MARROWGAR) != IN_PROGRESS || trapped->HasSpiritOfRedemptionAura()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 468
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_BONED_ACHIEVEMENT",
+                "uint32(false)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_BONED_ACHIEVEMENT, uint32(false))",
+            "class": "npc_bone_spikeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "events.ExecuteEvent() == 1",
+                "InstanceScript* instance = me->GetInstanceScript()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 488
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CLEAR_SPIKE_IMMUNITIES"
+            ],
+            "receiver": "GetCaster()",
+            "raw": "GetAI()->DoAction(ACTION_CLEAR_SPIKE_IMMUNITIES)",
+            "class": "spell_marrowgar_bone_slice",
+            "method": "ClearSpikeImmunities",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 653
+        }
+    ],
+    "phaseTransitions": [],
+    "difficultyBranches": [
+        {
+            "kind": "raid_mode",
+            "values": {
+                "10N": "20000",
+                "25N": "30000",
+                "10H": "20000",
+                "25H": "30000"
+            },
+            "raw": "uint32 _boneStormDuration = RAID_MODE<uint32>(20000, 30000, 20000, 30000)",
+            "class": "boss_lord_marrowgar",
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 226
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_END_BONE_STORM",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "10N"
+                    ],
+                    "min": 20001,
+                    "max": 20001,
+                    "difficulty": [
+                        "10N"
+                    ]
+                },
+                {
+                    "conds": [
+                        "25N"
+                    ],
+                    "min": 30001,
+                    "max": 30001,
+                    "difficulty": [
+                        "25N"
+                    ]
+                },
+                {
+                    "conds": [
+                        "10H"
+                    ],
+                    "min": 20001,
+                    "max": 20001,
+                    "difficulty": [
+                        "10H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "25H"
+                    ],
+                    "min": 30001,
+                    "max": 30001,
+                    "difficulty": [
+                        "25H"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_END_BONE_STORM, Milliseconds(_boneStormDuration + 1))",
+            "class": "boss_lord_marrowgar",
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 230
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_BONE_SPIKE_GRAVEYARD",
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "min": 15000,
+            "max": 20000,
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "raw": "events.RescheduleEvent(EVENT_SPELL_BONE_SPIKE_GRAVEYARD, 15s, 20s)",
+            "class": "boss_lord_marrowgar",
+            "file": "boss_lord_marrowgar.cpp",
+            "line": 269
+        }
+    ],
+    "unparsed": []
+}

@@ -1,0 +1,4533 @@
+{
+    "raid": "toc",
+    "boss": "twin_valkyr",
+    "name": "Twin Val'kyr",
+    "npcId": 34497,
+    "npcIds": [
+        34497,
+        34496
+    ],
+    "order": 4,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/CrusadersColiseum/TrialOfTheCrusader",
+        "files": [
+            "boss_twin_valkyr.cpp"
+        ],
+        "sharedHeaders": [
+            "trial_of_the_crusader.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "boss_twin_valkyrAI",
+            "base": "ScriptedAI",
+            "scriptName": "boss_twin_valkyrAI",
+            "npcIds": [
+                34496,
+                34497
+            ],
+            "npcNames": [
+                "Eydis Darkbane",
+                "Fjola Lightbane"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 149
+        },
+        {
+            "name": "boss_eydis",
+            "base": "CreatureScript",
+            "scriptName": "boss_eydis",
+            "npcIds": [
+                34496
+            ],
+            "npcNames": [
+                "Eydis Darkbane"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 539
+        },
+        {
+            "name": "boss_eydisAI",
+            "base": "boss_twin_valkyrAI",
+            "scriptName": "boss_eydis",
+            "npcIds": [
+                34496
+            ],
+            "npcNames": [
+                "Eydis Darkbane"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 549
+        },
+        {
+            "name": "boss_fjola",
+            "base": "CreatureScript",
+            "scriptName": "boss_fjola",
+            "npcIds": [
+                34497
+            ],
+            "npcNames": [
+                "Fjola Lightbane"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 564
+        },
+        {
+            "name": "boss_fjolaAI",
+            "base": "boss_twin_valkyrAI",
+            "scriptName": "boss_fjola",
+            "npcIds": [
+                34497
+            ],
+            "npcNames": [
+                "Fjola Lightbane"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 574
+        },
+        {
+            "name": "npc_concentrated_ball",
+            "base": "ScriptedAI",
+            "scriptName": "npc_concentrated_ball",
+            "npcIds": [
+                34628,
+                34630
+            ],
+            "npcNames": [
+                "Concentrated Darkness",
+                "Concentrated Light"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 595
+        },
+        {
+            "name": "spell_valkyr_essence_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_valkyr_essence_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 646
+        },
+        {
+            "name": "spell_valkyr_touch_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_valkyr_touch_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 741
+        },
+        {
+            "name": "spell_valkyr_ball_passive",
+            "base": "SpellScript",
+            "scriptName": "spell_valkyr_ball_passive",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 792
+        },
+        {
+            "name": "spell_valkyr_bullet_controller",
+            "base": "AuraScript",
+            "scriptName": "spell_valkyr_bullet_controller",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 818
+        },
+        {
+            "name": "spell_valkyr_bullet_summon_trigger",
+            "base": "SpellScript",
+            "scriptName": "spell_valkyr_bullet_summon_trigger",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 851
+        },
+        {
+            "name": "spell_valkyr_clear_auras",
+            "base": "SpellScript",
+            "scriptName": "spell_valkyr_clear_auras",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 876
+        },
+        {
+            "name": "spell_valkyr_uber_spell_controller",
+            "base": "AuraScript",
+            "scriptName": "spell_valkyr_uber_spell_controller",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 895
+        },
+        {
+            "name": "spell_valkyr_special_2_dummy_cooldown",
+            "base": "SpellScript",
+            "scriptName": "spell_valkyr_special_2_dummy_cooldown",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_twin_valkyr.cpp",
+            "line": 912
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_LIGHT_ESSENCE": {
+                "value": 65686,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 65686,
+                    "name": "Light Essence",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        65811
+                    ],
+                    "variants": {
+                        "10N": 65686,
+                        "25N": 67222,
+                        "10H": 67223,
+                        "25H": 67224
+                    }
+                }
+            },
+            "SPELL_LIGHT_ESSENCE_2": {
+                "value": 65811,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 68,
+                "spell": {
+                    "id": 65811,
+                    "name": "Light Essence Effect 2",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65811,
+                        "25N": 67511,
+                        "10H": 67512,
+                        "25H": 67513
+                    }
+                }
+            },
+            "SPELL_DARK_ESSENCE": {
+                "value": 65684,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 69,
+                "spell": {
+                    "id": 65684,
+                    "name": "Dark Essence",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        65827
+                    ],
+                    "variants": {
+                        "10N": 65684,
+                        "25N": 67176,
+                        "10H": 67177,
+                        "25H": 67178
+                    }
+                }
+            },
+            "SPELL_DARK_ESSENCE_2": {
+                "value": 65827,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 70,
+                "spell": {
+                    "id": 65827,
+                    "name": "Dark Essence Effect 2",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65827,
+                        "25N": 67179,
+                        "10H": 67180,
+                        "25H": 67181
+                    }
+                }
+            },
+            "SPELL_UNLEASHED_DARK": {
+                "value": 65808,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 72,
+                "spell": {
+                    "id": 65808,
+                    "name": "Unleashed Dark",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        3617
+                    ],
+                    "variants": {
+                        "10N": 65808,
+                        "25N": 67172,
+                        "10H": 67173,
+                        "25H": 67174
+                    }
+                }
+            },
+            "SPELL_UNLEASHED_LIGHT": {
+                "value": 65795,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 73,
+                "spell": {
+                    "id": 65795,
+                    "name": "Unleashed Light",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        3617
+                    ],
+                    "variants": {
+                        "10N": 65795,
+                        "25N": 67238,
+                        "10H": 67239,
+                        "25H": 67240
+                    }
+                }
+            },
+            "SPELL_POWERING_UP": {
+                "value": 67590,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 74,
+                "spell": {
+                    "id": 67590,
+                    "name": "Powering Up",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 67590,
+                        "25N": 67602,
+                        "10H": 67603,
+                        "25H": 67604
+                    }
+                }
+            },
+            "SPELL_EMPOWERED_DARK": {
+                "value": 65724,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 75,
+                "spell": {
+                    "id": 65724,
+                    "name": "Empowered Darkness",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65724,
+                        "25N": 67213,
+                        "10H": 67214,
+                        "25H": 67215
+                    }
+                }
+            },
+            "SPELL_EMPOWERED_LIGHT": {
+                "value": 65748,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 76,
+                "spell": {
+                    "id": 65748,
+                    "name": "Empowered Light",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65748,
+                        "25N": 67216,
+                        "10H": 67217,
+                        "25H": 67218
+                    }
+                }
+            },
+            "SPELL_SURGE_OF_SPEED": {
+                "value": 65828,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 77,
+                "spell": {
+                    "id": 65828,
+                    "name": "Surge of Speed",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65828,
+                        "25N": 67241,
+                        "10H": 67242,
+                        "25H": 67243
+                    }
+                }
+            },
+            "SPELL_LIGHT_TWIN_SPIKE": {
+                "value": 66075,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 79,
+                "spell": {
+                    "id": 66075,
+                    "name": "Twin Spike",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66075,
+                        "25N": 67312,
+                        "10H": 67313,
+                        "25H": 67314
+                    }
+                }
+            },
+            "SPELL_LIGHT_SURGE": {
+                "value": 65766,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 80,
+                "spell": {
+                    "id": 65766,
+                    "name": "Surge of Light",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        65767
+                    ],
+                    "variants": {
+                        "10N": 65766,
+                        "25N": 67270,
+                        "10H": 67271,
+                        "25H": 67272
+                    }
+                }
+            },
+            "SPELL_LIGHT_SHIELD": {
+                "value": 65858,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 81,
+                "spell": {
+                    "id": 65858,
+                    "name": "Shield of Lights",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 16000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65858,
+                        "25N": 67259,
+                        "10H": 67260,
+                        "25H": 67261
+                    }
+                }
+            },
+            "SPELL_LIGHT_TWIN_PACT": {
+                "value": 65876,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 82,
+                "spell": {
+                    "id": 65876,
+                    "name": "Twin's Pact",
+                    "client": true,
+                    "castTime": 15000,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65876,
+                        "25N": 67306,
+                        "10H": 67307,
+                        "25H": 67308
+                    }
+                }
+            },
+            "SPELL_LIGHT_VORTEX": {
+                "value": 66046,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 83,
+                "spell": {
+                    "id": 66046,
+                    "name": "Light Vortex",
+                    "client": true,
+                    "castTime": 8000,
+                    "duration": 5000,
+                    "cooldown": 0,
+                    "triggers": [
+                        66048
+                    ],
+                    "variants": {
+                        "10N": 66046,
+                        "25N": 67206,
+                        "10H": 67207,
+                        "25H": 67208
+                    }
+                }
+            },
+            "SPELL_LIGHT_TOUCH": {
+                "value": 67297,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 84,
+                "spell": {
+                    "id": 67297,
+                    "name": "Touch of Light",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65950,
+                        "25N": 67296,
+                        "10H": 67297,
+                        "25H": 67298
+                    }
+                }
+            },
+            "SPELL_DARK_TWIN_SPIKE": {
+                "value": 66069,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 86,
+                "spell": {
+                    "id": 66069,
+                    "name": "Twin Spike",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66069,
+                        "25N": 67309,
+                        "10H": 67310,
+                        "25H": 67311
+                    }
+                }
+            },
+            "SPELL_DARK_SURGE": {
+                "value": 65768,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 87,
+                "spell": {
+                    "id": 65768,
+                    "name": "Surge of Darkness",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        65769
+                    ],
+                    "variants": {
+                        "10N": 65768,
+                        "25N": 67262,
+                        "10H": 67263,
+                        "25H": 67264
+                    }
+                }
+            },
+            "SPELL_DARK_SHIELD": {
+                "value": 65874,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 88,
+                "spell": {
+                    "id": 65874,
+                    "name": "Shield of Darkness",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 16000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65874,
+                        "25N": 67256,
+                        "10H": 67257,
+                        "25H": 67258
+                    }
+                }
+            },
+            "SPELL_DARK_TWIN_PACT": {
+                "value": 65875,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 89,
+                "spell": {
+                    "id": 65875,
+                    "name": "Twin's Pact",
+                    "client": true,
+                    "castTime": 15000,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 65875,
+                        "25N": 67303,
+                        "10H": 67304,
+                        "25H": 67305
+                    }
+                }
+            },
+            "SPELL_DARK_VORTEX": {
+                "value": 66058,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 90,
+                "spell": {
+                    "id": 66058,
+                    "name": "Dark Vortex",
+                    "client": true,
+                    "castTime": 8000,
+                    "duration": 5000,
+                    "cooldown": 0,
+                    "triggers": [
+                        66059
+                    ],
+                    "variants": {
+                        "10N": 66058,
+                        "25N": 67182,
+                        "10H": 67183,
+                        "25H": 67184
+                    }
+                }
+            },
+            "SPELL_DARK_TOUCH": {
+                "value": 67282,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 91,
+                "spell": {
+                    "id": 67282,
+                    "name": "Touch of Darkness",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66001,
+                        "25N": 67281,
+                        "10H": 67282,
+                        "25H": 67283
+                    }
+                }
+            },
+            "SPELL_TWIN_POWER_LIGHT": {
+                "value": 65916,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 93,
+                "spell": {
+                    "id": 65916,
+                    "name": "Power of the Twins",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "triggers": [
+                        65949
+                    ],
+                    "variants": {
+                        "10N": 65916,
+                        "25N": 67248,
+                        "10H": 67249,
+                        "25H": 67250
+                    }
+                }
+            },
+            "SPELL_TWIN_POWER_DARK": {
+                "value": 65879,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 94,
+                "spell": {
+                    "id": 65879,
+                    "name": "Power of the Twins",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0,
+                    "triggers": [
+                        65949
+                    ],
+                    "variants": {
+                        "10N": 65879,
+                        "25N": 67244,
+                        "10H": 67245,
+                        "25H": 67246
+                    }
+                }
+            },
+            "SPELL_BERSERK": {
+                "value": 64238,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 95,
+                "spell": {
+                    "id": 64238,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BERSERK_TWIN": {
+                "value": 68378,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 96,
+                "spell": {
+                    "id": 68378,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_TWIN_EMPATHY_DARK": {
+                "value": 66132,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 98,
+                "spell": {
+                    "id": 66132,
+                    "name": "Twin Empathy",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_TWIN_EMPATHY_LIGHT": {
+                "value": 66133,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 99,
+                "spell": {
+                    "id": 66133,
+                    "name": "Twin Empathy",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CLEAR_VALKYR_ESSENCE": {
+                "value": 67547,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 101,
+                "spell": {
+                    "id": 67547,
+                    "name": "Clear Val'kyr Essence",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CLEAR_VALKYR_TOUCH": {
+                "value": 68084,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 102,
+                "spell": {
+                    "id": 68084,
+                    "name": "Clear Val'kyr Touch of Light/Dark",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_INSTAKILL_DARK_VALKYR": {
+                "value": 68400,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 104,
+                "spell": {
+                    "id": 68400,
+                    "name": "Instakill Dark Val'kyr",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_INSTAKILL_LIGHT_VALKYR": {
+                "value": 68401,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 105,
+                "spell": {
+                    "id": 68401,
+                    "name": "Instakill Light Val'kyr",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_HITTIN_YA": {
+                "value": 66073,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 107,
+                "spell": {
+                    "id": 66073,
+                    "name": "Val'kyr Twins Hittin' Ya",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        66072
+                    ]
+                }
+            },
+            "SPELL_UBER_SPELL_CONTROLLER": {
+                "value": 66829,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 108,
+                "spell": {
+                    "id": 66829,
+                    "name": "Uber Spell Controller",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66829,
+                        "25N": 67315,
+                        "10H": 67316,
+                        "25H": 67317
+                    }
+                }
+            },
+            "SPELL_AURA_STATE_VULNERABLE": {
+                "value": 68402,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 109,
+                "spell": {
+                    "id": 68402,
+                    "name": "Aura State Vulnerable",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_AURA_STATE_RAID_ENCOUNTER": {
+                "value": 68403,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 110,
+                "spell": {
+                    "id": 68403,
+                    "name": "Aura State Raid Encounter",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SPECIAL_2_DUMMY_COOLDOWN": {
+                "value": 66061,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 111,
+                "spell": {
+                    "id": 66061,
+                    "name": "Creature Special 2 Dummy Cooldown",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 15000
+                }
+            },
+            "SPELL_BULLET_CONTROLLER_PERIODIC": {
+                "value": 66149,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 113,
+                "spell": {
+                    "id": 66149,
+                    "name": "Bullet Controller Periodic",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 66149,
+                        "25N": 68396,
+                        "10H": 66149,
+                        "25H": 68396
+                    }
+                }
+            },
+            "SPELL_BULLET_CONTROLLER_SUMMON_LIGHT": {
+                "value": 66152,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 114,
+                "spell": {
+                    "id": 66152,
+                    "name": "Bullet Controller Summon Periodic Trigger Light",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        66150
+                    ]
+                }
+            },
+            "SPELL_BULLET_CONTROLLER_SUMMON_DARK": {
+                "value": 66153,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 115,
+                "spell": {
+                    "id": 66153,
+                    "name": "Bullet Controller Summon Periodic Trigger Dark",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        66151
+                    ]
+                }
+            },
+            "SPELL_BULLET_SUMMON_TRIGGER": {
+                "value": 66077,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 116,
+                "spell": {
+                    "id": 66077,
+                    "name": "Bullet Summon Trigger",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        66140,
+                        66141
+                    ],
+                    "variants": {
+                        "10N": 66077,
+                        "25N": 67152,
+                        "10H": 67153,
+                        "25H": 67154
+                    }
+                }
+            },
+            "SPELL_LIGHT_BALL_PASSIVE": {
+                "value": 65794,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 117,
+                "spell": {
+                    "id": 65794,
+                    "name": "Light Ball Passive",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        66312
+                    ]
+                }
+            },
+            "SPELL_DARK_BALL_PASSIVE": {
+                "value": 65796,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 118,
+                "spell": {
+                    "id": 65796,
+                    "name": "Dark Ball Passive",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        66314
+                    ]
+                }
+            },
+            "SPELL_LIGHT_BALL_PASSIVE_TRIGGER": {
+                "value": 66312,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 119,
+                "spell": {
+                    "id": 66312,
+                    "name": "Light Ball Passive",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DARK_BALL_PASSIVE_TRIGGER": {
+                "value": 66314,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 120,
+                "spell": {
+                    "id": 66314,
+                    "name": "Dark Ball Passive",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_BERSERK": {
+                "value": 1,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 132
+            },
+            "EVENT_BULLET_BURST": {
+                "value": 2,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 133
+            },
+            "EVENT_SPELL_SPIKE": {
+                "value": 3,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 134
+            },
+            "EVENT_SPELL_TOUCH": {
+                "value": 4,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 135
+            },
+            "EVENT_SPECIAL": {
+                "value": 5,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 136
+            },
+            "EVENT_REMOVE_DUAL_WIELD": {
+                "value": 6,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 137
+            }
+        },
+        "texts": {
+            "SAY_AGGRO": {
+                "value": 0,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 33
+            },
+            "SAY_NIGHT": {
+                "value": 2,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 34
+            },
+            "SAY_LIGHT": {
+                "value": 1,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 35
+            },
+            "EMOTE_VORTEX": {
+                "value": 3,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 36
+            },
+            "EMOTE_TWINK_PACT": {
+                "value": 4,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 37
+            },
+            "SAY_TWINK_PACT": {
+                "value": 5,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 38
+            },
+            "SAY_KILL_PLAYER": {
+                "value": 6,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 39
+            },
+            "SAY_BERSERK": {
+                "value": 7,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 40
+            },
+            "SAY_DEATH": {
+                "value": 8,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 41
+            },
+            "EMOTE_BERSERK": {
+                "value": 10,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 42
+            },
+            "EMOTE_TOUCH": {
+                "value": 11,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 43
+            }
+        },
+        "actions": {
+            "ACTION_TWIN_POWER": {
+                "value": 1,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 143
+            },
+            "ACTION_SPECIAL": {
+                "value": 2,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 145
+            }
+        },
+        "phases": [],
+        "npcs": {
+            "NPC_DARK_ESSENCE": {
+                "value": 34567,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 58
+            },
+            "NPC_LIGHT_ESSENCE": {
+                "value": 34568,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 59
+            },
+            "NPC_BULLET_STALKER_DARK": {
+                "value": 34704,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 60
+            },
+            "NPC_BULLET_STALKER_LIGHT": {
+                "value": 34720,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 61
+            },
+            "NPC_BULLET_CONTROLLER": {
+                "value": 34743,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 62
+            }
+        },
+        "other": {
+            "EQUIP_MAIN_1": {
+                "value": 49303,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 48
+            },
+            "EQUIP_OFFHAND_1": {
+                "value": 47146,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 49
+            },
+            "EQUIP_RANGED_1": {
+                "value": 47267,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 50
+            },
+            "EQUIP_MAIN_2": {
+                "value": 45990,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 51
+            },
+            "EQUIP_OFFHAND_2": {
+                "value": 47470,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 52
+            },
+            "EQUIP_RANGED_2": {
+                "value": 47267,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 53
+            },
+            "BULLET_CONTROLLER_ORB_CAP": {
+                "value": 16,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 126
+            },
+            "POINT_BULLET_STALKER": {
+                "value": 1,
+                "file": "boss_twin_valkyr.cpp",
+                "line": 127
+            }
+        }
+    },
+    "events": [
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK",
+                    "spellId": 64238,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 331
+                },
+                {
+                    "spell": "SPELL_BERSERK_TWIN",
+                    "spellId": 68378,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 332
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_BERSERK",
+                    "say": "You are finished!",
+                    "type": "yell",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 327
+                },
+                {
+                    "text": "EMOTE_BERSERK",
+                    "say": "The sisters go into a Berserker Rage!",
+                    "type": "boss_emote",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 333
+                },
+                {
+                    "text": "SAY_BERSERK",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 334
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "IsHeroic()"
+                            ],
+                            "min": 360000,
+                            "max": 360000,
+                            "difficulty": [
+                                "10H",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!IsHeroic()"
+                            ],
+                            "min": 480000,
+                            "max": 480000,
+                            "difficulty": [
+                                "10N",
+                                "25N"
+                            ]
+                        }
+                    ],
+                    "conditions": [
+                        "me->GetEntry() == NPC_LIGHTBANE"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 167,
+                    "schedule": 0,
+                    "from": {
+                        "type": "method",
+                        "method": "boss_twin_valkyrAI"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BULLET_BURST",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BULLET_SUMMON_TRIGGER",
+                    "spellId": 66077,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 344
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 24000,
+                    "max": 24000,
+                    "conditions": [
+                        "me->GetEntry() == NPC_LIGHTBANE"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 168,
+                    "schedule": 1,
+                    "from": {
+                        "type": "method",
+                        "method": "boss_twin_valkyrAI"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 45000,
+                    "max": 100000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 348,
+                    "schedule": 7
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_SPIKE",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_LIGHT_TWIN_SPIKE",
+                    "spellId": 66075,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 352
+                },
+                {
+                    "spell": "SPELL_DARK_TWIN_SPIKE",
+                    "spellId": 66069,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 352
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 11000,
+                    "max": 16000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 170,
+                    "schedule": 2,
+                    "from": {
+                        "type": "method",
+                        "method": "boss_twin_valkyrAI"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": 21000,
+                    "max": 21000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 353,
+                    "schedule": 8
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPELL_TOUCH",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 16000,
+                    "max": 16000,
+                    "conditions": [
+                        "IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 172,
+                    "schedule": 3,
+                    "from": {
+                        "type": "method",
+                        "method": "boss_twin_valkyrAI"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "repeat",
+                    "min": null,
+                    "max": null,
+                    "unresolved": "runtime value: cooldown",
+                    "conditions": [
+                        "uint32 cooldown = me->GetSpellHistory()->GetRemainingCooldown(touchId)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 361,
+                    "schedule": 9
+                },
+                {
+                    "kind": "repeat",
+                    "min": 45000,
+                    "max": 45000,
+                    "conditions": [
+                        "!(uint32 cooldown = me->GetSpellHistory()->GetRemainingCooldown(touchId))",
+                        "pList.getSize()",
+                        "Player* target = ObjectAccessor::GetPlayer(*me, tList[urand(0, tList.size() - 1)])"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 418,
+                    "schedule": 10
+                },
+                {
+                    "kind": "repeat",
+                    "min": 10000,
+                    "max": 10000,
+                    "conditions": [
+                        "!(uint32 cooldown = me->GetSpellHistory()->GetRemainingCooldown(touchId))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 422,
+                    "schedule": 11
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_REMOVE_DUAL_WIELD",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 201,
+                    "schedule": 4,
+                    "from": {
+                        "type": "case",
+                        "method": "DoAction",
+                        "label": "ACTION_TWIN_POWER"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SPECIAL",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_LIGHT_VORTEX",
+                    "spellId": 66046,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 435
+                },
+                {
+                    "spell": "SPELL_SPECIAL_2_DUMMY_COOLDOWN",
+                    "spellId": 66061,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 440
+                },
+                {
+                    "spell": "SPELL_SPECIAL_2_DUMMY_COOLDOWN",
+                    "spellId": 66061,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 447
+                },
+                {
+                    "spell": "SPELL_DARK_VORTEX",
+                    "spellId": 66058,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 448
+                },
+                {
+                    "spell": "SPELL_LIGHT_SHIELD",
+                    "spellId": 65858,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 462
+                },
+                {
+                    "spell": "SPELL_LIGHT_TWIN_PACT",
+                    "spellId": 65876,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 463
+                },
+                {
+                    "spell": "SPELL_DARK_SHIELD",
+                    "spellId": 65874,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 471
+                },
+                {
+                    "spell": "SPELL_DARK_TWIN_PACT",
+                    "spellId": 65875,
+                    "conditions": [
+                        "Creature* twin = GetSister()"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 472
+                },
+                {
+                    "spell": "SPELL_CLEAR_VALKYR_ESSENCE",
+                    "spellId": 67547,
+                    "conditions": [
+                        "me->GetEntry() == NPC_LIGHTBANE"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "via": "DoAction()",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 194
+                },
+                {
+                    "spell": "SPELL_CLEAR_VALKYR_TOUCH",
+                    "spellId": 68084,
+                    "conditions": [
+                        "me->GetEntry() == NPC_LIGHTBANE"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "via": "DoAction()",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 195
+                },
+                {
+                    "spell": "SPELL_TWIN_POWER_LIGHT",
+                    "spellId": 65916,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "via": "DoAction()",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 200
+                },
+                {
+                    "spell": "SPELL_TWIN_POWER_DARK",
+                    "spellId": 65879,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "via": "DoAction()",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 200
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_VORTEX",
+                    "say": "%s begins to cast |cFF9932CDDark Vortex!|r Switch to |cFF9932CDDark|r Essence!",
+                    "type": "boss_emote",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 436
+                },
+                {
+                    "text": "SAY_LIGHT",
+                    "say": "Let the light consume you!",
+                    "type": "yell",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 437
+                },
+                {
+                    "text": "SAY_LIGHT",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 441
+                },
+                {
+                    "text": "EMOTE_VORTEX",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 449
+                },
+                {
+                    "text": "SAY_NIGHT",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 450
+                },
+                {
+                    "text": "SAY_NIGHT",
+                    "say": "Let the dark consume you!",
+                    "type": "yell",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 451
+                },
+                {
+                    "text": "EMOTE_TWINK_PACT",
+                    "say": "%s begins to cast  |cFFFF0000Twin's Pact!|r",
+                    "type": "boss_emote",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 455
+                },
+                {
+                    "text": "SAY_TWINK_PACT",
+                    "say": "CHAOS!",
+                    "type": "yell",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 456
+                },
+                {
+                    "text": "SAY_TWINK_PACT",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 459
+                },
+                {
+                    "text": "EMOTE_TWINK_PACT",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 468
+                },
+                {
+                    "text": "SAY_TWINK_PACT",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 469
+                },
+                {
+                    "text": "SAY_TWINK_PACT",
+                    "say": "CHAOS!",
+                    "type": "yell",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 470
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 0,
+                    "max": 0,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 204,
+                    "schedule": 5,
+                    "from": {
+                        "type": "case",
+                        "method": "DoAction",
+                        "label": "ACTION_SPECIAL"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "task@224",
+            "class": "boss_twin_valkyrAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_HITTIN_YA",
+                    "spellId": 66073,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 226
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "task",
+                    "min": 0,
+                    "max": 0,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 224,
+                    "schedule": 6,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "task@603",
+            "class": "npc_concentrated_ball",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "task",
+                    "min": 2900,
+                    "max": 3600,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 603,
+                    "schedule": 12,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "task@626",
+            "class": "npc_concentrated_ball",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "task",
+                    "min": 0,
+                    "max": 1300,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 626,
+                    "schedule": 13,
+                    "from": {
+                        "type": "method",
+                        "method": "MovementInform"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "reschedule",
+            "event": "EVENT_BERSERK",
+            "min": null,
+            "max": null,
+            "raw": "events.RescheduleEvent(EVENT_BERSERK, IsHeroic() ? 6min : 8min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "IsHeroic() ? 6min : 8min",
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 360000,
+                    "max": 360000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 480000,
+                    "max": 480000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "class": "boss_twin_valkyrAI",
+            "method": "boss_twin_valkyrAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 167,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_BULLET_BURST",
+            "min": 24000,
+            "max": 24000,
+            "raw": "events.RescheduleEvent(EVENT_BULLET_BURST, 24s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "24s",
+            "class": "boss_twin_valkyrAI",
+            "method": "boss_twin_valkyrAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 168,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_SPIKE",
+            "min": 11000,
+            "max": 16000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_SPIKE, 11s, 16s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "11s, 16s",
+            "class": "boss_twin_valkyrAI",
+            "method": "boss_twin_valkyrAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 170,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_TOUCH",
+            "min": 16000,
+            "max": 16000,
+            "raw": "events.RescheduleEvent(EVENT_SPELL_TOUCH, 16s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "16s",
+            "class": "boss_twin_valkyrAI",
+            "method": "boss_twin_valkyrAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 172,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_REMOVE_DUAL_WIELD",
+            "min": 15000,
+            "max": 15000,
+            "raw": "events.RescheduleEvent(EVENT_REMOVE_DUAL_WIELD, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_TWIN_POWER"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 201,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SPECIAL",
+            "min": 0,
+            "max": 0,
+            "raw": "events.ScheduleEvent(EVENT_SPECIAL, 0ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "0ms",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_SPECIAL"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 204,
+            "retry": false
+        },
+        {
+            "kind": "task",
+            "event": "task@224",
+            "min": 0,
+            "max": 0,
+            "raw": "scheduler.Schedule(0ms, [this](TaskContext /*context*/)",
+            "receiver": "scheduler",
+            "group": null,
+            "phase": null,
+            "time": "0ms",
+            "class": "boss_twin_valkyrAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 224,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_BULLET_BURST",
+            "min": 45000,
+            "max": 100000,
+            "raw": "events.Repeat(45s, 100s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "45s, 100s",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BULLET_BURST"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 348,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_SPIKE",
+            "min": 21000,
+            "max": 21000,
+            "raw": "events.Repeat(21s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "21s",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SPIKE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 353,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_TOUCH",
+            "min": null,
+            "max": null,
+            "raw": "events.Repeat(Milliseconds(cooldown))",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "Milliseconds(cooldown)",
+            "unresolved": "runtime value: cooldown",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_TOUCH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "uint32 cooldown = me->GetSpellHistory()->GetRemainingCooldown(touchId)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 361,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_TOUCH",
+            "min": 45000,
+            "max": 45000,
+            "raw": "events.Repeat(45s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "45s",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_TOUCH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(uint32 cooldown = me->GetSpellHistory()->GetRemainingCooldown(touchId))",
+                "pList.getSize()",
+                "Player* target = ObjectAccessor::GetPlayer(*me, tList[urand(0, tList.size() - 1)])"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 418,
+            "retry": false
+        },
+        {
+            "kind": "repeat",
+            "event": "EVENT_SPELL_TOUCH",
+            "min": 10000,
+            "max": 10000,
+            "raw": "events.Repeat(10s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_TOUCH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(uint32 cooldown = me->GetSpellHistory()->GetRemainingCooldown(touchId))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 422,
+            "retry": false
+        },
+        {
+            "kind": "task",
+            "event": "task@603",
+            "min": 2900,
+            "max": 3600,
+            "raw": "scheduler.Schedule(2900ms, 3600ms, [this](TaskContext /*context*/)",
+            "receiver": "scheduler",
+            "group": null,
+            "phase": null,
+            "time": "2900ms, 3600ms",
+            "class": "npc_concentrated_ball",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 603,
+            "retry": false
+        },
+        {
+            "kind": "task",
+            "event": "task@626",
+            "min": 0,
+            "max": 1300,
+            "raw": "scheduler.Schedule(0ms, 1300ms, [this](TaskContext /*context*/)",
+            "receiver": "scheduler",
+            "group": null,
+            "phase": null,
+            "time": "0ms, 1300ms",
+            "class": "npc_concentrated_ball",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 626,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_BULLET_CONTROLLER_PERIODIC",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "controller->RemoveAurasDueToSpell(sSpellMgr->GetSpellIdForDifficulty(SPELL_BULLET_CONTROLLER_PERIODIC, controller))",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_DESPAWN_SUMMONS"
+            ],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE",
+                "Creature* controller = me->FindNearestCreature(NPC_BULLET_CONTROLLER, 200.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 193,
+            "spellId": 66149
+        },
+        {
+            "spell": "SPELL_CLEAR_VALKYR_ESSENCE",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_CLEAR_VALKYR_ESSENCE, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_DESPAWN_SUMMONS"
+            ],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 194,
+            "spellId": 67547
+        },
+        {
+            "spell": "SPELL_CLEAR_VALKYR_TOUCH",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(SPELL_CLEAR_VALKYR_TOUCH, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_DESPAWN_SUMMONS"
+            ],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 195,
+            "spellId": 68084
+        },
+        {
+            "spell": "SPELL_TWIN_POWER_LIGHT",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(me->GetEntry() == NPC_LIGHTBANE ? SPELL_TWIN_POWER_LIGHT : SPELL_TWIN_POWER_DARK, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_TWIN_POWER"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 200,
+            "spellId": 65916
+        },
+        {
+            "spell": "SPELL_TWIN_POWER_DARK",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(me->GetEntry() == NPC_LIGHTBANE ? SPELL_TWIN_POWER_LIGHT : SPELL_TWIN_POWER_DARK, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_TWIN_POWER"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 200,
+            "spellId": 65879
+        },
+        {
+            "spell": "SPELL_TWIN_EMPATHY_DARK",
+            "role": "cast",
+            "call": "AddAura",
+            "raw": "caster->AddAura(caster->GetEntry() == NPC_LIGHTBANE ? SPELL_TWIN_EMPATHY_DARK : SPELL_TWIN_EMPATHY_LIGHT, sister)",
+            "class": "boss_twin_valkyrAI",
+            "method": "ApplyTwinEmpathy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 218,
+            "spellId": 66132
+        },
+        {
+            "spell": "SPELL_TWIN_EMPATHY_LIGHT",
+            "role": "cast",
+            "call": "AddAura",
+            "raw": "caster->AddAura(caster->GetEntry() == NPC_LIGHTBANE ? SPELL_TWIN_EMPATHY_DARK : SPELL_TWIN_EMPATHY_LIGHT, sister)",
+            "class": "boss_twin_valkyrAI",
+            "method": "ApplyTwinEmpathy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 218,
+            "spellId": 66133
+        },
+        {
+            "spell": "SPELL_HITTIN_YA",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_HITTIN_YA)",
+            "class": "boss_twin_valkyrAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": "task@224",
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 226,
+            "spellId": 66073
+        },
+        {
+            "spell": "SPELL_AURA_STATE_RAID_ENCOUNTER",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(me->GetEntry() == NPC_LIGHTBANE ? SPELL_AURA_STATE_RAID_ENCOUNTER : SPELL_AURA_STATE_VULNERABLE)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 260,
+            "spellId": 68403
+        },
+        {
+            "spell": "SPELL_AURA_STATE_VULNERABLE",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(me->GetEntry() == NPC_LIGHTBANE ? SPELL_AURA_STATE_RAID_ENCOUNTER : SPELL_AURA_STATE_VULNERABLE)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 260,
+            "spellId": 68402
+        },
+        {
+            "spell": "SPELL_LIGHT_SURGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, me->GetEntry() == NPC_LIGHTBANE ? SPELL_LIGHT_SURGE : SPELL_DARK_SURGE, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 261,
+            "spellId": 65766
+        },
+        {
+            "spell": "SPELL_DARK_SURGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, me->GetEntry() == NPC_LIGHTBANE ? SPELL_LIGHT_SURGE : SPELL_DARK_SURGE, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 261,
+            "spellId": 65768
+        },
+        {
+            "spell": "SPELL_UBER_SPELL_CONTROLLER",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_UBER_SPELL_CONTROLLER)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 265,
+            "spellId": 66829
+        },
+        {
+            "spell": "SPELL_BULLET_CONTROLLER_PERIODIC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "controller->CastSpell(controller, SPELL_BULLET_CONTROLLER_PERIODIC, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE",
+                "Creature* controller = me->FindNearestCreature(NPC_BULLET_CONTROLLER, 200.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 270,
+            "spellId": 66149
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "twin->CastSpell(twin, SPELL_BERSERK, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 331,
+            "spellId": 64238
+        },
+        {
+            "spell": "SPELL_BERSERK_TWIN",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "twin->CastSpell(me, SPELL_BERSERK_TWIN, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 332,
+            "spellId": 68378
+        },
+        {
+            "spell": "SPELL_BULLET_SUMMON_TRIGGER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BULLET_SUMMON_TRIGGER, CastSpellExtraArgs(TRIGGERED_FULL_MASK) .AddSpellMod(SPELLVALUE_BASE_POINT0, lightCount) .AddSpellMod(SPELLVALUE_BASE_POINT1, darkCount))",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BULLET_BURST"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 344,
+            "spellId": 66077
+        },
+        {
+            "spell": "SPELL_LIGHT_TWIN_SPIKE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), me->GetEntry() == NPC_LIGHTBANE ? SPELL_LIGHT_TWIN_SPIKE : SPELL_DARK_TWIN_SPIKE, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SPIKE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 352,
+            "spellId": 66075
+        },
+        {
+            "spell": "SPELL_DARK_TWIN_SPIKE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), me->GetEntry() == NPC_LIGHTBANE ? SPELL_LIGHT_TWIN_SPIKE : SPELL_DARK_TWIN_SPIKE, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_SPIKE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 352,
+            "spellId": 66069
+        },
+        {
+            "spell": "SPELL_LIGHT_TOUCH",
+            "role": "ref",
+            "call": null,
+            "raw": "uint32 const touchId = me->GetEntry() == NPC_LIGHTBANE ? SPELL_LIGHT_TOUCH : SPELL_DARK_TOUCH",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_TOUCH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 357,
+            "spellId": 67297
+        },
+        {
+            "spell": "SPELL_DARK_TOUCH",
+            "role": "ref",
+            "call": null,
+            "raw": "uint32 const touchId = me->GetEntry() == NPC_LIGHTBANE ? SPELL_LIGHT_TOUCH : SPELL_DARK_TOUCH",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPELL_TOUCH"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 357,
+            "spellId": 67282
+        },
+        {
+            "spell": "SPELL_LIGHT_VORTEX",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell((Unit*)nullptr, SPELL_LIGHT_VORTEX, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "0"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 435,
+            "spellId": 66046
+        },
+        {
+            "spell": "SPELL_SPECIAL_2_DUMMY_COOLDOWN",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "twin->CastSpell(twin, SPELL_SPECIAL_2_DUMMY_COOLDOWN, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "0"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 440,
+            "spellId": 66061
+        },
+        {
+            "spell": "SPELL_SPECIAL_2_DUMMY_COOLDOWN",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_SPECIAL_2_DUMMY_COOLDOWN)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 447,
+            "spellId": 66061
+        },
+        {
+            "spell": "SPELL_DARK_VORTEX",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "twin->CastSpell((Unit*)nullptr, SPELL_DARK_VORTEX, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 448,
+            "spellId": 66058
+        },
+        {
+            "spell": "SPELL_LIGHT_SHIELD",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_LIGHT_SHIELD, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 462,
+            "spellId": 65858
+        },
+        {
+            "spell": "SPELL_LIGHT_TWIN_PACT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_LIGHT_TWIN_PACT, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 463,
+            "spellId": 65876
+        },
+        {
+            "spell": "SPELL_DARK_SHIELD",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "twin->CastSpell(twin, SPELL_DARK_SHIELD, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 471,
+            "spellId": 65874
+        },
+        {
+            "spell": "SPELL_DARK_TWIN_PACT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "twin->CastSpell(twin, SPELL_DARK_TWIN_PACT, false)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 472,
+            "spellId": 65875
+        },
+        {
+            "spell": "SPELL_INSTAKILL_DARK_VALKYR",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(me->GetEntry() == NPC_LIGHTBANE ? SPELL_INSTAKILL_DARK_VALKYR : SPELL_INSTAKILL_LIGHT_VALKYR, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "twin && twin->IsAlive()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 508,
+            "spellId": 68400
+        },
+        {
+            "spell": "SPELL_INSTAKILL_LIGHT_VALKYR",
+            "role": "cast",
+            "call": "DoCastAOE",
+            "raw": "DoCastAOE(me->GetEntry() == NPC_LIGHTBANE ? SPELL_INSTAKILL_DARK_VALKYR : SPELL_INSTAKILL_LIGHT_VALKYR, true)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "twin && twin->IsAlive()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 508,
+            "spellId": 68401
+        },
+        {
+            "spell": "SPELL_LIGHT_BALL_PASSIVE",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(me->GetEntry() == NPC_CONCENTRATED_LIGHT ? SPELL_LIGHT_BALL_PASSIVE : SPELL_DARK_BALL_PASSIVE, true)",
+            "class": "npc_concentrated_ball",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 602,
+            "spellId": 65794
+        },
+        {
+            "spell": "SPELL_DARK_BALL_PASSIVE",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(me->GetEntry() == NPC_CONCENTRATED_LIGHT ? SPELL_LIGHT_BALL_PASSIVE : SPELL_DARK_BALL_PASSIVE, true)",
+            "class": "npc_concentrated_ball",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 602,
+            "spellId": 65796
+        },
+        {
+            "spell": "SPELL_POWERING_UP",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_POWERING_UP, SPELL_SURGE_OF_SPEED, SPELL_LIGHT_ESSENCE, SPELL_DARK_ESSENCE, SPELL_LIGHT_TOUCH, SPELL_DARK_TOUCH })",
+            "class": "spell_valkyr_essence_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 651,
+            "spellId": 67590
+        },
+        {
+            "spell": "SPELL_SURGE_OF_SPEED",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_POWERING_UP, SPELL_SURGE_OF_SPEED, SPELL_LIGHT_ESSENCE, SPELL_DARK_ESSENCE, SPELL_LIGHT_TOUCH, SPELL_DARK_TOUCH })",
+            "class": "spell_valkyr_essence_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 651,
+            "spellId": 65828
+        },
+        {
+            "spell": "SPELL_LIGHT_ESSENCE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_POWERING_UP, SPELL_SURGE_OF_SPEED, SPELL_LIGHT_ESSENCE, SPELL_DARK_ESSENCE, SPELL_LIGHT_TOUCH, SPELL_DARK_TOUCH })",
+            "class": "spell_valkyr_essence_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 651,
+            "spellId": 65686
+        },
+        {
+            "spell": "SPELL_DARK_ESSENCE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_POWERING_UP, SPELL_SURGE_OF_SPEED, SPELL_LIGHT_ESSENCE, SPELL_DARK_ESSENCE, SPELL_LIGHT_TOUCH, SPELL_DARK_TOUCH })",
+            "class": "spell_valkyr_essence_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 651,
+            "spellId": 65684
+        },
+        {
+            "spell": "SPELL_LIGHT_TOUCH",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_POWERING_UP, SPELL_SURGE_OF_SPEED, SPELL_LIGHT_ESSENCE, SPELL_DARK_ESSENCE, SPELL_LIGHT_TOUCH, SPELL_DARK_TOUCH })",
+            "class": "spell_valkyr_essence_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 651,
+            "spellId": 67297
+        },
+        {
+            "spell": "SPELL_DARK_TOUCH",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_POWERING_UP, SPELL_SURGE_OF_SPEED, SPELL_LIGHT_ESSENCE, SPELL_DARK_ESSENCE, SPELL_LIGHT_TOUCH, SPELL_DARK_TOUCH })",
+            "class": "spell_valkyr_essence_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 651,
+            "spellId": 67282
+        },
+        {
+            "spell": "SPELL_POWERING_UP",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "owner->CastSpell(owner, SPELL_POWERING_UP, true)",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterEffectAbsorb",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* owner = GetOwner()->ToUnit()",
+                "!owner->HasAura(auraId)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 702,
+            "spellId": 67590
+        },
+        {
+            "spell": "SPELL_SURGE_OF_SPEED",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "owner->CastSpell(owner, SPELL_SURGE_OF_SPEED, true)",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterEffectAbsorb",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* owner = GetOwner()->ToUnit()",
+                "Aura* aur = owner->GetAura(auraId)",
+                "aur->GetStackAmount() + count < 100",
+                "roll_chance_i(30)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 713,
+            "spellId": 65828
+        },
+        {
+            "spell": "SPELL_LIGHT_ESSENCE",
+            "role": "ref",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "bool const isLight = GetId() == sSpellMgr->GetSpellIdForDifficulty(SPELL_LIGHT_ESSENCE, target)",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 728,
+            "spellId": 65686
+        },
+        {
+            "spell": "SPELL_DARK_ESSENCE",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "target->RemoveAurasDueToSpell(sSpellMgr->GetSpellIdForDifficulty(isLight ? SPELL_DARK_ESSENCE : SPELL_LIGHT_ESSENCE, target))",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 729,
+            "spellId": 65684
+        },
+        {
+            "spell": "SPELL_LIGHT_ESSENCE",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "target->RemoveAurasDueToSpell(sSpellMgr->GetSpellIdForDifficulty(isLight ? SPELL_DARK_ESSENCE : SPELL_LIGHT_ESSENCE, target))",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 729,
+            "spellId": 65686
+        },
+        {
+            "spell": "SPELL_LIGHT_TOUCH",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "target->RemoveAurasDueToSpell(sSpellMgr->GetSpellIdForDifficulty(isLight ? SPELL_LIGHT_TOUCH : SPELL_DARK_TOUCH, target))",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 730,
+            "spellId": 67297
+        },
+        {
+            "spell": "SPELL_DARK_TOUCH",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "target->RemoveAurasDueToSpell(sSpellMgr->GetSpellIdForDifficulty(isLight ? SPELL_LIGHT_TOUCH : SPELL_DARK_TOUCH, target))",
+            "class": "spell_valkyr_essence_aura",
+            "method": "HandleAfterApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 730,
+            "spellId": 67282
+        },
+        {
+            "spell": "SPELL_UNLEASHED_LIGHT",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNLEASHED_LIGHT, SPELL_UNLEASHED_DARK })",
+            "class": "spell_valkyr_ball_passive",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 797,
+            "spellId": 65795
+        },
+        {
+            "spell": "SPELL_UNLEASHED_DARK",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNLEASHED_LIGHT, SPELL_UNLEASHED_DARK })",
+            "class": "spell_valkyr_ball_passive",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 797,
+            "spellId": 65808
+        },
+        {
+            "spell": "SPELL_LIGHT_BALL_PASSIVE_TRIGGER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(caster, GetSpellInfo()->Id == SPELL_LIGHT_BALL_PASSIVE_TRIGGER ? SPELL_UNLEASHED_LIGHT : SPELL_UNLEASHED_DARK, true)",
+            "class": "spell_valkyr_ball_passive",
+            "method": "HandleDummy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 807,
+            "spellId": 66312
+        },
+        {
+            "spell": "SPELL_UNLEASHED_LIGHT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(caster, GetSpellInfo()->Id == SPELL_LIGHT_BALL_PASSIVE_TRIGGER ? SPELL_UNLEASHED_LIGHT : SPELL_UNLEASHED_DARK, true)",
+            "class": "spell_valkyr_ball_passive",
+            "method": "HandleDummy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 807,
+            "spellId": 65795
+        },
+        {
+            "spell": "SPELL_UNLEASHED_DARK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(caster, GetSpellInfo()->Id == SPELL_LIGHT_BALL_PASSIVE_TRIGGER ? SPELL_UNLEASHED_LIGHT : SPELL_UNLEASHED_DARK, true)",
+            "class": "spell_valkyr_ball_passive",
+            "method": "HandleDummy",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 807,
+            "spellId": 65808
+        },
+        {
+            "spell": "SPELL_BULLET_CONTROLLER_SUMMON_LIGHT",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_BULLET_CONTROLLER_SUMMON_LIGHT, SPELL_BULLET_CONTROLLER_SUMMON_DARK })",
+            "class": "spell_valkyr_bullet_controller",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 823,
+            "spellId": 66152
+        },
+        {
+            "spell": "SPELL_BULLET_CONTROLLER_SUMMON_DARK",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_BULLET_CONTROLLER_SUMMON_LIGHT, SPELL_BULLET_CONTROLLER_SUMMON_DARK })",
+            "class": "spell_valkyr_bullet_controller",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 823,
+            "spellId": 66153
+        },
+        {
+            "spell": "SPELL_BULLET_CONTROLLER_SUMMON_LIGHT",
+            "role": "ref",
+            "call": "SummonBelowCap",
+            "raw": "SummonBelowCap(SPELL_BULLET_CONTROLLER_SUMMON_LIGHT, NPC_CONCENTRATED_LIGHT)",
+            "class": "spell_valkyr_bullet_controller",
+            "method": "HandlePeriodic",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 839,
+            "spellId": 66152
+        },
+        {
+            "spell": "SPELL_BULLET_CONTROLLER_SUMMON_DARK",
+            "role": "ref",
+            "call": "SummonBelowCap",
+            "raw": "SummonBelowCap(SPELL_BULLET_CONTROLLER_SUMMON_DARK, NPC_CONCENTRATED_DARK)",
+            "class": "spell_valkyr_bullet_controller",
+            "method": "HandlePeriodic",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 840,
+            "spellId": 66153
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 259,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 0,
+                    "id": 0,
+                    "text": "In the name of our dark master. For the Lich King. You. Will. Die.",
+                    "type": "yell",
+                    "sound": 16272,
+                    "comment": "Eydis Darkbane - Aggro"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_BERSERK)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 327,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 7,
+                    "id": 0,
+                    "text": "You are finished!",
+                    "type": "yell",
+                    "sound": 16273,
+                    "comment": "Eydis Darkbane - Berserk"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_BERSERK",
+            "receiver": "twin",
+            "raw": "AI()->Talk(EMOTE_BERSERK)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 333,
+            "group": 10,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 10,
+                    "id": 0,
+                    "text": "The sisters go into a Berserker Rage!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Eydis Darkbane - Berserk emote"
+                }
+            ],
+            "matchedBy": "group"
+        },
+        {
+            "text": "SAY_BERSERK",
+            "receiver": "twin",
+            "raw": "AI()->Talk(SAY_BERSERK)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 334,
+            "group": 7,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "EMOTE_VORTEX",
+            "receiver": null,
+            "raw": "Talk(EMOTE_VORTEX)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "0"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 436,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 3,
+                    "id": 0,
+                    "text": "%s begins to cast |cFF9932CDDark Vortex!|r Switch to |cFF9932CDDark|r Essence!",
+                    "type": "boss_emote",
+                    "sound": 16278,
+                    "comment": "Eydis Darkbane to Fjola Lightbane - Dark Vortex emote"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_LIGHT",
+            "receiver": null,
+            "raw": "Talk(SAY_LIGHT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "0"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 437,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 1,
+                    "id": 0,
+                    "text": "Let the light consume you!",
+                    "type": "yell",
+                    "sound": 16279,
+                    "comment": "Eydis Darkbane to Fjola Lightbane - Light Vortex"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_LIGHT",
+            "receiver": "twin",
+            "raw": "AI()->Talk(SAY_LIGHT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "0"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 441,
+            "group": 1,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "EMOTE_VORTEX",
+            "receiver": "twin",
+            "raw": "AI()->Talk(EMOTE_VORTEX)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 449,
+            "group": 3,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "SAY_NIGHT",
+            "receiver": "twin",
+            "raw": "AI()->Talk(SAY_NIGHT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 450,
+            "group": 2,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "SAY_NIGHT",
+            "receiver": null,
+            "raw": "Talk(SAY_NIGHT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "1"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 451,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 2,
+                    "id": 0,
+                    "text": "Let the dark consume you!",
+                    "type": "yell",
+                    "sound": 16278,
+                    "comment": "Eydis Darkbane to Fjola Lightbane - Dark Vortex"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_TWINK_PACT",
+            "receiver": null,
+            "raw": "Talk(EMOTE_TWINK_PACT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 455,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 4,
+                    "id": 0,
+                    "text": "%s begins to cast  |cFFFF0000Twin's Pact!|r",
+                    "type": "boss_emote",
+                    "sound": 16274,
+                    "comment": "Eydis Darkbane to Fjola Lightbane - Twin's Pact emote"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TWINK_PACT",
+            "receiver": null,
+            "raw": "Talk(SAY_TWINK_PACT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 456,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 5,
+                    "id": 0,
+                    "text": "CHAOS!",
+                    "type": "yell",
+                    "sound": 16274,
+                    "comment": "Eydis Darkbane to Fjola Lightbane - Twin's Pact"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TWINK_PACT",
+            "receiver": "twin",
+            "raw": "AI()->Talk(SAY_TWINK_PACT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 459,
+            "group": 5,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "EMOTE_TWINK_PACT",
+            "receiver": "twin",
+            "raw": "AI()->Talk(EMOTE_TWINK_PACT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 468,
+            "group": 4,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "SAY_TWINK_PACT",
+            "receiver": "twin",
+            "raw": "AI()->Talk(SAY_TWINK_PACT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 469,
+            "group": 5,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "SAY_TWINK_PACT",
+            "receiver": null,
+            "raw": "Talk(SAY_TWINK_PACT)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 470,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 5,
+                    "id": 0,
+                    "text": "CHAOS!",
+                    "type": "yell",
+                    "sound": 16274,
+                    "comment": "Eydis Darkbane to Fjola Lightbane - Twin's Pact"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 494,
+            "group": 8,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 8,
+                    "id": 0,
+                    "text": "The Scourge cannot be stopped...",
+                    "type": "yell",
+                    "sound": 16275,
+                    "comment": "Eydis Darkbane - Death"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KILL_PLAYER",
+            "receiver": null,
+            "raw": "Talk(SAY_KILL_PLAYER, who)",
+            "class": "boss_twin_valkyrAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 528,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 34496,
+                    "group": 6,
+                    "id": 0,
+                    "text": "You have been measured and found wanting.",
+                    "type": "yell",
+                    "sound": 16276,
+                    "comment": "Eydis Darkbane - Killing a player"
+                },
+                {
+                    "npcId": 34496,
+                    "group": 6,
+                    "id": 1,
+                    "text": "Unworthy!",
+                    "type": "yell",
+                    "sound": 16276,
+                    "comment": "Eydis Darkbane - Killing a player"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_TOUCH",
+            "receiver": "valkyr",
+            "raw": "AI()->Talk(EMOTE_TOUCH, GetTarget())",
+            "class": "spell_valkyr_touch_aura",
+            "method": "HandleAfterApply",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* caster = GetCaster()",
+                "Creature* valkyr = caster->ToCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 779,
+            "group": 11,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        }
+    ],
+    "actions": [
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_TWIN_POWER"
+            ],
+            "receiver": "twin",
+            "raw": "AI()->DoAction(ACTION_TWIN_POWER)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "2"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 460
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_TWIN_POWER"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_TWIN_POWER)",
+            "class": "boss_twin_valkyrAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SPECIAL"
+            ],
+            "case": [
+                "3"
+            ],
+            "task": null,
+            "conditions": [
+                "Creature* twin = GetSister()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 473
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_DESPAWN_SUMMONS"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_DESPAWN_SUMMONS)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 492
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "BOSS_TWIN_VALKYR",
+                "DONE"
+            ],
+            "receiver": "pInstance",
+            "raw": "pInstance->SetBossState(BOSS_TWIN_VALKYR, DONE)",
+            "class": "boss_twin_valkyrAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "pInstance"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 513
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "TYPE_FAILED",
+                "0"
+            ],
+            "receiver": "pInstance",
+            "raw": "pInstance->SetData(TYPE_FAILED, 0)",
+            "class": "boss_twin_valkyrAI",
+            "method": "EnterEvadeMode",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "pInstance"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 534
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_SPECIAL"
+            ],
+            "receiver": "valkyr",
+            "raw": "AI()->DoAction(ACTION_SPECIAL)",
+            "class": "spell_valkyr_uber_spell_controller",
+            "method": "HandlePeriodic",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* valkyr = GetTarget()->ToCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_twin_valkyr.cpp",
+            "line": 901
+        }
+    ],
+    "phaseTransitions": [
+        {
+            "trigger": {
+                "type": "action",
+                "action": "ACTION_TWIN_POWER"
+            },
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "file": "boss_twin_valkyr.cpp",
+            "line": 200,
+            "actions": [
+                {
+                    "type": "reschedule",
+                    "event": "EVENT_REMOVE_DUAL_WIELD",
+                    "min": 15000,
+                    "max": 15000,
+                    "raw": "events.RescheduleEvent(EVENT_REMOVE_DUAL_WIELD, 15s)",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 201
+                },
+                {
+                    "type": "cast",
+                    "spell": "SPELL_TWIN_POWER_LIGHT",
+                    "spellId": 65916,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 200
+                },
+                {
+                    "type": "cast",
+                    "spell": "SPELL_TWIN_POWER_DARK",
+                    "spellId": 65879,
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 200
+                }
+            ]
+        },
+        {
+            "trigger": {
+                "type": "action",
+                "action": "ACTION_SPECIAL"
+            },
+            "class": "boss_twin_valkyrAI",
+            "method": "DoAction",
+            "file": "boss_twin_valkyr.cpp",
+            "line": 204,
+            "actions": [
+                {
+                    "type": "schedule",
+                    "event": "EVENT_SPECIAL",
+                    "min": 0,
+                    "max": 0,
+                    "raw": "events.ScheduleEvent(EVENT_SPECIAL, 0ms)",
+                    "file": "boss_twin_valkyr.cpp",
+                    "line": 204
+                }
+            ]
+        }
+    ],
+    "difficultyBranches": [
+        {
+            "kind": "reschedule",
+            "event": "EVENT_BERSERK",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "IsHeroic()"
+                    ],
+                    "min": 360000,
+                    "max": 360000,
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!IsHeroic()"
+                    ],
+                    "min": 480000,
+                    "max": 480000,
+                    "difficulty": [
+                        "10N",
+                        "25N"
+                    ]
+                }
+            ],
+            "conditions": [
+                "me->GetEntry() == NPC_LIGHTBANE"
+            ],
+            "raw": "events.RescheduleEvent(EVENT_BERSERK, IsHeroic() ? 6min : 8min)",
+            "class": "boss_twin_valkyrAI",
+            "file": "boss_twin_valkyr.cpp",
+            "line": 167
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_SPELL_TOUCH",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "min": 16000,
+            "max": 16000,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "events.RescheduleEvent(EVENT_SPELL_TOUCH, 16s)",
+            "class": "boss_twin_valkyrAI",
+            "file": "boss_twin_valkyr.cpp",
+            "line": 172
+        }
+    ],
+    "unparsed": [
+        {
+            "kind": "repeat",
+            "reason": "runtime value: cooldown",
+            "raw": "events.Repeat(Milliseconds(cooldown))",
+            "file": "boss_twin_valkyr.cpp",
+            "line": 361
+        }
+    ]
+}

@@ -1,0 +1,4412 @@
+{
+    "raid": "icc",
+    "boss": "valithria_dreamwalker",
+    "name": "Valithria Dreamwalker",
+    "npcId": 36789,
+    "npcIds": [
+        36789
+    ],
+    "order": 10,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_valithria_dreamwalker.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "ManaVoidSelector",
+            "base": null,
+            "scriptName": "ManaVoidSelector",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 158
+        },
+        {
+            "name": "DelayedCastEvent",
+            "base": "BasicEvent",
+            "scriptName": "DelayedCastEvent",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 172
+        },
+        {
+            "name": "AuraRemoveEvent",
+            "base": "BasicEvent",
+            "scriptName": "AuraRemoveEvent",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 194
+        },
+        {
+            "name": "ValithriaDespawner",
+            "base": "BasicEvent",
+            "scriptName": "ValithriaDespawner",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 212
+        },
+        {
+            "name": "boss_valithria_dreamwalker",
+            "base": "CreatureScript",
+            "scriptName": "boss_valithria_dreamwalker",
+            "npcIds": [
+                36789
+            ],
+            "npcNames": [
+                "Valithria Dreamwalker"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 279
+        },
+        {
+            "name": "boss_valithria_dreamwalkerAI",
+            "base": "ScriptedAI",
+            "scriptName": "boss_valithria_dreamwalker",
+            "npcIds": [
+                36789
+            ],
+            "npcNames": [
+                "Valithria Dreamwalker"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 284
+        },
+        {
+            "name": "npc_green_dragon_combat_trigger",
+            "base": "CreatureScript",
+            "scriptName": "npc_green_dragon_combat_trigger",
+            "npcIds": [
+                38752
+            ],
+            "npcNames": [
+                "Green Dragon Combat Trigger"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 482
+        },
+        {
+            "name": "npc_green_dragon_combat_triggerAI",
+            "base": "BossAI",
+            "scriptName": "npc_green_dragon_combat_trigger",
+            "npcIds": [
+                38752
+            ],
+            "npcNames": [
+                "Green Dragon Combat Trigger"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 487
+        },
+        {
+            "name": "npc_the_lich_king_controller",
+            "base": "CreatureScript",
+            "scriptName": "npc_the_lich_king_controller",
+            "npcIds": [
+                38153
+            ],
+            "npcNames": [
+                "The Lich King"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 569
+        },
+        {
+            "name": "npc_the_lich_king_controllerAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_the_lich_king_controller",
+            "npcIds": [
+                38153
+            ],
+            "npcNames": [
+                "The Lich King"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 574
+        },
+        {
+            "name": "npc_risen_archmage",
+            "base": "CreatureScript",
+            "scriptName": "npc_risen_archmage",
+            "npcIds": [
+                37868
+            ],
+            "npcNames": [
+                "Risen Archmage"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 658
+        },
+        {
+            "name": "npc_risen_archmageAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_risen_archmage",
+            "npcIds": [
+                37868
+            ],
+            "npcNames": [
+                "Risen Archmage"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 663
+        },
+        {
+            "name": "npc_valithria_portal",
+            "base": "CreatureScript",
+            "scriptName": "npc_valithria_portal",
+            "npcIds": [
+                37945,
+                38430
+            ],
+            "npcNames": [
+                "Dream Portal",
+                "Nightmare Portal"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 769
+        },
+        {
+            "name": "npc_valithria_portalAI",
+            "base": "NullCreatureAI",
+            "scriptName": "npc_valithria_portal",
+            "npcIds": [
+                37945,
+                38430
+            ],
+            "npcNames": [
+                "Dream Portal",
+                "Nightmare Portal"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 774
+        },
+        {
+            "name": "npc_valithria_cloud",
+            "base": "CreatureScript",
+            "scriptName": "npc_valithria_cloud",
+            "npcIds": [
+                37985,
+                38421
+            ],
+            "npcNames": [
+                "Dream Cloud",
+                "Nightmare Cloud"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 802
+        },
+        {
+            "name": "npc_valithria_cloudAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_valithria_cloud",
+            "npcIds": [
+                37985,
+                38421
+            ],
+            "npcNames": [
+                "Dream Cloud",
+                "Nightmare Cloud"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 807
+        },
+        {
+            "name": "npc_blazing_skeleton",
+            "base": "CreatureScript",
+            "scriptName": "npc_blazing_skeleton",
+            "npcIds": [
+                36791
+            ],
+            "npcNames": [
+                "Blazing Skeleton"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 866
+        },
+        {
+            "name": "npc_blazing_skeletonAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_blazing_skeleton",
+            "npcIds": [
+                36791
+            ],
+            "npcNames": [
+                "Blazing Skeleton"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 871
+        },
+        {
+            "name": "npc_suppresser",
+            "base": "CreatureScript",
+            "scriptName": "npc_suppresser",
+            "npcIds": [
+                37863
+            ],
+            "npcNames": [
+                "Suppresser"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 922
+        },
+        {
+            "name": "npc_suppresserAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_suppresser",
+            "npcIds": [
+                37863
+            ],
+            "npcNames": [
+                "Suppresser"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 927
+        },
+        {
+            "name": "npc_blistering_zombie",
+            "base": "CreatureScript",
+            "scriptName": "npc_blistering_zombie",
+            "npcIds": [
+                37934
+            ],
+            "npcNames": [
+                "Blistering Zombie"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 973
+        },
+        {
+            "name": "npc_blistering_zombieAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_blistering_zombie",
+            "npcIds": [
+                37934
+            ],
+            "npcNames": [
+                "Blistering Zombie"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 978
+        },
+        {
+            "name": "npc_gluttonous_abomination",
+            "base": "CreatureScript",
+            "scriptName": "npc_gluttonous_abomination",
+            "npcIds": [
+                37886
+            ],
+            "npcNames": [
+                "Gluttonous Abomination"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1038
+        },
+        {
+            "name": "npc_gluttonous_abominationAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_gluttonous_abomination",
+            "npcIds": [
+                37886
+            ],
+            "npcNames": [
+                "Gluttonous Abomination"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1043
+        },
+        {
+            "name": "spell_dreamwalker_summon_portal",
+            "base": "SpellScript",
+            "scriptName": "spell_dreamwalker_summon_portal",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1101
+        },
+        {
+            "name": "spell_dreamwalker_twisted_nightmares",
+            "base": "SpellScript",
+            "scriptName": "spell_dreamwalker_twisted_nightmares",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1128
+        },
+        {
+            "name": "spell_dreamwalker_nightmare_cloud_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_dreamwalker_nightmare_cloud_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1148
+        },
+        {
+            "name": "spell_dreamwalker_mana_void_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_dreamwalker_mana_void_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1173
+        },
+        {
+            "name": "spell_dreamwalker_decay_periodic_timer_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_dreamwalker_decay_periodic_timer_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1192
+        },
+        {
+            "name": "spell_dreamwalker_summoner",
+            "base": "SpellScript",
+            "scriptName": "spell_dreamwalker_summoner",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1234
+        },
+        {
+            "name": "spell_dreamwalker_summon_suppresser_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_dreamwalker_summon_suppresser_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1278
+        },
+        {
+            "name": "spell_dreamwalker_summon_suppresser_effect",
+            "base": "SpellScript",
+            "scriptName": "spell_dreamwalker_summon_suppresser_effect",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1318
+        },
+        {
+            "name": "spell_valithria_suppression_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_valithria_suppression_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1344
+        },
+        {
+            "name": "achievement_portal_jockey",
+            "base": "AchievementCriteriaScript",
+            "scriptName": "achievement_portal_jockey",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1392
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_COPY_DAMAGE": {
+                "value": 71948,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 50,
+                "spell": {
+                    "id": 71948,
+                    "name": "Copy Damage",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DREAM_PORTAL_VISUAL_PRE": {
+                "value": 71304,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 51,
+                "spell": {
+                    "id": 71304,
+                    "name": "Dream Portal Visual",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_NIGHTMARE_PORTAL_VISUAL_PRE": {
+                "value": 71986,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 52,
+                "spell": {
+                    "id": 71986,
+                    "name": "Nightmare Portal Visual (Pre-effect)",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_NIGHTMARE_CLOUD": {
+                "value": 71970,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 53,
+                "spell": {
+                    "id": 71970,
+                    "name": "Nightmare Cloud",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71946
+                    ]
+                }
+            },
+            "SPELL_NIGHTMARE_CLOUD_VISUAL": {
+                "value": 71939,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 54,
+                "spell": {
+                    "id": 71939,
+                    "name": "Nightmare Cloud",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71946
+                    ]
+                }
+            },
+            "SPELL_PRE_SUMMON_DREAM_PORTAL": {
+                "value": 72224,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 55,
+                "spell": {
+                    "id": 72224,
+                    "name": "Summon Dream Portal",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 72224,
+                        "25N": 72224,
+                        "10H": 72480,
+                        "25H": 72480
+                    }
+                }
+            },
+            "SPELL_PRE_SUMMON_NIGHTMARE_PORTAL": {
+                "value": 72480,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 56,
+                "spell": {
+                    "id": 72480,
+                    "name": "Summon Nightmare Portal",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 72224,
+                        "25N": 72224,
+                        "10H": 72480,
+                        "25H": 72480
+                    }
+                }
+            },
+            "SPELL_SUMMON_DREAM_PORTAL": {
+                "value": 71305,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 57,
+                "spell": {
+                    "id": 71305,
+                    "name": "Summon Dream Portal",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 10000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SUMMON_NIGHTMARE_PORTAL": {
+                "value": 71987,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 58,
+                "spell": {
+                    "id": 71987,
+                    "name": "Summon Nightmare Portal",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 10000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DREAMWALKERS_RAGE": {
+                "value": 71189,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 59,
+                "spell": {
+                    "id": 71189,
+                    "name": "Dreamwalker's Rage",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DREAM_SLIP": {
+                "value": 71196,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 60,
+                "spell": {
+                    "id": 71196,
+                    "name": "Dream Slip",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_ACHIEVEMENT_CHECK": {
+                "value": 72706,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 61,
+                "spell": {
+                    "id": 72706,
+                    "name": "Achievement Check",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CLEAR_ALL": {
+                "value": 71721,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 62,
+                "spell": {
+                    "id": 71721,
+                    "name": "ClearAll",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 100,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_AWARD_REPUTATION_BOSS_KILL": {
+                "value": 73843,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 63,
+                "spell": {
+                    "id": 73843,
+                    "name": "Award Reputation - Boss Kill",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 73843,
+                        "25N": 73844,
+                        "10H": 73845,
+                        "25H": 73846
+                    }
+                }
+            },
+            "SPELL_CORRUPTION_VALITHRIA": {
+                "value": 70904,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 64,
+                "spell": {
+                    "id": 70904,
+                    "name": "Corruption",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        72232
+                    ]
+                }
+            },
+            "SPELL_TIMER_GLUTTONOUS_ABOMINATION": {
+                "value": 70915,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 70915,
+                    "name": "Summon Timer: Gluttonous Abomination",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70921,
+                        70921
+                    ]
+                }
+            },
+            "SPELL_TIMER_SUPPRESSER": {
+                "value": 70912,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 68,
+                "spell": {
+                    "id": 70912,
+                    "name": "Summon Timer: Suppresser",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_TIMER_BLISTERING_ZOMBIE": {
+                "value": 70914,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 69,
+                "spell": {
+                    "id": 70914,
+                    "name": "Summon Timer: Blistering Zombie",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71032,
+                        71032
+                    ]
+                }
+            },
+            "SPELL_TIMER_RISEN_ARCHMAGE": {
+                "value": 70916,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 70,
+                "spell": {
+                    "id": 70916,
+                    "name": "Summon Timer: Risen Archmage",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71078,
+                        71078
+                    ]
+                }
+            },
+            "SPELL_TIMER_BLAZING_SKELETON": {
+                "value": 70913,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 71,
+                "spell": {
+                    "id": 70913,
+                    "name": "Summon Timer: Blazing Skeleton",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70933,
+                        70933
+                    ]
+                }
+            },
+            "SPELL_SUMMON_SUPPRESSER": {
+                "value": 70936,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 72,
+                "spell": {
+                    "id": 70936,
+                    "name": "Summon Suppresser",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        70935
+                    ]
+                }
+            },
+            "SPELL_RECENTLY_SPAWNED": {
+                "value": 72954,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 73,
+                "spell": {
+                    "id": 72954,
+                    "name": "Recently Spawned",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 10000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SPAWN_CHEST": {
+                "value": 71207,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 74,
+                "spell": {
+                    "id": 71207,
+                    "name": "Spawn Chest",
+                    "client": true,
+                    "castTime": 2000,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71207,
+                        "25N": 72910,
+                        "10H": 72911,
+                        "25H": 72912
+                    }
+                }
+            },
+            "SPELL_CORRUPTION": {
+                "value": 70602,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 77,
+                "spell": {
+                    "id": 70602,
+                    "name": "Corruption",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        36294
+                    ]
+                }
+            },
+            "SPELL_FROSTBOLT_VOLLEY": {
+                "value": 70759,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 78,
+                "spell": {
+                    "id": 70759,
+                    "name": "Frostbolt Volley",
+                    "client": true,
+                    "castTime": 2000,
+                    "duration": 8000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70759,
+                        "25N": 71889,
+                        "10H": 72015,
+                        "25H": 72016
+                    }
+                }
+            },
+            "SPELL_MANA_VOID": {
+                "value": 71179,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 79,
+                "spell": {
+                    "id": 71179,
+                    "name": "Mana Void",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71179,
+                        "25N": 71741,
+                        "10H": 71179,
+                        "25H": 71741
+                    }
+                }
+            },
+            "SPELL_COLUMN_OF_FROST": {
+                "value": 70704,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 80,
+                "spell": {
+                    "id": 70704,
+                    "name": "Column of Frost",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70704,
+                        "25N": 71747,
+                        "10H": 70704,
+                        "25H": 71747
+                    }
+                }
+            },
+            "SPELL_COLUMN_OF_FROST_DAMAGE": {
+                "value": 70702,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 81,
+                "spell": {
+                    "id": 70702,
+                    "name": "Column of Frost",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70702,
+                        "25N": 71746,
+                        "10H": 72019,
+                        "25H": 72020
+                    }
+                }
+            },
+            "SPELL_FIREBALL": {
+                "value": 70754,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 84,
+                "spell": {
+                    "id": 70754,
+                    "name": "Fireball",
+                    "client": true,
+                    "castTime": 500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70754,
+                        "25N": 71748,
+                        "10H": 72023,
+                        "25H": 72024
+                    }
+                }
+            },
+            "SPELL_LEY_WASTE": {
+                "value": 69325,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 85,
+                "spell": {
+                    "id": 69325,
+                    "name": "Lay Waste",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 12000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69326
+                    ],
+                    "variants": {
+                        "10N": 69325,
+                        "25N": 71730,
+                        "10H": 69325,
+                        "25H": 71730
+                    }
+                }
+            },
+            "SPELL_SUPPRESSION": {
+                "value": 70588,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 88,
+                "spell": {
+                    "id": 70588,
+                    "name": "Suppression",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_ACID_BURST": {
+                "value": 70744,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 91,
+                "spell": {
+                    "id": 70744,
+                    "name": "Acid Burst",
+                    "client": true,
+                    "castTime": 750,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70744,
+                        "25N": 71733,
+                        "10H": 72017,
+                        "25H": 72018
+                    }
+                }
+            },
+            "SPELL_GUT_SPRAY": {
+                "value": 70633,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 94,
+                "spell": {
+                    "id": 70633,
+                    "name": "Gut Spray",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 12000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70633,
+                        "25N": 71283,
+                        "10H": 72025,
+                        "25H": 72026
+                    }
+                }
+            },
+            "SPELL_ROT_WORM_SPAWNER": {
+                "value": 70675,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 95,
+                "spell": {
+                    "id": 70675,
+                    "name": "Rot Worm Spawner",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 4000,
+                    "cooldown": 0,
+                    "triggers": [
+                        70676
+                    ]
+                }
+            },
+            "SPELL_EMERALD_VIGOR": {
+                "value": 70873,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 98,
+                "spell": {
+                    "id": 70873,
+                    "name": "Emerald Vigor",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 40000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 70873,
+                        "25N": 70873,
+                        "10H": 71941,
+                        "25H": 71941
+                    }
+                }
+            },
+            "SPELL_TWISTED_NIGHTMARE": {
+                "value": 71941,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 101,
+                "spell": {
+                    "id": 71941,
+                    "name": "Twisted Nightmares",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 40000,
+                    "cooldown": 0,
+                    "triggers": [
+                        71940
+                    ],
+                    "variants": {
+                        "10N": 70873,
+                        "25N": 70873,
+                        "10H": 71941,
+                        "25H": 71941
+                    }
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_INTRO_TALK": {
+                "value": 1,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 107
+            },
+            "EVENT_BERSERK": {
+                "value": 2,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 108
+            },
+            "EVENT_DREAM_PORTAL": {
+                "value": 3,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 109
+            },
+            "EVENT_DREAM_SLIP": {
+                "value": 4,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 110
+            },
+            "EVENT_GLUTTONOUS_ABOMINATION_SUMMONER": {
+                "value": 5,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 113
+            },
+            "EVENT_SUPPRESSER_SUMMONER": {
+                "value": 6,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 114
+            },
+            "EVENT_BLISTERING_ZOMBIE_SUMMONER": {
+                "value": 7,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 115
+            },
+            "EVENT_RISEN_ARCHMAGE_SUMMONER": {
+                "value": 8,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 116
+            },
+            "EVENT_BLAZING_SKELETON_SUMMONER": {
+                "value": 9,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 117
+            },
+            "EVENT_FROSTBOLT_VOLLEY": {
+                "value": 10,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 120
+            },
+            "EVENT_MANA_VOID": {
+                "value": 11,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 121
+            },
+            "EVENT_COLUMN_OF_FROST": {
+                "value": 12,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 122
+            },
+            "EVENT_FIREBALL": {
+                "value": 13,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 125
+            },
+            "EVENT_LEY_WASTE": {
+                "value": 14,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 126
+            },
+            "EVENT_SUPPRESSION": {
+                "value": 15,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 129
+            },
+            "EVENT_GUT_SPRAY": {
+                "value": 16,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 132
+            },
+            "EVENT_CHECK_PLAYER": {
+                "value": 17,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 136
+            },
+            "EVENT_EXPLODE": {
+                "value": 18,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 137
+            }
+        },
+        "texts": {
+            "SAY_LICH_KING_INTRO": {
+                "value": 0,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 34
+            },
+            "SAY_VALITHRIA_ENTER_COMBAT": {
+                "value": 0,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 37
+            },
+            "SAY_VALITHRIA_DREAM_PORTAL": {
+                "value": 1,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 38
+            },
+            "SAY_VALITHRIA_75_PERCENT": {
+                "value": 2,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 39
+            },
+            "SAY_VALITHRIA_25_PERCENT": {
+                "value": 3,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 40
+            },
+            "SAY_VALITHRIA_DEATH": {
+                "value": 4,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 41
+            },
+            "SAY_VALITHRIA_PLAYER_DEATH": {
+                "value": 5,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 42
+            },
+            "SAY_VALITHRIA_BERSERK": {
+                "value": 6,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 43
+            },
+            "SAY_VALITHRIA_SUCCESS": {
+                "value": 7,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 44
+            }
+        },
+        "actions": {
+            "ACTION_ENTER_COMBAT": {
+                "value": 1,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 142
+            },
+            "ACTION_DEATH": {
+                "value": 3,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 144
+            },
+            "ACTION_SETUP_ARCHMAGES": {
+                "value": 4,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 145
+            }
+        },
+        "phases": [],
+        "npcs": [],
+        "other": {
+            "MISSED_PORTALS": {
+                "value": 2,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 143
+            },
+            "SUMMON_GROUP_ALL": {
+                "value": 1,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 150
+            },
+            "SUMMON_GROUP_10": {
+                "value": 2,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 151
+            },
+            "SUMMON_GROUP_25": {
+                "value": 3,
+                "file": "boss_valithria_dreamwalker.cpp",
+                "line": 152
+            }
+        }
+    },
+    "events": [
+        {
+            "event": "EVENT_INTRO_TALK",
+            "class": "boss_valithria_dreamwalkerAI",
+            "main": true,
+            "spells": [],
+            "talks": [
+                {
+                    "text": "SAY_VALITHRIA_ENTER_COMBAT",
+                    "say": "Heroes, lend me your aid. I... I cannot hold them off much longer. You must heal my wounds!",
+                    "type": "yell",
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 436
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 319,
+                    "schedule": 0,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_DREAM_PORTAL",
+            "class": "boss_valithria_dreamwalkerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_PRE_SUMMON_DREAM_PORTAL",
+                    "spellId": 72224,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 445
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_VALITHRIA_DREAM_PORTAL",
+                    "say": "I have opened a portal into the Dream. Your salvation lies within, heroes...",
+                    "type": "yell",
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 443
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 45000,
+                    "max": 48000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 320,
+                    "schedule": 1,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 45000,
+                    "max": 48000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 446,
+                    "schedule": 8
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_valithria_dreamwalkerAI",
+            "main": true,
+            "spells": [],
+            "talks": [
+                {
+                    "text": "SAY_VALITHRIA_BERSERK",
+                    "say": "FAILURES!",
+                    "type": "yell",
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 439
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 420000,
+                    "max": 420000,
+                    "conditions": [
+                        "IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 322,
+                    "schedule": 2,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_DREAM_SLIP",
+            "class": "boss_valithria_dreamwalkerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_DREAM_SLIP",
+                    "spellId": 71196,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 449
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 3500,
+                    "max": 3500,
+                    "conditions": [
+                        "me->HealthAbovePctHealed(100, heal) && !_done"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 340,
+                    "schedule": 3,
+                    "from": {
+                        "type": "method",
+                        "method": "HealReceived"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_GLUTTONOUS_ABOMINATION_SUMMONER",
+            "class": "npc_the_lich_king_controllerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TIMER_GLUTTONOUS_ABOMINATION",
+                    "spellId": 70915,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 627
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "action == ACTION_ENTER_COMBAT"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 594,
+                    "schedule": 10,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SUPPRESSER_SUMMONER",
+            "class": "npc_the_lich_king_controllerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TIMER_SUPPRESSER",
+                    "spellId": 70912,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 630
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 10000,
+                    "conditions": [
+                        "action == ACTION_ENTER_COMBAT"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 595,
+                    "schedule": 11,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BLISTERING_ZOMBIE_SUMMONER",
+            "class": "npc_the_lich_king_controllerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TIMER_BLISTERING_ZOMBIE",
+                    "spellId": 70914,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 633
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [
+                        "action == ACTION_ENTER_COMBAT"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 596,
+                    "schedule": 12,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_RISEN_ARCHMAGE_SUMMONER",
+            "class": "npc_the_lich_king_controllerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TIMER_RISEN_ARCHMAGE",
+                    "spellId": 70916,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 636
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [
+                        "action == ACTION_ENTER_COMBAT"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 597,
+                    "schedule": 13,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BLAZING_SKELETON_SUMMONER",
+            "class": "npc_the_lich_king_controllerAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_TIMER_BLAZING_SKELETON",
+                    "spellId": 70913,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 639
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 30000,
+                    "conditions": [
+                        "action == ACTION_ENTER_COMBAT"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 598,
+                    "schedule": 14,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_FROSTBOLT_VOLLEY",
+            "class": "npc_risen_archmageAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_FROSTBOLT_VOLLEY",
+                    "spellId": 70759,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 735
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 677,
+                    "schedule": 15,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 8000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 736,
+                    "schedule": 19
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_MANA_VOID",
+            "class": "npc_risen_archmageAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_MANA_VOID",
+                    "spellId": 71179,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, ManaVoidSelector(me))"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 740
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 678,
+                    "schedule": 16,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 741,
+                    "schedule": 20
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_COLUMN_OF_FROST",
+            "class": "npc_risen_archmageAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_COLUMN_OF_FROST",
+                    "spellId": 70704,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, -10.0f, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 745
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 679,
+                    "schedule": 17,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 746,
+                    "schedule": 21
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_CHECK_PLAYER",
+            "class": "npc_valithria_cloudAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 750,
+                    "max": 750,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 816,
+                    "schedule": 22,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 750,
+                    "max": 750,
+                    "conditions": [
+                        "!me->SelectNearestPlayer(5.0f)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 839,
+                    "schedule": 24
+                }
+            ],
+            "triggers": [
+                "EVENT_EXPLODE"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_EXPLODE",
+            "class": "npc_valithria_cloudAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_EMERALD_VIGOR",
+                    "spellId": 70873,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 846
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 500,
+                    "max": 500,
+                    "conditions": [
+                        "me->SelectNearestPlayer(5.0f)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 837,
+                    "schedule": 23,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_CHECK_PLAYER"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_FIREBALL",
+            "class": "npc_blazing_skeletonAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_FIREBALL",
+                    "spellId": 70754,
+                    "conditions": [
+                        "!me->IsWithinMeleeRange(me->GetVictim())"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 897
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 2000,
+                    "max": 4000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 879,
+                    "schedule": 25,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 2000,
+                    "max": 4000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 898,
+                    "schedule": 27
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_LEY_WASTE",
+            "class": "npc_blazing_skeletonAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_LEY_WASTE",
+                    "spellId": 69325,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 901
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 880,
+                    "schedule": 26,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 902,
+                    "schedule": 28
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_GUT_SPRAY",
+            "class": "npc_gluttonous_abominationAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_GUT_SPRAY",
+                    "spellId": 70633,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 1080
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 13000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 1051,
+                    "schedule": 29,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 13000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 1081,
+                    "schedule": 30
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_INTRO_TALK",
+            "min": 15000,
+            "max": 15000,
+            "raw": "_events.ScheduleEvent(EVENT_INTRO_TALK, 15s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 319,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DREAM_PORTAL",
+            "min": 45000,
+            "max": 48000,
+            "raw": "_events.ScheduleEvent(EVENT_DREAM_PORTAL, 45s, 48s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "45s, 48s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 320,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 420000,
+            "max": 420000,
+            "raw": "_events.ScheduleEvent(EVENT_BERSERK, 7min)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "7min",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 322,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DREAM_SLIP",
+            "min": 3500,
+            "max": 3500,
+            "raw": "_events.ScheduleEvent(EVENT_DREAM_SLIP, 3500ms)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "3500ms",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "HealReceived",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthAbovePctHealed(100, heal) && !_done"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 340,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new DelayedCastEvent(summon, SPELL_SUMMON_DREAM_PORTAL, me->GetGUID(), 6s)",
+            "min": 15000,
+            "max": 15000,
+            "raw": "m_Events.AddEventAtOffset(new DelayedCastEvent(summon, SPELL_SUMMON_DREAM_PORTAL, me->GetGUID(), 6s), 15s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 405,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new AuraRemoveEvent(summon, SPELL_DREAM_PORTAL_VISUAL_PRE)",
+            "min": 15000,
+            "max": 15000,
+            "raw": "m_Events.AddEventAtOffset(new AuraRemoveEvent(summon, SPELL_DREAM_PORTAL_VISUAL_PRE), 15s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 406,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new DelayedCastEvent(summon, SPELL_SUMMON_NIGHTMARE_PORTAL, me->GetGUID(), 6s)",
+            "min": 15000,
+            "max": 15000,
+            "raw": "m_Events.AddEventAtOffset(new DelayedCastEvent(summon, SPELL_SUMMON_NIGHTMARE_PORTAL, me->GetGUID(), 6s), 15s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT)",
+                "summon->GetEntry() == NPC_NIGHTMARE_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 410,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new AuraRemoveEvent(summon, SPELL_NIGHTMARE_PORTAL_VISUAL_PRE)",
+            "min": 15000,
+            "max": 15000,
+            "raw": "m_Events.AddEventAtOffset(new AuraRemoveEvent(summon, SPELL_NIGHTMARE_PORTAL_VISUAL_PRE), 15s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT)",
+                "summon->GetEntry() == NPC_NIGHTMARE_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 411,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DREAM_PORTAL",
+            "min": 45000,
+            "max": 48000,
+            "raw": "_events.ScheduleEvent(EVENT_DREAM_PORTAL, 45s, 48s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "45s, 48s",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DREAM_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 446,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new ValithriaDespawner(me)",
+            "min": 5000,
+            "max": 5000,
+            "raw": "m_Events.AddEventAtOffset(new ValithriaDespawner(me), 5s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_DEATH"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 555,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GLUTTONOUS_ABOMINATION_SUMMONER",
+            "min": 5000,
+            "max": 5000,
+            "raw": "_events.ScheduleEvent(EVENT_GLUTTONOUS_ABOMINATION_SUMMONER, 5s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_ENTER_COMBAT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 594,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SUPPRESSER_SUMMONER",
+            "min": 10000,
+            "max": 10000,
+            "raw": "_events.ScheduleEvent(EVENT_SUPPRESSER_SUMMONER, 10s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "10s",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_ENTER_COMBAT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 595,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BLISTERING_ZOMBIE_SUMMONER",
+            "min": 15000,
+            "max": 15000,
+            "raw": "_events.ScheduleEvent(EVENT_BLISTERING_ZOMBIE_SUMMONER, 15s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_ENTER_COMBAT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 596,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_RISEN_ARCHMAGE_SUMMONER",
+            "min": 20000,
+            "max": 20000,
+            "raw": "_events.ScheduleEvent(EVENT_RISEN_ARCHMAGE_SUMMONER, 20s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_ENTER_COMBAT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 597,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BLAZING_SKELETON_SUMMONER",
+            "min": 30000,
+            "max": 30000,
+            "raw": "_events.ScheduleEvent(EVENT_BLAZING_SKELETON_SUMMONER, 30s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "30s",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_ENTER_COMBAT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 598,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_FROSTBOLT_VOLLEY",
+            "min": 5000,
+            "max": 15000,
+            "raw": "_events.ScheduleEvent(EVENT_FROSTBOLT_VOLLEY, 5s, 15s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "5s, 15s",
+            "class": "npc_risen_archmageAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 677,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MANA_VOID",
+            "min": 20000,
+            "max": 25000,
+            "raw": "_events.ScheduleEvent(EVENT_MANA_VOID, 20s, 25s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_risen_archmageAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 678,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_COLUMN_OF_FROST",
+            "min": 10000,
+            "max": 20000,
+            "raw": "_events.ScheduleEvent(EVENT_COLUMN_OF_FROST, 10s, 20s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 20s",
+            "class": "npc_risen_archmageAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 679,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new DelayedCastEvent(summon, SPELL_COLUMN_OF_FROST_DAMAGE, ObjectGuid::Empty, 8s)",
+            "min": 2000,
+            "max": 2000,
+            "raw": "m_Events.AddEventAtOffset(new DelayedCastEvent(summon, SPELL_COLUMN_OF_FROST_DAMAGE, ObjectGuid::Empty, 8s), 2s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "2s",
+            "class": "npc_risen_archmageAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "summon->GetEntry() == NPC_COLUMN_OF_FROST"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 712,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_FROSTBOLT_VOLLEY",
+            "min": 8000,
+            "max": 15000,
+            "raw": "_events.ScheduleEvent(EVENT_FROSTBOLT_VOLLEY, 8s, 15s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "8s, 15s",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_FROSTBOLT_VOLLEY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 736,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MANA_VOID",
+            "min": 20000,
+            "max": 25000,
+            "raw": "_events.ScheduleEvent(EVENT_MANA_VOID, 20s, 25s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MANA_VOID"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 741,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_COLUMN_OF_FROST",
+            "min": 15000,
+            "max": 25000,
+            "raw": "_events.ScheduleEvent(EVENT_COLUMN_OF_FROST, 15s, 25s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 25s",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_COLUMN_OF_FROST"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 746,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CHECK_PLAYER",
+            "min": 750,
+            "max": 750,
+            "raw": "_events.ScheduleEvent(EVENT_CHECK_PLAYER, 750ms)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "750ms",
+            "class": "npc_valithria_cloudAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 816,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_EXPLODE",
+            "min": 500,
+            "max": 500,
+            "raw": "_events.ScheduleEvent(EVENT_EXPLODE, 500ms)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "500ms",
+            "class": "npc_valithria_cloudAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CHECK_PLAYER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->SelectNearestPlayer(5.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 837,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CHECK_PLAYER",
+            "min": 750,
+            "max": 750,
+            "raw": "_events.ScheduleEvent(EVENT_CHECK_PLAYER, 750ms)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "750ms",
+            "class": "npc_valithria_cloudAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CHECK_PLAYER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->SelectNearestPlayer(5.0f)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 839,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_FIREBALL",
+            "min": 2000,
+            "max": 4000,
+            "raw": "_events.ScheduleEvent(EVENT_FIREBALL, 2s, 4s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "2s, 4s",
+            "class": "npc_blazing_skeletonAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 879,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_LEY_WASTE",
+            "min": 15000,
+            "max": 20000,
+            "raw": "_events.ScheduleEvent(EVENT_LEY_WASTE, 15s, 20s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "npc_blazing_skeletonAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 880,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_FIREBALL",
+            "min": 2000,
+            "max": 4000,
+            "raw": "_events.ScheduleEvent(EVENT_FIREBALL, 2s, 4s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "2s, 4s",
+            "class": "npc_blazing_skeletonAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_FIREBALL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 898,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_LEY_WASTE",
+            "min": 15000,
+            "max": 20000,
+            "raw": "_events.ScheduleEvent(EVENT_LEY_WASTE, 15s, 20s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "npc_blazing_skeletonAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_LEY_WASTE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 902,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GUT_SPRAY",
+            "min": 10000,
+            "max": 13000,
+            "raw": "_events.ScheduleEvent(EVENT_GUT_SPRAY, 10s, 13s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 13s",
+            "class": "npc_gluttonous_abominationAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1051,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GUT_SPRAY",
+            "min": 10000,
+            "max": 13000,
+            "raw": "_events.ScheduleEvent(EVENT_GUT_SPRAY, 10s, 13s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 13s",
+            "class": "npc_gluttonous_abominationAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GUT_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1081,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_CORRUPTION_VALITHRIA",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_CORRUPTION_VALITHRIA)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "HealReceived",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthAbovePctHealed(100, heal) && !_done"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 337,
+            "spellId": 70904
+        },
+        {
+            "spell": "SPELL_ACHIEVEMENT_CHECK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_ACHIEVEMENT_CHECK, true)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "HealReceived",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthAbovePctHealed(100, heal) && !_done"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 338,
+            "spellId": 72706
+        },
+        {
+            "spell": "SPELL_DREAMWALKERS_RAGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell((Unit*)nullptr, SPELL_DREAMWALKERS_RAGE, false)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "HealReceived",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthAbovePctHealed(100, heal) && !_done"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 339,
+            "spellId": 71189
+        },
+        {
+            "spell": "SPELL_CLEAR_ALL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_CLEAR_ALL, true)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == SPELL_DREAM_SLIP"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 385,
+            "spellId": 71721
+        },
+        {
+            "spell": "SPELL_AWARD_REPUTATION_BOSS_KILL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_AWARD_REPUTATION_BOSS_KILL, true)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == SPELL_DREAM_SLIP"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 386,
+            "spellId": 73843
+        },
+        {
+            "spell": "SPELL_SPAWN_CHEST",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "lichKing->CastSpell(lichKing, SPELL_SPAWN_CHEST, false)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == SPELL_DREAM_SLIP",
+                "Creature* lichKing = _instance->GetCreature(DATA_VALITHRIA_LICH_KING)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 395,
+            "spellId": 71207
+        },
+        {
+            "spell": "SPELL_SUMMON_DREAM_PORTAL",
+            "role": "cast",
+            "call": "DelayedCastEvent",
+            "raw": "summon->m_Events.AddEventAtOffset(new DelayedCastEvent(summon, SPELL_SUMMON_DREAM_PORTAL, me->GetGUID(), 6s), 15s)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 405,
+            "spellId": 71305
+        },
+        {
+            "spell": "SPELL_DREAM_PORTAL_VISUAL_PRE",
+            "role": "remove",
+            "call": "AuraRemoveEvent",
+            "raw": "summon->m_Events.AddEventAtOffset(new AuraRemoveEvent(summon, SPELL_DREAM_PORTAL_VISUAL_PRE), 15s)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 406,
+            "spellId": 71304
+        },
+        {
+            "spell": "SPELL_SUMMON_NIGHTMARE_PORTAL",
+            "role": "cast",
+            "call": "DelayedCastEvent",
+            "raw": "summon->m_Events.AddEventAtOffset(new DelayedCastEvent(summon, SPELL_SUMMON_NIGHTMARE_PORTAL, me->GetGUID(), 6s), 15s)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT)",
+                "summon->GetEntry() == NPC_NIGHTMARE_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 410,
+            "spellId": 71987
+        },
+        {
+            "spell": "SPELL_NIGHTMARE_PORTAL_VISUAL_PRE",
+            "role": "remove",
+            "call": "AuraRemoveEvent",
+            "raw": "summon->m_Events.AddEventAtOffset(new AuraRemoveEvent(summon, SPELL_NIGHTMARE_PORTAL_VISUAL_PRE), 15s)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(summon->GetEntry() == NPC_DREAM_PORTAL_PRE_EFFECT)",
+                "summon->GetEntry() == NPC_NIGHTMARE_PORTAL_PRE_EFFECT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 411,
+            "spellId": 71986
+        },
+        {
+            "spell": "SPELL_PRE_SUMMON_DREAM_PORTAL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_PRE_SUMMON_DREAM_PORTAL, true)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DREAM_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 445,
+            "spellId": 72224
+        },
+        {
+            "spell": "SPELL_DREAM_SLIP",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_DREAM_SLIP, false)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DREAM_SLIP"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 449,
+            "spellId": 71196
+        },
+        {
+            "spell": "SPELL_TIMER_GLUTTONOUS_ABOMINATION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TIMER_GLUTTONOUS_ABOMINATION, false)",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GLUTTONOUS_ABOMINATION_SUMMONER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 627,
+            "spellId": 70915
+        },
+        {
+            "spell": "SPELL_TIMER_SUPPRESSER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TIMER_SUPPRESSER, false)",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUPPRESSER_SUMMONER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 630,
+            "spellId": 70912
+        },
+        {
+            "spell": "SPELL_TIMER_BLISTERING_ZOMBIE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TIMER_BLISTERING_ZOMBIE, false)",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLISTERING_ZOMBIE_SUMMONER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 633,
+            "spellId": 70914
+        },
+        {
+            "spell": "SPELL_TIMER_RISEN_ARCHMAGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TIMER_RISEN_ARCHMAGE, false)",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_RISEN_ARCHMAGE_SUMMONER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 636,
+            "spellId": 70916
+        },
+        {
+            "spell": "SPELL_TIMER_BLAZING_SKELETON",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_TIMER_BLAZING_SKELETON, false)",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BLAZING_SKELETON_SUMMONER"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 639,
+            "spellId": 70913
+        },
+        {
+            "spell": "SPELL_COLUMN_OF_FROST_DAMAGE",
+            "role": "cast",
+            "call": "DelayedCastEvent",
+            "raw": "summon->m_Events.AddEventAtOffset(new DelayedCastEvent(summon, SPELL_COLUMN_OF_FROST_DAMAGE, ObjectGuid::Empty, 8s), 2s)",
+            "class": "npc_risen_archmageAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "summon->GetEntry() == NPC_COLUMN_OF_FROST"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 712,
+            "spellId": 70702
+        },
+        {
+            "spell": "SPELL_CORRUPTION",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_CORRUPTION)",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->IsInCombat() && me->IsAlive() && _isInitialArchmage && !me->GetCurrentSpell(CURRENT_CHANNELED_SPELL)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 720,
+            "spellId": 70602
+        },
+        {
+            "spell": "SPELL_FROSTBOLT_VOLLEY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_FROSTBOLT_VOLLEY, false)",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_FROSTBOLT_VOLLEY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 735,
+            "spellId": 70759
+        },
+        {
+            "spell": "SPELL_MANA_VOID",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_MANA_VOID, false)",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MANA_VOID"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, ManaVoidSelector(me))"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 740,
+            "spellId": 71179
+        },
+        {
+            "spell": "SPELL_COLUMN_OF_FROST",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_COLUMN_OF_FROST, false)",
+            "class": "npc_risen_archmageAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_COLUMN_OF_FROST"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, -10.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 745,
+            "spellId": 70704
+        },
+        {
+            "spell": "SPELL_EMERALD_VIGOR",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_EMERALD_VIGOR, false, nullptr, nullptr, _instance->GetGuidData(DATA_VALITHRIA_DREAMWALKER))",
+            "class": "npc_valithria_cloudAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_EXPLODE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 846,
+            "spellId": 70873
+        },
+        {
+            "spell": "SPELL_FIREBALL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_FIREBALL, false)",
+            "class": "npc_blazing_skeletonAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_FIREBALL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->IsWithinMeleeRange(me->GetVictim())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 897,
+            "spellId": 70754
+        },
+        {
+            "spell": "SPELL_LEY_WASTE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_LEY_WASTE, false)",
+            "class": "npc_blazing_skeletonAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_LEY_WASTE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 901,
+            "spellId": 69325
+        },
+        {
+            "spell": "SPELL_SUPPRESSION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell((Unit*)nullptr, SPELL_SUPPRESSION, false)",
+            "class": "npc_suppresserAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!me->HasUnitState(UNIT_STATE_CASTING) && !me->isMoving() && me->IsWithinMeleeRange(me->GetVictim())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 962,
+            "spellId": 70588
+        },
+        {
+            "spell": "SPELL_ACID_BURST",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_ACID_BURST, false)",
+            "class": "npc_blistering_zombieAI",
+            "method": "DamageTaken",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "dmg >= me->GetHealth()",
+                "!casted"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1000,
+            "spellId": 70744
+        },
+        {
+            "spell": "SPELL_ROT_WORM_SPAWNER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_ROT_WORM_SPAWNER, true)",
+            "class": "npc_gluttonous_abominationAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1064,
+            "spellId": 70675
+        },
+        {
+            "spell": "SPELL_GUT_SPRAY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_GUT_SPRAY, false)",
+            "class": "npc_gluttonous_abominationAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GUT_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1080,
+            "spellId": 70633
+        },
+        {
+            "spell": "SPELL_RECENTLY_SPAWNED",
+            "role": "ref",
+            "call": "UnitAuraCheck",
+            "raw": "targets.remove_if(Acore::UnitAuraCheck(true, SPELL_RECENTLY_SPAWNED))",
+            "class": "spell_dreamwalker_summoner",
+            "method": "FilterTargets",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1248,
+            "spellId": 72954
+        },
+        {
+            "spell": "SPELL_SUMMON_SUPPRESSER",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_SUMMON_SUPPRESSER })",
+            "class": "spell_dreamwalker_summon_suppresser_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1283,
+            "spellId": 70936
+        },
+        {
+            "spell": "SPELL_RECENTLY_SPAWNED",
+            "role": "ref",
+            "call": "UnitAuraCheck",
+            "raw": "summoners.remove_if(Acore::UnitAuraCheck(true, SPELL_RECENTLY_SPAWNED))",
+            "class": "spell_dreamwalker_summon_suppresser_aura",
+            "method": "PeriodicTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1296,
+            "spellId": 72954
+        },
+        {
+            "spell": "SPELL_SUMMON_SUPPRESSER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(summoners.front(), SPELL_SUMMON_SUPPRESSER, true)",
+            "class": "spell_dreamwalker_summon_suppresser_aura",
+            "method": "PeriodicTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1306,
+            "spellId": 70936
+        },
+        {
+            "spell": "SPELL_SUMMON_SUPPRESSER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "caster->CastSpell(summoners.back(), SPELL_SUMMON_SUPPRESSER, true)",
+            "class": "spell_dreamwalker_summon_suppresser_aura",
+            "method": "PeriodicTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 1308,
+            "spellId": 70936
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_VALITHRIA_SUCCESS",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_SUCCESS)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "HealReceived",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthAbovePctHealed(100, heal) && !_done"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 335,
+            "group": 7,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 7,
+                    "id": 0,
+                    "text": "I AM RENEWED! Ysera grant me the favor to lay these foul creatures to rest!",
+                    "type": "yell",
+                    "sound": 17071,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_SUCCESS"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALITHRIA_75_PERCENT",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_75_PERCENT)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "HealReceived",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(me->HealthAbovePctHealed(100, heal) && !_done)",
+                "!_over75PercentTalkDone && me->HealthAbovePctHealed(75, heal)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 347,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 2,
+                    "id": 0,
+                    "text": "My strength is returning. Press on, heroes!",
+                    "type": "yell",
+                    "sound": 17070,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_75_PERCENT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALITHRIA_25_PERCENT",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_25_PERCENT)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DamageTaken",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthBelowPctDamaged(25, damage)",
+                "!_under25PercentTalkDone"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 363,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 3,
+                    "id": 0,
+                    "text": "I will not last much longer!",
+                    "type": "yell",
+                    "sound": 17069,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_25_PERCENT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALITHRIA_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_DEATH)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DamageTaken",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthBelowPctDamaged(25, damage)",
+                "damage >= me->GetHealth()",
+                "!_justDied"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 372,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 4,
+                    "id": 0,
+                    "text": "Forgive me for what I do! I... cannot... stop... ONLY NIGHTMARES REMAIN!",
+                    "type": "yell",
+                    "sound": 17072,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALITHRIA_ENTER_COMBAT",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_ENTER_COMBAT)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INTRO_TALK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 436,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Heroes, lend me your aid. I... I cannot hold them off much longer. You must heal my wounds!",
+                    "type": "yell",
+                    "sound": 17064,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_ENTER_COMBAT"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALITHRIA_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_BERSERK)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 439,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 6,
+                    "id": 0,
+                    "text": "FAILURES!",
+                    "type": "yell",
+                    "sound": 17067,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALITHRIA_DREAM_PORTAL",
+            "receiver": null,
+            "raw": "Talk(SAY_VALITHRIA_DREAM_PORTAL)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DREAM_PORTAL"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 443,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 36789,
+                    "group": 1,
+                    "id": 0,
+                    "text": "I have opened a portal into the Dream. Your salvation lies within, heroes...",
+                    "type": "yell",
+                    "sound": 17068,
+                    "comment": "Valithria Dreamwalker - SAY_VALITHRIA_DREAM_PORTAL"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_LICH_KING_INTRO",
+            "receiver": null,
+            "raw": "Talk(SAY_LICH_KING_INTRO)",
+            "class": "npc_the_lich_king_controllerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_ENTER_COMBAT"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 592,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 38153,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Intruders have breached the inner sanctum. Hasten the destruction of the green dragon! Leave only bones and sinew for the reanimation!",
+                    "type": "yell",
+                    "sound": 17251,
+                    "comment": "Lich King for Valithria Dreamwalker - AGGRO"
+                }
+            ],
+            "matchedBy": "class"
+        }
+    ],
+    "actions": [
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_DEATH"
+            ],
+            "receiver": "trigger",
+            "raw": "AI()->DoAction(ACTION_DEATH)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DamageTaken",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->HealthBelowPctDamaged(25, damage)",
+                "damage >= me->GetHealth()",
+                "!_justDied",
+                "Creature* trigger = _instance->GetCreature(DATA_VALITHRIA_TRIGGER)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 375
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_WEEKLY_QUEST_ID",
+                "0"
+            ],
+            "receiver": "_instance",
+            "raw": "_instance->SetData(DATA_WEEKLY_QUEST_ID, 0)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == SPELL_DREAM_SLIP"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 397
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_SETUP_ARCHMAGES",
+                "pred"
+            ],
+            "receiver": "summons",
+            "raw": "summons.DoAction(ACTION_SETUP_ARCHMAGES, pred)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 505
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_VALITHRIA_DREAMWALKER",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_VALITHRIA_DREAMWALKER, IN_PROGRESS)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "JustEnteredCombat",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 524
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_ENTER_COMBAT"
+            ],
+            "receiver": "valithria",
+            "raw": "AI()->DoAction(ACTION_ENTER_COMBAT)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "JustEnteredCombat",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* valithria = instance->GetCreature(DATA_VALITHRIA_DREAMWALKER)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 526
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_ENTER_COMBAT"
+            ],
+            "receiver": "lichKing",
+            "raw": "AI()->DoAction(ACTION_ENTER_COMBAT)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "JustEnteredCombat",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* lichKing = instance->GetCreature(DATA_VALITHRIA_LICH_KING)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 529
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_ENTER_COMBAT",
+                "pred"
+            ],
+            "receiver": "summons",
+            "raw": "summons.DoAction(ACTION_ENTER_COMBAT, pred)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "JustEnteredCombat",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 532
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_DEATH"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_DEATH)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "JustExitedCombat",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 547
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_VALITHRIA_DREAMWALKER",
+                "NOT_STARTED"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_VALITHRIA_DREAMWALKER, NOT_STARTED)",
+            "class": "npc_green_dragon_combat_triggerAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == ACTION_DEATH"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 554
+        }
+    ],
+    "phaseTransitions": [
+        {
+            "trigger": {
+                "type": "health",
+                "below": 25,
+                "raw": "me->HealthBelowPctDamaged(25, damage)"
+            },
+            "class": "boss_valithria_dreamwalkerAI",
+            "method": "DamageTaken",
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 363,
+            "actions": [
+                {
+                    "type": "talk",
+                    "text": "SAY_VALITHRIA_25_PERCENT",
+                    "say": "I will not last much longer!",
+                    "textType": "yell",
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 363
+                },
+                {
+                    "type": "talk",
+                    "text": "SAY_VALITHRIA_DEATH",
+                    "say": "Forgive me for what I do! I... cannot... stop... ONLY NIGHTMARES REMAIN!",
+                    "textType": "yell",
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 372
+                },
+                {
+                    "type": "call",
+                    "call": "DoAction",
+                    "args": [
+                        "ACTION_DEATH"
+                    ],
+                    "receiver": "trigger",
+                    "file": "boss_valithria_dreamwalker.cpp",
+                    "line": 375
+                }
+            ]
+        }
+    ],
+    "difficultyBranches": [
+        {
+            "kind": "raid_mode",
+            "values": {
+                "10N": "3",
+                "25N": "8",
+                "10H": "3",
+                "25H": "8"
+            },
+            "raw": "boss_valithria_dreamwalkerAI(Creature* creature) : ScriptedAI(creature), _instance(creature->GetInstanceScript()), _portalCount(RAID_MODE<uint32>(3, 8, 3, 8))",
+            "class": "boss_valithria_dreamwalkerAI",
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 286
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "min": 420000,
+            "max": 420000,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "_events.ScheduleEvent(EVENT_BERSERK, 7min)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 322
+        },
+        {
+            "kind": "talk",
+            "text": "SAY_VALITHRIA_DREAM_PORTAL",
+            "difficulty": [
+                "10N",
+                "25N"
+            ],
+            "conditions": [
+                "!IsHeroic()"
+            ],
+            "raw": "Talk(SAY_VALITHRIA_DREAM_PORTAL)",
+            "class": "boss_valithria_dreamwalkerAI",
+            "file": "boss_valithria_dreamwalker.cpp",
+            "line": 443
+        }
+    ],
+    "unparsed": []
+}

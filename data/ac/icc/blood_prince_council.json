@@ -1,0 +1,5557 @@
+{
+    "raid": "icc",
+    "boss": "blood_prince_council",
+    "name": "Blood Prince Council",
+    "npcId": 37970,
+    "npcIds": [
+        37970,
+        37972,
+        37973
+    ],
+    "order": 8,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_blood_prince_council.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "StandUpEvent",
+            "base": "BasicEvent",
+            "scriptName": "StandUpEvent",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 156
+        },
+        {
+            "name": "ShockVortexExplodeEvent",
+            "base": "BasicEvent",
+            "scriptName": "ShockVortexExplodeEvent",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 171
+        },
+        {
+            "name": "boss_prince_keleseth_icc",
+            "base": "CreatureScript",
+            "scriptName": "boss_prince_keleseth_icc",
+            "npcIds": [
+                37972
+            ],
+            "npcNames": [
+                "Prince Keleseth"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 190
+        },
+        {
+            "name": "boss_prince_kelesethAI",
+            "base": "ScriptedAI",
+            "scriptName": "boss_prince_keleseth_icc",
+            "npcIds": [
+                37972
+            ],
+            "npcNames": [
+                "Prince Keleseth"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 195
+        },
+        {
+            "name": "boss_prince_taldaram_icc",
+            "base": "CreatureScript",
+            "scriptName": "boss_prince_taldaram_icc",
+            "npcIds": [
+                37973
+            ],
+            "npcNames": [
+                "Prince Taldaram"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 456
+        },
+        {
+            "name": "boss_prince_taldaramAI",
+            "base": "ScriptedAI",
+            "scriptName": "boss_prince_taldaram_icc",
+            "npcIds": [
+                37973
+            ],
+            "npcNames": [
+                "Prince Taldaram"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 461
+        },
+        {
+            "name": "boss_prince_valanar_icc",
+            "base": "CreatureScript",
+            "scriptName": "boss_prince_valanar_icc",
+            "npcIds": [
+                37970
+            ],
+            "npcNames": [
+                "Prince Valanar"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 745
+        },
+        {
+            "name": "boss_prince_valanarAI",
+            "base": "BossAI",
+            "scriptName": "boss_prince_valanar_icc",
+            "npcIds": [
+                37970
+            ],
+            "npcNames": [
+                "Prince Valanar"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 750
+        },
+        {
+            "name": "npc_blood_queen_lana_thel",
+            "base": "CreatureScript",
+            "scriptName": "npc_blood_queen_lana_thel",
+            "npcIds": [
+                38004
+            ],
+            "npcNames": [
+                "Blood-Queen Lana'thel"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1094
+        },
+        {
+            "name": "npc_blood_queen_lana_thelAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_blood_queen_lana_thel",
+            "npcIds": [
+                38004
+            ],
+            "npcNames": [
+                "Blood-Queen Lana'thel"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1099
+        },
+        {
+            "name": "npc_dark_nucleus",
+            "base": "CreatureScript",
+            "scriptName": "npc_dark_nucleus",
+            "npcIds": [
+                38369
+            ],
+            "npcNames": [
+                "Dark Nucleus"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1197
+        },
+        {
+            "name": "npc_dark_nucleusAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_dark_nucleus",
+            "npcIds": [
+                38369
+            ],
+            "npcNames": [
+                "Dark Nucleus"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1202
+        },
+        {
+            "name": "npc_ball_of_flame",
+            "base": "CreatureScript",
+            "scriptName": "npc_ball_of_flame",
+            "npcIds": [
+                38332,
+                38451
+            ],
+            "npcNames": [
+                "Ball of Flame",
+                "Ball of Inferno Flame"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1274
+        },
+        {
+            "name": "npc_ball_of_flameAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_ball_of_flame",
+            "npcIds": [
+                38332,
+                38451
+            ],
+            "npcNames": [
+                "Ball of Flame",
+                "Ball of Inferno Flame"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1279
+        },
+        {
+            "name": "npc_kinetic_bomb",
+            "base": "CreatureScript",
+            "scriptName": "npc_kinetic_bomb",
+            "npcIds": [
+                38454
+            ],
+            "npcNames": [
+                "Kinetic Bomb"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1379
+        },
+        {
+            "name": "npc_kinetic_bombAI",
+            "base": "NullCreatureAI",
+            "scriptName": "npc_kinetic_bomb",
+            "npcIds": [
+                38454
+            ],
+            "npcNames": [
+                "Kinetic Bomb"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1384
+        },
+        {
+            "name": "spell_blood_council_shadow_prison_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_blood_council_shadow_prison_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1466
+        },
+        {
+            "name": "spell_blood_council_shadow_prison_damage",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_council_shadow_prison_damage",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1489
+        },
+        {
+            "name": "spell_taldaram_glittering_sparks",
+            "base": "SpellScript",
+            "scriptName": "spell_taldaram_glittering_sparks",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1510
+        },
+        {
+            "name": "spell_taldaram_summon_flame_ball",
+            "base": "SpellScript",
+            "scriptName": "spell_taldaram_summon_flame_ball",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1526
+        },
+        {
+            "name": "spell_taldaram_ball_of_inferno_flame",
+            "base": "SpellScript",
+            "scriptName": "spell_taldaram_ball_of_inferno_flame",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1552
+        },
+        {
+            "name": "spell_taldaram_ball_of_inferno_flame_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_taldaram_ball_of_inferno_flame_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1568
+        },
+        {
+            "name": "spell_valanar_kinetic_bomb",
+            "base": "SpellScript",
+            "scriptName": "spell_valanar_kinetic_bomb",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1583
+        },
+        {
+            "name": "spell_valanar_kinetic_bomb_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_valanar_kinetic_bomb_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1602
+        },
+        {
+            "name": "spell_valanar_kinetic_bomb_absorb_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_valanar_kinetic_bomb_absorb_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1632
+        },
+        {
+            "name": "spell_valanar_kinetic_bomb_knockback",
+            "base": "SpellScript",
+            "scriptName": "spell_valanar_kinetic_bomb_knockback",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1649
+        },
+        {
+            "name": "spell_valanar_kinetic_bomb_summon",
+            "base": "SpellScript",
+            "scriptName": "spell_valanar_kinetic_bomb_summon",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1670
+        },
+        {
+            "name": "spell_blood_council_summon_shadow_resonance",
+            "base": "SpellScript",
+            "scriptName": "spell_blood_council_summon_shadow_resonance",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1691
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_FEIGN_DEATH": {
+                "value": 71598,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 62,
+                "spell": {
+                    "id": 71598,
+                    "name": "Feign Death",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_OOC_INVOCATION_VISUAL": {
+                "value": 70934,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 63,
+                "spell": {
+                    "id": 70934,
+                    "name": "Invocation of Blood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71582
+                    ]
+                }
+            },
+            "SPELL_INVOCATION_VISUAL_ACTIVE": {
+                "value": 71596,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 64,
+                "spell": {
+                    "id": 71596,
+                    "name": "Invocation of Blood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71582
+                    ]
+                }
+            },
+            "SPELL_INVOCATION_OF_BLOOD_KELESETH": {
+                "value": 70981,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 65,
+                "spell": {
+                    "id": 70981,
+                    "name": "Invocation of Blood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70983
+                    ]
+                }
+            },
+            "SPELL_INVOCATION_OF_BLOOD_TALDARAM": {
+                "value": 70982,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 66,
+                "spell": {
+                    "id": 70982,
+                    "name": "Invocation of Blood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70983
+                    ]
+                }
+            },
+            "SPELL_INVOCATION_OF_BLOOD_VALANAR": {
+                "value": 70952,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 70952,
+                    "name": "Invocation of Blood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70983
+                    ]
+                }
+            },
+            "SPELL_SHADOW_PRISON": {
+                "value": 72998,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 70,
+                "spell": {
+                    "id": 72998,
+                    "name": "Shadow Prison",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHADOW_PRISON_DAMAGE": {
+                "value": 72999,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 71,
+                "spell": {
+                    "id": 72999,
+                    "name": "Shadow Prison",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 10000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHADOW_PRISON_DUMMY": {
+                "value": 73001,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 72,
+                "spell": {
+                    "id": 73001,
+                    "name": "Shadow Prison",
+                    "client": true,
+                    "castTime": 2500,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHADOW_RESONANCE": {
+                "value": 71943,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 75,
+                "spell": {
+                    "id": 71943,
+                    "name": "Shadow Resonance",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 75000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHADOW_LANCE": {
+                "value": 71405,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 76,
+                "spell": {
+                    "id": 71405,
+                    "name": "Shadow Lance",
+                    "client": true,
+                    "castTime": 1500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71405,
+                        "25N": 72804,
+                        "10H": 72805,
+                        "25H": 72806
+                    }
+                }
+            },
+            "SPELL_EMPOWERED_SHADOW_LANCE": {
+                "value": 71815,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 77,
+                "spell": {
+                    "id": 71815,
+                    "name": "Empowered Shadow Lance",
+                    "client": true,
+                    "castTime": 1500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71815,
+                        "25N": 72809,
+                        "10H": 72810,
+                        "25H": 72811
+                    }
+                }
+            },
+            "SPELL_SHADOW_RESONANCE_AURA": {
+                "value": 72980,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 80,
+                "spell": {
+                    "id": 72980,
+                    "name": "Shadow Resonance",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHADOW_RESONANCE_RESIST": {
+                "value": 71822,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 81,
+                "spell": {
+                    "id": 71822,
+                    "name": "Shadow Resonance",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_GLITTERING_SPARKS": {
+                "value": 71806,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 84,
+                "spell": {
+                    "id": 71806,
+                    "name": "Glittering Sparks",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CONJURE_FLAME": {
+                "value": 71718,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 85,
+                "spell": {
+                    "id": 71718,
+                    "name": "Conjure Flame",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": null,
+                    "cooldown": 10000
+                }
+            },
+            "SPELL_CONJURE_EMPOWERED_FLAME": {
+                "value": 72040,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 86,
+                "spell": {
+                    "id": 72040,
+                    "name": "Conjure Empowered Flame",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": null,
+                    "cooldown": 10000
+                }
+            },
+            "SPELL_FLAME_SPHERE_SPAWN_EFFECT": {
+                "value": 55891,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 89,
+                "spell": {
+                    "id": 55891,
+                    "name": "Flame Sphere Spawn Effect",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BALL_OF_FLAMES_VISUAL": {
+                "value": 71706,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 90,
+                "spell": {
+                    "id": 71706,
+                    "name": "Ball of Flames Visual",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BALL_OF_FLAMES": {
+                "value": 71714,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 91,
+                "spell": {
+                    "id": 71714,
+                    "name": "Ball of Flames",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_FLAMES": {
+                "value": 71393,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 92,
+                "spell": {
+                    "id": 71393,
+                    "name": "Flames",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71393,
+                        "25N": 72789,
+                        "10H": 72790,
+                        "25H": 72791
+                    }
+                }
+            },
+            "SPELL_FLAME_SPHERE_DEATH_EFFECT": {
+                "value": 55947,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 93,
+                "spell": {
+                    "id": 55947,
+                    "name": "Flame Sphere Death Effect",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BALL_OF_FLAMES_PROC": {
+                "value": 71756,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 96,
+                "spell": {
+                    "id": 71756,
+                    "name": "Ball of Flames Proc",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 71756,
+                        "25N": 72782,
+                        "10H": 72783,
+                        "25H": 72784
+                    }
+                }
+            },
+            "SPELL_BALL_OF_FLAMES_PERIODIC": {
+                "value": 71709,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 97,
+                "spell": {
+                    "id": 71709,
+                    "name": "Ball of Flames Periodic",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71708
+                    ]
+                }
+            },
+            "SPELL_KINETIC_BOMB_TARGET": {
+                "value": 72053,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 100,
+                "spell": {
+                    "id": 72053,
+                    "name": "Kinetic Bomb",
+                    "client": true,
+                    "castTime": 1500,
+                    "duration": 70000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_KINETIC_BOMB": {
+                "value": 72080,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 101,
+                "spell": {
+                    "id": 72080,
+                    "name": "Kinetic Bomb",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 70000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHOCK_VORTEX": {
+                "value": 72037,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 102,
+                "spell": {
+                    "id": 72037,
+                    "name": "Shock Vortex",
+                    "client": true,
+                    "castTime": 1500,
+                    "duration": 30000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_EMPOWERED_SHOCK_VORTEX": {
+                "value": 72039,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 103,
+                "spell": {
+                    "id": 72039,
+                    "name": "Empowered Shock Vortex",
+                    "client": true,
+                    "castTime": 4500,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        72038
+                    ],
+                    "variants": {
+                        "10N": 72039,
+                        "25N": 73037,
+                        "10H": 73038,
+                        "25H": 73039
+                    }
+                }
+            },
+            "SPELL_REMOVE_EMPOWERED_BLOOD": {
+                "value": 72131,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 104,
+                "spell": {
+                    "id": 72131,
+                    "name": "Remove Empowered Blood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_CLEAR_ALL_STATUS_AILMENTS": {
+                "value": 70939,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 105,
+                "spell": {
+                    "id": 70939,
+                    "name": "Blood Queen Lana'thel - Clear all Status Ailments",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_UNSTABLE": {
+                "value": 72059,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 108,
+                "spell": {
+                    "id": 72059,
+                    "name": "Unstable",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 60000,
+                    "cooldown": 0,
+                    "triggers": [
+                        72087
+                    ]
+                }
+            },
+            "SPELL_KINETIC_BOMB_VISUAL": {
+                "value": 72054,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 109,
+                "spell": {
+                    "id": 72054,
+                    "name": "Kinetic Bomb Visual",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_KINETIC_BOMB_EXPLOSION": {
+                "value": 72052,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 110,
+                "spell": {
+                    "id": 72052,
+                    "name": "Kinetic Bomb",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 72052,
+                        "25N": 72800,
+                        "10H": 72801,
+                        "25H": 72802
+                    }
+                }
+            },
+            "SPELL_KINETIC_BOMB_KNOCKBACK": {
+                "value": 72087,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 111,
+                "spell": {
+                    "id": 72087,
+                    "name": "Kinetic Bomb Knockback",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 3000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_SHOCK_VORTEX_PERIODIC": {
+                "value": 71945,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 114,
+                "spell": {
+                    "id": 71945,
+                    "name": "Shock Vortex",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        71944
+                    ]
+                }
+            },
+            "SPELL_SHOCK_VORTEX_DUMMY": {
+                "value": 72633,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 115,
+                "spell": {
+                    "id": 72633,
+                    "name": "Shock Vortex",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_BERSERK": {
+                "value": 26662,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 26662,
+                    "name": "Berserk",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 300000,
+                    "cooldown": 0,
+                    "triggers": [
+                        64112
+                    ]
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_NONE": {
+                "value": 0,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 120
+            },
+            "EVENT_INTRO_1": {
+                "value": 1,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 121
+            },
+            "EVENT_INTRO_2": {
+                "value": 2,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 122
+            },
+            "EVENT_INVOCATION_OF_BLOOD": {
+                "value": 3,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 124
+            },
+            "EVENT_BERSERK": {
+                "value": 4,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 125
+            },
+            "EVENT_SHADOW_RESONANCE": {
+                "value": 5,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 128
+            },
+            "EVENT_GLITTERING_SPARKS": {
+                "value": 6,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 131
+            },
+            "EVENT_CONJURE_FLAME": {
+                "value": 7,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 132
+            },
+            "EVENT_KINETIC_BOMB": {
+                "value": 8,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 135
+            },
+            "EVENT_SHOCK_VORTEX": {
+                "value": 9,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 136
+            },
+            "EVENT_BOMB_DESPAWN": {
+                "value": 10,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 137
+            },
+            "EVENT_CONTINUE_FALLING": {
+                "value": 11,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 138
+            }
+        },
+        "texts": {
+            "SAY_INTRO_1": {
+                "value": 0,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 30
+            },
+            "SAY_INTRO_2": {
+                "value": 1,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 31
+            },
+            "SAY_KELESETH_INVOCATION": {
+                "value": 0,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 34
+            },
+            "EMOTE_KELESETH_INVOCATION": {
+                "value": 1,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 35
+            },
+            "SAY_KELESETH_SPECIAL": {
+                "value": 2,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 36
+            },
+            "SAY_KELESETH_KILL": {
+                "value": 3,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 37
+            },
+            "EMOTE_KELESETH_BERSERK": {
+                "value": 4,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 38
+            },
+            "SAY_KELESETH_DEATH": {
+                "value": 5,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 39
+            },
+            "SAY_TALDARAM_INVOCATION": {
+                "value": 0,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 42
+            },
+            "EMOTE_TALDARAM_INVOCATION": {
+                "value": 1,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 43
+            },
+            "SAY_TALDARAM_SPECIAL": {
+                "value": 2,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 44
+            },
+            "EMOTE_TALDARAM_FLAME": {
+                "value": 3,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 45
+            },
+            "SAY_TALDARAM_KILL": {
+                "value": 4,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 46
+            },
+            "EMOTE_TALDARAM_BERSERK": {
+                "value": 5,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 47
+            },
+            "EMOTE_TALDARAM_DEATH": {
+                "value": 6,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 48
+            },
+            "SAY_VALANAR_INVOCATION": {
+                "value": 0,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 51
+            },
+            "EMOTE_VALANAR_INVOCATION": {
+                "value": 1,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 52
+            },
+            "SAY_VALANAR_SPECIAL": {
+                "value": 2,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 53
+            },
+            "EMOTE_VALANAR_SHOCK_VORTEX": {
+                "value": 3,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 54
+            },
+            "SAY_VALANAR_KILL": {
+                "value": 4,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 55
+            },
+            "SAY_VALANAR_BERSERK": {
+                "value": 5,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 56
+            },
+            "SAY_VALANAR_DEATH": {
+                "value": 6,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 57
+            }
+        },
+        "actions": {
+            "ACTION_STAND_UP": {
+                "value": 1,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 143
+            },
+            "ACTION_CAST_INVOCATION": {
+                "value": 2,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 144
+            },
+            "ACTION_REMOVE_INVOCATION": {
+                "value": 3,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 145
+            },
+            "ACTION_FLAME_BALL_CHASE": {
+                "value": 4,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 146
+            },
+            "ACTION_KINETIC_BOMB_JUMP": {
+                "value": 5,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 147
+            }
+        },
+        "phases": [],
+        "npcs": [],
+        "other": {
+            "POINT_INTRO_DESPAWN": {
+                "value": 380040,
+                "file": "boss_blood_prince_council.cpp",
+                "line": 152
+            }
+        }
+    },
+    "events": [
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_prince_kelesethAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK",
+                    "spellId": 26662,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 417
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_KELESETH_BERSERK",
+                    "say": "%s cackles maniacally.\n",
+                    "type": "emote",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 418
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 600000,
+                    "max": 600000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 281,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SHADOW_RESONANCE",
+            "class": "boss_prince_kelesethAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_SHADOW_RESONANCE",
+                    "spellId": 71943,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 422
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_KELESETH_SPECIAL",
+                    "say": "Blood will flow.",
+                    "type": "yell",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 421
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 282,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 10000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 423,
+                    "schedule": 3
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_prince_taldaramAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK",
+                    "spellId": 26662,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 694
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_TALDARAM_BERSERK",
+                    "say": "%s laughs.",
+                    "type": "emote",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 695
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 600000,
+                    "max": 600000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 544,
+                    "schedule": 4,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_GLITTERING_SPARKS",
+            "class": "boss_prince_taldaramAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_GLITTERING_SPARKS",
+                    "spellId": 71806,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 698
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 12000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 545,
+                    "schedule": 5,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 699,
+                    "schedule": 8
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_CONJURE_FLAME",
+            "class": "boss_prince_taldaramAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_CONJURE_EMPOWERED_FLAME",
+                    "spellId": 72040,
+                    "conditions": [
+                        "_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 704
+                },
+                {
+                    "spell": "SPELL_CONJURE_FLAME",
+                    "spellId": 71718,
+                    "conditions": [
+                        "!_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 709
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_TALDARAM_SPECIAL",
+                    "say": "Delight in the pain!",
+                    "type": "yell",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 712
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 546,
+                    "schedule": 6,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [
+                        "_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 705,
+                    "schedule": 9
+                },
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [
+                        "!_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 710,
+                    "schedule": 10
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BERSERK",
+            "class": "boss_prince_valanarAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_BERSERK",
+                    "spellId": 26662,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1038
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_VALANAR_BERSERK",
+                    "say": "BOW DOWN BEFORE THE SAN'LAYN!",
+                    "type": "yell",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1039
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 600000,
+                    "max": 600000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 839,
+                    "schedule": 11,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_KINETIC_BOMB",
+            "class": "boss_prince_valanarAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_KINETIC_BOMB_TARGET",
+                    "spellId": 72053,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1044
+                }
+            ],
+            "talks": [
+                {
+                    "text": "SAY_VALANAR_SPECIAL",
+                    "say": "My cup runneth over.",
+                    "type": "yell",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1045
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 18000,
+                    "max": 24000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 840,
+                    "schedule": 12,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": null,
+                    "max": null,
+                    "variants": [
+                        {
+                            "conds": [
+                                "me->GetMap()->Is25ManRaid()"
+                            ],
+                            "min": 20500,
+                            "max": 20500,
+                            "difficulty": [
+                                "25N",
+                                "25H"
+                            ]
+                        },
+                        {
+                            "conds": [
+                                "!me->GetMap()->Is25ManRaid()"
+                            ],
+                            "min": 30500,
+                            "max": 30500,
+                            "difficulty": [
+                                "10N",
+                                "10H"
+                            ]
+                        }
+                    ],
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1047,
+                    "schedule": 18
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SHOCK_VORTEX",
+            "class": "boss_prince_valanarAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_EMPOWERED_SHOCK_VORTEX",
+                    "spellId": 72039,
+                    "conditions": [
+                        "_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1052
+                },
+                {
+                    "spell": "SPELL_SHOCK_VORTEX",
+                    "spellId": 72037,
+                    "conditions": [
+                        "!_isEmpowered",
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1059
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_VALANAR_SHOCK_VORTEX",
+                    "say": "%s begins casting Empowered Shock Vortex!",
+                    "type": "boss_emote",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1053
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 841,
+                    "schedule": 13,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 30000,
+                    "max": 30000,
+                    "conditions": [
+                        "_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1054,
+                    "schedule": 19
+                },
+                {
+                    "kind": "schedule",
+                    "min": 18000,
+                    "max": 23000,
+                    "conditions": [
+                        "!_isEmpowered"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1060,
+                    "schedule": 20
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_INVOCATION_OF_BLOOD",
+            "class": "boss_prince_valanarAI",
+            "main": true,
+            "spells": [],
+            "talks": [
+                {
+                    "text": "1",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1033
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 45000,
+                    "max": 45000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 842,
+                    "schedule": 14,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 46000,
+                    "max": 46000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1035,
+                    "schedule": 17
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_INTRO_1",
+            "class": "npc_blood_queen_lana_thelAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 14000,
+                    "max": 14000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1135,
+                    "schedule": 22,
+                    "from": {
+                        "type": "method",
+                        "method": "MoveInLineOfSight"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_BOMB_DESPAWN",
+            "class": "npc_kinetic_bombAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 60000,
+                    "max": 60000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1409,
+                    "schedule": 23,
+                    "from": {
+                        "type": "engage",
+                        "method": "Reset"
+                    }
+                },
+                {
+                    "kind": "reschedule",
+                    "min": 1000,
+                    "max": 1000,
+                    "conditions": [
+                        "action == SPELL_KINETIC_BOMB_EXPLOSION"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1426,
+                    "schedule": 24,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_CONTINUE_FALLING",
+            "class": "npc_kinetic_bombAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "reschedule",
+                    "min": 3000,
+                    "max": 3000,
+                    "conditions": [
+                        "!(action == SPELL_KINETIC_BOMB_EXPLOSION)",
+                        "action == ACTION_KINETIC_BOMB_JUMP"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1436,
+                    "schedule": 25,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 600000,
+            "max": 600000,
+            "raw": "events.ScheduleEvent(EVENT_BERSERK, 10min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10min",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 281,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SHADOW_RESONANCE",
+            "min": 10000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_SHADOW_RESONANCE, 10s, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 15s",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 282,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new StandUpEvent(*me)",
+            "min": 1000,
+            "max": 1000,
+            "raw": "m_Events.AddEventAtOffset(new StandUpEvent(*me), 1s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "1s",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_STAND_UP"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 384,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SHADOW_RESONANCE",
+            "min": 10000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_SHADOW_RESONANCE, 10s, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10s, 15s",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHADOW_RESONANCE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 423,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 600000,
+            "max": 600000,
+            "raw": "events.ScheduleEvent(EVENT_BERSERK, 10min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10min",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 544,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GLITTERING_SPARKS",
+            "min": 12000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_GLITTERING_SPARKS, 12s, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "12s, 15s",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 545,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CONJURE_FLAME",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_CONJURE_FLAME, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 546,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new StandUpEvent(*me)",
+            "min": 1000,
+            "max": 1000,
+            "raw": "m_Events.AddEventAtOffset(new StandUpEvent(*me), 1s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "1s",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_STAND_UP"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 658,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_GLITTERING_SPARKS",
+            "min": 15000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_GLITTERING_SPARKS, 15s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 25s",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GLITTERING_SPARKS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 699,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CONJURE_FLAME",
+            "min": 15000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_CONJURE_FLAME, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CONJURE_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 705,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_CONJURE_FLAME",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_CONJURE_FLAME, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CONJURE_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 710,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_BERSERK",
+            "min": 600000,
+            "max": 600000,
+            "raw": "events.ScheduleEvent(EVENT_BERSERK, 10min)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "10min",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 839,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_KINETIC_BOMB",
+            "min": 18000,
+            "max": 24000,
+            "raw": "events.ScheduleEvent(EVENT_KINETIC_BOMB, 18s, 24s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "18s, 24s",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 840,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SHOCK_VORTEX",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_SHOCK_VORTEX, 15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 841,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_INVOCATION_OF_BLOOD",
+            "min": 45000,
+            "max": 45000,
+            "raw": "events.ScheduleEvent(EVENT_INVOCATION_OF_BLOOD, 45s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "45s",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 842,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new ShockVortexExplodeEvent(*summon)",
+            "min": 4500,
+            "max": 4500,
+            "raw": "m_Events.AddEventAtOffset(new ShockVortexExplodeEvent(*summon), 4500ms)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "4500ms",
+            "class": "boss_prince_valanarAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_SHOCK_VORTEX"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 911,
+            "retry": false
+        },
+        {
+            "kind": "offset",
+            "event": "new StandUpEvent(*me)",
+            "min": 1000,
+            "max": 1000,
+            "raw": "m_Events.AddEventAtOffset(new StandUpEvent(*me), 1s)",
+            "receiver": "m_Events",
+            "group": null,
+            "phase": null,
+            "time": "1s",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_STAND_UP"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 961,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_INVOCATION_OF_BLOOD",
+            "min": 46000,
+            "max": 46000,
+            "raw": "events.ScheduleEvent(EVENT_INVOCATION_OF_BLOOD, 46s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "46s",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INVOCATION_OF_BLOOD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1035,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_KINETIC_BOMB",
+            "min": null,
+            "max": null,
+            "raw": "events.ScheduleEvent(EVENT_KINETIC_BOMB, me->GetMap()->Is25ManRaid() ? 20s + 500ms : 30s + 500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "me->GetMap()->Is25ManRaid() ? 20s + 500ms : 30s + 500ms",
+            "variants": [
+                {
+                    "conds": [
+                        "me->GetMap()->Is25ManRaid()"
+                    ],
+                    "min": 20500,
+                    "max": 20500,
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!me->GetMap()->Is25ManRaid()"
+                    ],
+                    "min": 30500,
+                    "max": 30500,
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ]
+                }
+            ],
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_KINETIC_BOMB"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1047,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SHOCK_VORTEX",
+            "min": 30000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_SHOCK_VORTEX, 30s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "30s",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHOCK_VORTEX"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1054,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SHOCK_VORTEX",
+            "min": 18000,
+            "max": 23000,
+            "raw": "events.ScheduleEvent(EVENT_SHOCK_VORTEX, 18s, 23s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "18s, 23s",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHOCK_VORTEX"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1060,
+            "retry": false
+        },
+        {
+            "kind": "setPhase",
+            "event": null,
+            "min": null,
+            "max": null,
+            "raw": "_events.SetPhase(1)",
+            "receiver": "_events",
+            "group": null,
+            "phase": "1",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "MoveInLineOfSight",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1134,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_INTRO_1",
+            "min": 14000,
+            "max": 14000,
+            "raw": "_events.ScheduleEvent(EVENT_INTRO_1, 14s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "14s",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "MoveInLineOfSight",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1135,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_BOMB_DESPAWN",
+            "min": 60000,
+            "max": 60000,
+            "raw": "_events.RescheduleEvent(EVENT_BOMB_DESPAWN, 1min)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "1min",
+            "class": "npc_kinetic_bombAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1409,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_BOMB_DESPAWN",
+            "min": 1000,
+            "max": 1000,
+            "raw": "_events.RescheduleEvent(EVENT_BOMB_DESPAWN, 1s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "1s",
+            "class": "npc_kinetic_bombAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == SPELL_KINETIC_BOMB_EXPLOSION"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1426,
+            "retry": false
+        },
+        {
+            "kind": "reschedule",
+            "event": "EVENT_CONTINUE_FALLING",
+            "min": 3000,
+            "max": 3000,
+            "raw": "_events.RescheduleEvent(EVENT_CONTINUE_FALLING, 3s)",
+            "receiver": "_events",
+            "group": null,
+            "phase": null,
+            "time": "3s",
+            "class": "npc_kinetic_bombAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!(action == SPELL_KINETIC_BOMB_EXPLOSION)",
+                "action == ACTION_KINETIC_BOMB_JUMP"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1436,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_SHOCK_VORTEX_PERIODIC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "_owner.CastSpell(&_owner, SPELL_SHOCK_VORTEX_PERIODIC, true)",
+            "class": "ShockVortexExplodeEvent",
+            "method": "Execute",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 177,
+            "spellId": 71945
+        },
+        {
+            "spell": "SPELL_FEIGN_DEATH",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "c->CastSpell(c, SPELL_FEIGN_DEATH, true)",
+            "class": "boss_prince_kelesethAI",
+            "method": "InitializeAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->IsAlive()",
+                "Creature* c = me->SummonCreature(WORLD_TRIGGER, me->GetHomePosition())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 214,
+            "spellId": 71598
+        },
+        {
+            "spell": "SPELL_REMOVE_EMPOWERED_BLOOD",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_REMOVE_EMPOWERED_BLOOD, true)",
+            "class": "boss_prince_kelesethAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 238,
+            "spellId": 72131
+        },
+        {
+            "spell": "SPELL_FEIGN_DEATH",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_FEIGN_DEATH)",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 260,
+            "spellId": 71598
+        },
+        {
+            "spell": "SPELL_CLEAR_ALL_STATUS_AILMENTS",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_CLEAR_ALL_STATUS_AILMENTS, true)",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 267,
+            "spellId": 70939
+        },
+        {
+            "spell": "SPELL_SHADOW_PRISON",
+            "role": "cast",
+            "call": "AddAura",
+            "raw": "me->AddAura(SPELL_SHADOW_PRISON, me)",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 284,
+            "spellId": 72998
+        },
+        {
+            "spell": "SPELL_INVOCATION_OF_BLOOD_KELESETH",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INVOCATION_OF_BLOOD_KELESETH, true)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 390,
+            "spellId": 70981
+        },
+        {
+            "spell": "SPELL_INVOCATION_VISUAL_ACTIVE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INVOCATION_VISUAL_ACTIVE, true)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 391,
+            "spellId": 71596
+        },
+        {
+            "spell": "SPELL_INVOCATION_VISUAL_ACTIVE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_INVOCATION_VISUAL_ACTIVE)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 396,
+            "spellId": 71596
+        },
+        {
+            "spell": "SPELL_INVOCATION_OF_BLOOD_KELESETH",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_INVOCATION_OF_BLOOD_KELESETH)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 397,
+            "spellId": 70981
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BERSERK, true)",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 417,
+            "spellId": 26662
+        },
+        {
+            "spell": "SPELL_SHADOW_RESONANCE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_SHADOW_RESONANCE, false)",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHADOW_RESONANCE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 422,
+            "spellId": 71943
+        },
+        {
+            "spell": "SPELL_EMPOWERED_SHADOW_LANCE",
+            "role": "cast",
+            "call": "DoSpellAttackIfReady",
+            "raw": "DoSpellAttackIfReady(_isEmpowered ? SPELL_EMPOWERED_SHADOW_LANCE : SPELL_SHADOW_LANCE)",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 427,
+            "spellId": 71815
+        },
+        {
+            "spell": "SPELL_SHADOW_LANCE",
+            "role": "cast",
+            "call": "DoSpellAttackIfReady",
+            "raw": "DoSpellAttackIfReady(_isEmpowered ? SPELL_EMPOWERED_SHADOW_LANCE : SPELL_SHADOW_LANCE)",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 427,
+            "spellId": 71405
+        },
+        {
+            "spell": "SPELL_FEIGN_DEATH",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "c->CastSpell(c, SPELL_FEIGN_DEATH, true)",
+            "class": "boss_prince_taldaramAI",
+            "method": "InitializeAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->IsAlive()",
+                "Creature* c = me->SummonCreature(WORLD_TRIGGER, me->GetHomePosition())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 480,
+            "spellId": 71598
+        },
+        {
+            "spell": "SPELL_FEIGN_DEATH",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_FEIGN_DEATH)",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 525,
+            "spellId": 71598
+        },
+        {
+            "spell": "SPELL_SHADOW_PRISON",
+            "role": "cast",
+            "call": "AddAura",
+            "raw": "me->AddAura(SPELL_SHADOW_PRISON, me)",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 548,
+            "spellId": 72998
+        },
+        {
+            "spell": "SPELL_INVOCATION_OF_BLOOD_TALDARAM",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INVOCATION_OF_BLOOD_TALDARAM, true)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 664,
+            "spellId": 70982
+        },
+        {
+            "spell": "SPELL_INVOCATION_VISUAL_ACTIVE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INVOCATION_VISUAL_ACTIVE, true)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 665,
+            "spellId": 71596
+        },
+        {
+            "spell": "SPELL_INVOCATION_VISUAL_ACTIVE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_INVOCATION_VISUAL_ACTIVE)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 670,
+            "spellId": 71596
+        },
+        {
+            "spell": "SPELL_INVOCATION_OF_BLOOD_TALDARAM",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_INVOCATION_OF_BLOOD_TALDARAM)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 671,
+            "spellId": 70982
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BERSERK, true)",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 694,
+            "spellId": 26662
+        },
+        {
+            "spell": "SPELL_GLITTERING_SPARKS",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_GLITTERING_SPARKS, false)",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_GLITTERING_SPARKS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 698,
+            "spellId": 71806
+        },
+        {
+            "spell": "SPELL_CONJURE_EMPOWERED_FLAME",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_CONJURE_EMPOWERED_FLAME, false)",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CONJURE_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 704,
+            "spellId": 72040
+        },
+        {
+            "spell": "SPELL_CONJURE_FLAME",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_CONJURE_FLAME, false)",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CONJURE_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 709,
+            "spellId": 71718
+        },
+        {
+            "spell": "SPELL_FEIGN_DEATH",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "c->CastSpell(c, SPELL_FEIGN_DEATH, true)",
+            "class": "boss_prince_valanarAI",
+            "method": "InitializeAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->IsAlive()",
+                "Creature* c = me->SummonCreature(WORLD_TRIGGER, me->GetHomePosition())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 769,
+            "spellId": 71598
+        },
+        {
+            "spell": "SPELL_FEIGN_DEATH",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_FEIGN_DEATH)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 816,
+            "spellId": 71598
+        },
+        {
+            "spell": "SPELL_SHADOW_PRISON",
+            "role": "cast",
+            "call": "AddAura",
+            "raw": "me->AddAura(SPELL_SHADOW_PRISON, me)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 845,
+            "spellId": 72998
+        },
+        {
+            "spell": "SPELL_SHADOW_PRISON_DUMMY",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_SHADOW_PRISON_DUMMY, true)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 846,
+            "spellId": 73001
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_KINETIC_BOMB, true, nullptr, nullptr, me->GetGUID())",
+            "class": "boss_prince_valanarAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [
+                "NPC_KINETIC_BOMB_TARGET"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 908,
+            "spellId": 72080
+        },
+        {
+            "spell": "SPELL_INVOCATION_OF_BLOOD_VALANAR",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INVOCATION_OF_BLOOD_VALANAR, true)",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 968,
+            "spellId": 70952
+        },
+        {
+            "spell": "SPELL_INVOCATION_VISUAL_ACTIVE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_INVOCATION_VISUAL_ACTIVE, true)",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 969,
+            "spellId": 71596
+        },
+        {
+            "spell": "SPELL_INVOCATION_VISUAL_ACTIVE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_INVOCATION_VISUAL_ACTIVE)",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 974,
+            "spellId": 71596
+        },
+        {
+            "spell": "SPELL_INVOCATION_OF_BLOOD_VALANAR",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_INVOCATION_OF_BLOOD_VALANAR)",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 975,
+            "spellId": 70952
+        },
+        {
+            "spell": "SPELL_BERSERK",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BERSERK, true)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1038,
+            "spellId": 26662
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB_TARGET",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_KINETIC_BOMB_TARGET, false)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_KINETIC_BOMB"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1044,
+            "spellId": 72053
+        },
+        {
+            "spell": "SPELL_EMPOWERED_SHOCK_VORTEX",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_EMPOWERED_SHOCK_VORTEX, false)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHOCK_VORTEX"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1052,
+            "spellId": 72039
+        },
+        {
+            "spell": "SPELL_SHOCK_VORTEX",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(target, SPELL_SHOCK_VORTEX, false)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHOCK_VORTEX"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!_isEmpowered",
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1059,
+            "spellId": 72037
+        },
+        {
+            "spell": "SPELL_OOC_INVOCATION_VISUAL",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "summon->CastSpell(summon, SPELL_OOC_INVOCATION_VISUAL, true)",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "MoveInLineOfSight",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* summon = DoSummon(NPC_FLOATING_TRIGGER, triggerPos, 15000, TEMPSUMMON_TIMED_DESPAWN)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1140,
+            "spellId": 70934
+        },
+        {
+            "spell": "SPELL_SHADOW_RESONANCE_AURA",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_SHADOW_RESONANCE_AURA, true)",
+            "class": "npc_dark_nucleusAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1212,
+            "spellId": 72980
+        },
+        {
+            "spell": "SPELL_SHADOW_RESONANCE_RESIST",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(who, SPELL_SHADOW_RESONANCE_RESIST, false)",
+            "class": "npc_dark_nucleusAI",
+            "method": "AttackStart",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "who != me->GetVictim()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1220,
+            "spellId": 71822
+        },
+        {
+            "spell": "SPELL_SHADOW_RESONANCE_RESIST",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(victim, SPELL_SHADOW_RESONANCE_RESIST, false)",
+            "class": "npc_dark_nucleusAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "timer <= diff",
+                "Unit* victim = me->GetVictim()",
+                "me->GetDistance(victim) < 15.0f && !victim->HasAura(SPELL_SHADOW_RESONANCE_RESIST, me->GetGUID())"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1255,
+            "spellId": 71822
+        },
+        {
+            "spell": "SPELL_BALL_OF_FLAMES_PROC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BALL_OF_FLAMES_PROC, true)",
+            "class": "npc_ball_of_flameAI",
+            "method": "npc_ball_of_flameAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "me->GetEntry() == NPC_BALL_OF_INFERNO_FLAME"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1285,
+            "spellId": 71756
+        },
+        {
+            "spell": "SPELL_BALL_OF_FLAMES_PERIODIC",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "me->RemoveAurasDueToSpell(SPELL_BALL_OF_FLAMES_PERIODIC)",
+            "class": "npc_ball_of_flameAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "type == CHASE_MOTION_TYPE && !_exploded"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1306,
+            "spellId": 71709
+        },
+        {
+            "spell": "SPELL_FLAMES",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_FLAMES, true)",
+            "class": "npc_ball_of_flameAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "type == CHASE_MOTION_TYPE && !_exploded"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1310,
+            "spellId": 71393
+        },
+        {
+            "spell": "SPELL_FLAME_SPHERE_DEATH_EFFECT",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_FLAME_SPHERE_DEATH_EFFECT, true)",
+            "class": "npc_ball_of_flameAI",
+            "method": "MovementInform",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "type == CHASE_MOTION_TYPE && !_exploded"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1312,
+            "spellId": 55947
+        },
+        {
+            "spell": "SPELL_BALL_OF_FLAMES_PERIODIC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_BALL_OF_FLAMES_PERIODIC, true)",
+            "class": "npc_ball_of_flameAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "target",
+                "me->GetEntry() == NPC_BALL_OF_INFERNO_FLAME"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1344,
+            "spellId": 71709
+        },
+        {
+            "spell": "SPELL_SHADOW_PRISON_DAMAGE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_SHADOW_PRISON_DAMAGE })",
+            "class": "spell_blood_council_shadow_prison_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1471,
+            "spellId": 72999
+        },
+        {
+            "spell": "SPELL_SHADOW_PRISON_DAMAGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetTarget()->CastSpell(GetTarget(), SPELL_SHADOW_PRISON_DAMAGE, true, nullptr, aurEff)",
+            "class": "spell_blood_council_shadow_prison_aura",
+            "method": "HandleDummyTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "GetTarget()->IsPlayer() && GetTarget()->isMoving()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1478,
+            "spellId": 72999
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB_EXPLOSION",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_KINETIC_BOMB_EXPLOSION, SPELL_KINETIC_BOMB_VISUAL })",
+            "class": "spell_valanar_kinetic_bomb_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1607,
+            "spellId": 72052
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB_VISUAL",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_KINETIC_BOMB_EXPLOSION, SPELL_KINETIC_BOMB_VISUAL })",
+            "class": "spell_valanar_kinetic_bomb_aura",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1607,
+            "spellId": 72054
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB_EXPLOSION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "bomb->CastSpell(bomb, SPELL_KINETIC_BOMB_EXPLOSION, true)",
+            "class": "spell_valanar_kinetic_bomb_aura",
+            "method": "HandleDummyTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* bomb = target->FindNearestCreature(NPC_KINETIC_BOMB, 1.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1618,
+            "spellId": 72052
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB_VISUAL",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "bomb->RemoveAurasDueToSpell(SPELL_KINETIC_BOMB_VISUAL)",
+            "class": "spell_valanar_kinetic_bomb_aura",
+            "method": "HandleDummyTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* bomb = target->FindNearestCreature(NPC_KINETIC_BOMB, 1.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1619,
+            "spellId": 72054
+        },
+        {
+            "spell": "SPELL_KINETIC_BOMB_EXPLOSION",
+            "role": "ref",
+            "call": "DoAction",
+            "raw": "bomb->AI()->DoAction(SPELL_KINETIC_BOMB_EXPLOSION)",
+            "class": "spell_valanar_kinetic_bomb_aura",
+            "method": "HandleDummyTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* bomb = target->FindNearestCreature(NPC_KINETIC_BOMB, 1.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1621,
+            "spellId": 72052
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_KELESETH_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_KELESETH_DEATH)",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 311,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 37972,
+                    "group": 5,
+                    "id": 0,
+                    "text": "My queen, they... come.",
+                    "type": "yell",
+                    "sound": 16725,
+                    "comment": "Prince Keleseth - SAY_KELESETH_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KELESETH_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_KELESETH_KILL)",
+            "class": "boss_prince_kelesethAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 363,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 37972,
+                    "group": 3,
+                    "id": 0,
+                    "text": "Were you ever a threat?",
+                    "type": "yell",
+                    "sound": 16723,
+                    "comment": "Prince Keleseth - SAY_KELESETH_KILL_1"
+                },
+                {
+                    "npcId": 37972,
+                    "group": 3,
+                    "id": 1,
+                    "text": "Truth is found in death.",
+                    "type": "yell",
+                    "sound": 16724,
+                    "comment": "Prince Keleseth - SAY_KELESETH_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KELESETH_INVOCATION",
+            "receiver": null,
+            "raw": "Talk(SAY_KELESETH_INVOCATION)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 389,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 37972,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Such wondrous power! The Darkfallen Orb has made me INVINCIBLE!",
+                    "type": "yell",
+                    "sound": 16727,
+                    "comment": "Prince Keleseth - SAY_KELESETH_INVOCATION"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_KELESETH_BERSERK",
+            "receiver": null,
+            "raw": "Talk(EMOTE_KELESETH_BERSERK)",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 418,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 37972,
+                    "group": 4,
+                    "id": 0,
+                    "text": "%s cackles maniacally.\n",
+                    "type": "emote",
+                    "sound": 16726,
+                    "comment": "Prince Keleseth - EMOTE_KELESETH_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KELESETH_SPECIAL",
+            "receiver": null,
+            "raw": "Talk(SAY_KELESETH_SPECIAL)",
+            "class": "boss_prince_kelesethAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHADOW_RESONANCE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 421,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 37972,
+                    "group": 2,
+                    "id": 0,
+                    "text": "Blood will flow.",
+                    "type": "yell",
+                    "sound": 16728,
+                    "comment": "Prince Keleseth - SAY_KELESETH_SPECIAL"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_TALDARAM_DEATH",
+            "receiver": null,
+            "raw": "Talk(EMOTE_TALDARAM_DEATH)",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 570,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 37973,
+                    "group": 6,
+                    "id": 0,
+                    "text": "%s gurgles and dies.",
+                    "type": "emote",
+                    "sound": 16855,
+                    "comment": "Prince Taldaram - EMOTE_TALDARAM_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_TALDARAM_FLAME",
+            "receiver": null,
+            "raw": "Talk(EMOTE_TALDARAM_FLAME, target)",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustSummoned",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "target",
+                "summon->GetEntry() == NPC_BALL_OF_INFERNO_FLAME"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 605,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 37973,
+                    "group": 3,
+                    "id": 0,
+                    "text": "Empowered Flames speed toward $n!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Prince Taldaram - EMOTE_TALDARAM_FLAME"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TALDARAM_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_TALDARAM_KILL)",
+            "class": "boss_prince_taldaramAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 637,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 37973,
+                    "group": 4,
+                    "id": 0,
+                    "text": "Worm food.",
+                    "type": "yell",
+                    "sound": 16853,
+                    "comment": "Prince Taldaram - SAY_TALDARAM_KILL_1"
+                },
+                {
+                    "npcId": 37973,
+                    "group": 4,
+                    "id": 1,
+                    "text": "Beg for mercy!",
+                    "type": "yell",
+                    "sound": 16854,
+                    "comment": "Prince Taldaram - SAY_TALDARAM_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TALDARAM_INVOCATION",
+            "receiver": null,
+            "raw": "Talk(SAY_TALDARAM_INVOCATION)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 663,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 37973,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Tremble before Taldaram, mortals, for the power of the orb flows through me!",
+                    "type": "yell",
+                    "sound": 16857,
+                    "comment": "Prince Taldaram - SAY_TALDARAM_INVOCATION"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_TALDARAM_BERSERK",
+            "receiver": null,
+            "raw": "Talk(EMOTE_TALDARAM_BERSERK)",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 695,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 37973,
+                    "group": 5,
+                    "id": 0,
+                    "text": "%s laughs.",
+                    "type": "emote",
+                    "sound": 16856,
+                    "comment": "Prince Taldaram - EMOTE_TALDARAM_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_TALDARAM_SPECIAL",
+            "receiver": null,
+            "raw": "Talk(SAY_TALDARAM_SPECIAL)",
+            "class": "boss_prince_taldaramAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_CONJURE_FLAME"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 712,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 37973,
+                    "group": 2,
+                    "id": 0,
+                    "text": "Delight in the pain!",
+                    "type": "yell",
+                    "sound": 16858,
+                    "comment": "Prince Taldaram - SAY_TALDARAM_SPECIAL"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALANAR_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_VALANAR_DEATH)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 869,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 37970,
+                    "group": 6,
+                    "id": 0,
+                    "text": "...why...?",
+                    "type": "yell",
+                    "sound": 16683,
+                    "comment": "Prince Valanar - SAY_VALANAR_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALANAR_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_VALANAR_KILL)",
+            "class": "boss_prince_valanarAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 940,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 37970,
+                    "group": 4,
+                    "id": 0,
+                    "text": "Dinner... is served.",
+                    "type": "yell",
+                    "sound": 16681,
+                    "comment": "Prince Valanar - SAY_VALANAR_KILL_1"
+                },
+                {
+                    "npcId": 37970,
+                    "group": 4,
+                    "id": 1,
+                    "text": "Do you see NOW the power of the Darkfallen?",
+                    "type": "yell",
+                    "sound": 16682,
+                    "comment": "Prince Valanar - SAY_VALANAR_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALANAR_INVOCATION",
+            "receiver": null,
+            "raw": "Talk(SAY_VALANAR_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "task": null,
+            "conditions": [
+                "me->IsInCombat()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 967,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 37970,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Naxxanar was merely a setback! With the power of the orb, Valanar will have his vengeance!",
+                    "type": "yell",
+                    "sound": 16685,
+                    "comment": "Prince Valanar - SAY_VALANAR_INVOCATION"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "1",
+            "receiver": "next",
+            "raw": "AI()->Talk(1)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INVOCATION_OF_BLOOD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1033,
+            "group": 1,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "SAY_VALANAR_BERSERK",
+            "receiver": null,
+            "raw": "Talk(SAY_VALANAR_BERSERK)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_BERSERK"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1039,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 37970,
+                    "group": 5,
+                    "id": 0,
+                    "text": "BOW DOWN BEFORE THE SAN'LAYN!",
+                    "type": "yell",
+                    "sound": 16684,
+                    "comment": "Prince Valanar - SAY_VALANAR_BERSERK"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_VALANAR_SPECIAL",
+            "receiver": null,
+            "raw": "Talk(SAY_VALANAR_SPECIAL)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_KINETIC_BOMB"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 0.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1045,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 37970,
+                    "group": 2,
+                    "id": 0,
+                    "text": "My cup runneth over.",
+                    "type": "yell",
+                    "sound": 16686,
+                    "comment": "Prince Valanar - SAY_VALANAR_SPECIAL"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_VALANAR_SHOCK_VORTEX",
+            "receiver": null,
+            "raw": "Talk(EMOTE_VALANAR_SHOCK_VORTEX)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SHOCK_VORTEX"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_isEmpowered"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1053,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 37970,
+                    "group": 3,
+                    "id": 0,
+                    "text": "%s begins casting Empowered Shock Vortex!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Prince Valanar - EMOTE_VALANAR_SHOCK_VORTEX"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_INTRO_1",
+            "receiver": null,
+            "raw": "Talk(SAY_INTRO_1)",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "MoveInLineOfSight",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1133,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 38004,
+                    "group": 0,
+                    "id": 0,
+                    "text": "Foolish mortals. You thought us defeated so easily? The San'layn are the Lich King's immortal soldiers! Now you shall face their might combined!",
+                    "type": "yell",
+                    "sound": 16795,
+                    "comment": "Blood-Queen Lana'thel - SAY_INTRO_1"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_INTRO_2",
+            "receiver": null,
+            "raw": "Talk(SAY_INTRO_2)",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_events.ExecuteEvent() == EVENT_INTRO_1"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1165,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 38004,
+                    "group": 1,
+                    "id": 0,
+                    "text": "Rise up, brothers, and destroy our enemies!",
+                    "type": "yell",
+                    "sound": 16796,
+                    "comment": "Blood-Queen Lana'thel - SAY_INTRO_2"
+                }
+            ],
+            "matchedBy": "class"
+        }
+    ],
+    "actions": [
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 279
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_kelesethAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 332
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_ORB_WHISPERER_ACHIEVEMENT",
+                "0"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_ORB_WHISPERER_ACHIEVEMENT, 0)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DamageDealt",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "damage > RAID_MODE<uint32>(23000, 25000, 23000, 25000)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 357
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_CAST_INVOCATION)",
+            "class": "boss_prince_kelesethAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == 71080 && me->IsInCombat() && !me->IsInEvadeMode()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 369
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_STAND_UP"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 385
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_kelesethAI",
+            "method": "EnterEvadeMode",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 436
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 542
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_taldaramAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 591
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_ORB_WHISPERER_ACHIEVEMENT",
+                "0"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_ORB_WHISPERER_ACHIEVEMENT, 0)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DamageDealt",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "damage > RAID_MODE<uint32>(23000, 25000, 23000, 25000)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 631
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_CAST_INVOCATION)",
+            "class": "boss_prince_taldaramAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == 71081 && me->IsInCombat() && !me->IsInEvadeMode()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 643
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_STAND_UP"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 659
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_FLAME_BALL_CHASE"
+            ],
+            "receiver": "summons",
+            "raw": "summons.DoAction(ACTION_FLAME_BALL_CHASE)",
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_FLAME_BALL_CHASE"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 674
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_taldaramAI",
+            "method": "EnterEvadeMode",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 725
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_PRINCE_COUNCIL",
+                "NOT_STARTED"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_PRINCE_COUNCIL, NOT_STARTED)",
+            "class": "boss_prince_valanarAI",
+            "method": "Reset",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 793
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_PRINCE_COUNCIL",
+                "IN_PROGRESS"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_PRINCE_COUNCIL, IN_PROGRESS)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 814
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_ORB_WHISPERER_ACHIEVEMENT",
+                "1"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_ORB_WHISPERER_ACHIEVEMENT, 1)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 815
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_CAST_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 833
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_PRINCE_COUNCIL",
+                "DONE"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_PRINCE_COUNCIL, DONE)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 870
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_CAST_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "ResetPrince",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 886
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_BLOOD_PRINCE_COUNCIL",
+                "FAIL"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_BLOOD_PRINCE_COUNCIL, FAIL)",
+            "class": "boss_prince_valanarAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 898
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_ORB_WHISPERER_ACHIEVEMENT",
+                "0"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_ORB_WHISPERER_ACHIEVEMENT, 0)",
+            "class": "boss_prince_valanarAI",
+            "method": "DamageDealt",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "damage > RAID_MODE<uint32>(23000, 25000, 23000, 25000)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 934
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_CAST_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "SpellHit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "spell->Id == 71070 && me->IsInCombat() && !me->IsInEvadeMode()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 946
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_CAST_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_CAST_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [
+                "ACTION_STAND_UP"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 963
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": "current",
+            "raw": "AI()->DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_INVOCATION_OF_BLOOD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1030
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_REMOVE_INVOCATION"
+            ],
+            "receiver": null,
+            "raw": "DoAction(ACTION_REMOVE_INVOCATION)",
+            "class": "boss_prince_valanarAI",
+            "method": "EnterEvadeMode",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1074
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_STAND_UP"
+            ],
+            "receiver": "keleseth",
+            "raw": "AI()->DoAction(ACTION_STAND_UP)",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_events.ExecuteEvent() == EVENT_INTRO_1",
+                "Creature* keleseth = _instance->GetCreature(DATA_PRINCE_KELESETH_GUID)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1171
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_STAND_UP"
+            ],
+            "receiver": "taldaram",
+            "raw": "AI()->DoAction(ACTION_STAND_UP)",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_events.ExecuteEvent() == EVENT_INTRO_1",
+                "Creature* taldaram = _instance->GetCreature(DATA_PRINCE_TALDARAM_GUID)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1175
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_STAND_UP"
+            ],
+            "receiver": "valanar",
+            "raw": "AI()->DoAction(ACTION_STAND_UP)",
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "_events.ExecuteEvent() == EVENT_INTRO_1",
+                "Creature* valanar = _instance->GetCreature(DATA_PRINCE_VALANAR_GUID)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1179
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_ORB_WHISPERER_ACHIEVEMENT",
+                "0"
+            ],
+            "receiver": "_instance",
+            "raw": "_instance->SetData(DATA_ORB_WHISPERER_ACHIEVEMENT, 0)",
+            "class": "npc_ball_of_flameAI",
+            "method": "DamageDealt",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "damage > RAID_MODE<uint32>(23000, 25000, 23000, 25000)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1367
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_FLAME_BALL_CHASE"
+            ],
+            "receiver": "GetCaster()->ToCreature()",
+            "raw": "AI()->DoAction(ACTION_FLAME_BALL_CHASE)",
+            "class": "spell_taldaram_summon_flame_ball",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1542
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "SPELL_KINETIC_BOMB_EXPLOSION"
+            ],
+            "receiver": "bomb",
+            "raw": "AI()->DoAction(SPELL_KINETIC_BOMB_EXPLOSION)",
+            "class": "spell_valanar_kinetic_bomb_aura",
+            "method": "HandleDummyTick",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* bomb = target->FindNearestCreature(NPC_KINETIC_BOMB, 1.0f, true)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1621
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_KINETIC_BOMB_JUMP"
+            ],
+            "receiver": "target",
+            "raw": "AI()->DoAction(ACTION_KINETIC_BOMB_JUMP)",
+            "class": "spell_valanar_kinetic_bomb_knockback",
+            "method": "KnockIntoAir",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* target = GetHitCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1660
+        }
+    ],
+    "phaseTransitions": [
+        {
+            "trigger": {
+                "type": "action",
+                "action": "ACTION_STAND_UP"
+            },
+            "class": "boss_prince_kelesethAI",
+            "method": "DoAction",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 384,
+            "actions": [
+                {
+                    "type": "offset",
+                    "event": "new StandUpEvent(*me)",
+                    "min": 1000,
+                    "max": 1000,
+                    "raw": "m_Events.AddEventAtOffset(new StandUpEvent(*me), 1s)",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 384
+                }
+            ]
+        },
+        {
+            "trigger": {
+                "type": "action",
+                "action": "ACTION_STAND_UP"
+            },
+            "class": "boss_prince_taldaramAI",
+            "method": "DoAction",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 658,
+            "actions": [
+                {
+                    "type": "offset",
+                    "event": "new StandUpEvent(*me)",
+                    "min": 1000,
+                    "max": 1000,
+                    "raw": "m_Events.AddEventAtOffset(new StandUpEvent(*me), 1s)",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 658
+                }
+            ]
+        },
+        {
+            "trigger": {
+                "type": "action",
+                "action": "ACTION_STAND_UP"
+            },
+            "class": "boss_prince_valanarAI",
+            "method": "DoAction",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 961,
+            "actions": [
+                {
+                    "type": "offset",
+                    "event": "new StandUpEvent(*me)",
+                    "min": 1000,
+                    "max": 1000,
+                    "raw": "m_Events.AddEventAtOffset(new StandUpEvent(*me), 1s)",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 961
+                }
+            ]
+        },
+        {
+            "trigger": {
+                "type": "setPhase",
+                "phase": "1",
+                "from": {
+                    "type": "method",
+                    "method": "MoveInLineOfSight"
+                }
+            },
+            "class": "npc_blood_queen_lana_thelAI",
+            "method": "MoveInLineOfSight",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1134,
+            "actions": [
+                {
+                    "type": "setPhase",
+                    "phase": "1",
+                    "raw": "_events.SetPhase(1)",
+                    "file": "boss_blood_prince_council.cpp",
+                    "line": 1134
+                }
+            ]
+        }
+    ],
+    "difficultyBranches": [
+        {
+            "kind": "cast",
+            "spell": "SPELL_SHADOW_PRISON",
+            "spellId": 72998,
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "me->AddAura(SPELL_SHADOW_PRISON, me)",
+            "class": "boss_prince_kelesethAI",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 284
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_SHADOW_PRISON",
+            "spellId": 72998,
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "me->AddAura(SPELL_SHADOW_PRISON, me)",
+            "class": "boss_prince_taldaramAI",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 548
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_SHADOW_PRISON",
+            "spellId": 72998,
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "me->AddAura(SPELL_SHADOW_PRISON, me)",
+            "class": "boss_prince_valanarAI",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 845
+        },
+        {
+            "kind": "cast",
+            "spell": "SPELL_SHADOW_PRISON_DUMMY",
+            "spellId": 73001,
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "me->CastSpell(me, SPELL_SHADOW_PRISON_DUMMY, true)",
+            "class": "boss_prince_valanarAI",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 846
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_KINETIC_BOMB",
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "variants": [
+                {
+                    "conds": [
+                        "me->GetMap()->Is25ManRaid()"
+                    ],
+                    "min": 20500,
+                    "max": 20500,
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ]
+                },
+                {
+                    "conds": [
+                        "!me->GetMap()->Is25ManRaid()"
+                    ],
+                    "min": 30500,
+                    "max": 30500,
+                    "difficulty": [
+                        "10N",
+                        "10H"
+                    ]
+                }
+            ],
+            "conditions": [],
+            "raw": "events.ScheduleEvent(EVENT_KINETIC_BOMB, me->GetMap()->Is25ManRaid() ? 20s + 500ms : 30s + 500ms)",
+            "class": "boss_prince_valanarAI",
+            "file": "boss_blood_prince_council.cpp",
+            "line": 1047
+        }
+    ],
+    "unparsed": []
+}

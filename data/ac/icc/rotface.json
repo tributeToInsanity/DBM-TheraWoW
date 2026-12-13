@@ -1,0 +1,3683 @@
+{
+    "raid": "icc",
+    "boss": "rotface",
+    "name": "Rotface",
+    "npcId": 36627,
+    "npcIds": [
+        36627
+    ],
+    "order": 6,
+    "source": {
+        "repo": "azerothcore/azerothcore-wotlk",
+        "commit": "1aea2d10804eb0c0b94e825a394e6724bb2ecffd",
+        "scriptDir": "src/server/scripts/Northrend/IcecrownCitadel",
+        "files": [
+            "boss_rotface.cpp"
+        ],
+        "sharedHeaders": [
+            "icecrown_citadel.h"
+        ]
+    },
+    "classes": [
+        {
+            "name": "RotfaceHeightCheck",
+            "base": null,
+            "scriptName": "RotfaceHeightCheck",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "other",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 112
+        },
+        {
+            "name": "boss_rotface",
+            "base": "CreatureScript",
+            "scriptName": "boss_rotface",
+            "npcIds": [
+                36627
+            ],
+            "npcNames": [
+                "Rotface"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 122
+        },
+        {
+            "name": "boss_rotfaceAI",
+            "base": "BossAI",
+            "scriptName": "boss_rotface",
+            "npcIds": [
+                36627
+            ],
+            "npcNames": [
+                "Rotface"
+            ],
+            "kind": "ai",
+            "main": true,
+            "file": "boss_rotface.cpp",
+            "line": 127
+        },
+        {
+            "name": "npc_little_ooze",
+            "base": "CreatureScript",
+            "scriptName": "npc_little_ooze",
+            "npcIds": [
+                36897
+            ],
+            "npcNames": [
+                "Little Ooze"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 341
+        },
+        {
+            "name": "npc_little_oozeAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_little_ooze",
+            "npcIds": [
+                36897
+            ],
+            "npcNames": [
+                "Little Ooze"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 346
+        },
+        {
+            "name": "npc_big_ooze",
+            "base": "CreatureScript",
+            "scriptName": "npc_big_ooze",
+            "npcIds": [
+                36899
+            ],
+            "npcNames": [
+                "Big Ooze"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 426
+        },
+        {
+            "name": "npc_big_oozeAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_big_ooze",
+            "npcIds": [
+                36899
+            ],
+            "npcNames": [
+                "Big Ooze"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 431
+        },
+        {
+            "name": "spell_rotface_mutated_infection",
+            "base": "SpellScript",
+            "scriptName": "spell_rotface_mutated_infection",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 512
+        },
+        {
+            "name": "spell_rotface_mutated_infection_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_rotface_mutated_infection_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 563
+        },
+        {
+            "name": "spell_rotface_little_ooze_combine",
+            "base": "SpellScript",
+            "scriptName": "spell_rotface_little_ooze_combine",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 578
+        },
+        {
+            "name": "spell_rotface_large_ooze_combine",
+            "base": "SpellScript",
+            "scriptName": "spell_rotface_large_ooze_combine",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 608
+        },
+        {
+            "name": "spell_rotface_large_ooze_buff_combine",
+            "base": "SpellScript",
+            "scriptName": "spell_rotface_large_ooze_buff_combine",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 680
+        },
+        {
+            "name": "spell_rotface_unstable_ooze_explosion_init",
+            "base": "SpellScript",
+            "scriptName": "spell_rotface_unstable_ooze_explosion_init",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 737
+        },
+        {
+            "name": "spell_rotface_unstable_ooze_explosion",
+            "base": "SpellScript",
+            "scriptName": "spell_rotface_unstable_ooze_explosion",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 764
+        },
+        {
+            "name": "spell_rotface_unstable_ooze_explosion_suicide_aura",
+            "base": "AuraScript",
+            "scriptName": "spell_rotface_unstable_ooze_explosion_suicide_aura",
+            "npcIds": [],
+            "npcNames": [],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 790
+        },
+        {
+            "name": "npc_precious_icc",
+            "base": "CreatureScript",
+            "scriptName": "npc_precious_icc",
+            "npcIds": [
+                37217
+            ],
+            "npcNames": [
+                "Precious"
+            ],
+            "kind": "script",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 813
+        },
+        {
+            "name": "npc_precious_iccAI",
+            "base": "ScriptedAI",
+            "scriptName": "npc_precious_icc",
+            "npcIds": [
+                37217
+            ],
+            "npcNames": [
+                "Precious"
+            ],
+            "kind": "ai",
+            "main": false,
+            "file": "boss_rotface.cpp",
+            "line": 818
+        }
+    ],
+    "enums": {
+        "spells": {
+            "SPELL_SLIME_SPRAY": {
+                "value": 69508,
+                "file": "boss_rotface.cpp",
+                "line": 47,
+                "spell": {
+                    "id": 69508,
+                    "name": "Slime Spray",
+                    "client": true,
+                    "castTime": 1500,
+                    "duration": 5000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69507
+                    ]
+                }
+            },
+            "SPELL_MUTATED_INFECTION": {
+                "value": 69674,
+                "file": "boss_rotface.cpp",
+                "line": 48,
+                "spell": {
+                    "id": 69674,
+                    "name": "Mutated Infection",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 12000,
+                    "cooldown": 0,
+                    "variants": {
+                        "10N": 69674,
+                        "25N": 71224,
+                        "10H": 73022,
+                        "25H": 73023
+                    }
+                }
+            },
+            "SPELL_VILE_GAS_H": {
+                "value": 69240,
+                "file": "boss_rotface.cpp",
+                "line": 50,
+                "spell": {
+                    "id": 69240,
+                    "name": "Vile Gas",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 6000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69248,
+                        69244
+                    ],
+                    "variants": {
+                        "10N": 69240,
+                        "25N": 71218,
+                        "10H": 73019,
+                        "25H": 73020
+                    }
+                }
+            },
+            "SPELL_OOZE_FLOOD_VISUAL": {
+                "value": 69785,
+                "file": "boss_rotface.cpp",
+                "line": 53,
+                "spell": {
+                    "id": 69785,
+                    "name": "Ooze Flood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_OOZE_FLOOD_PERIODIC": {
+                "value": 69788,
+                "file": "boss_rotface.cpp",
+                "line": 54,
+                "spell": {
+                    "id": 69788,
+                    "name": "Ooze Flood",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 20000,
+                    "cooldown": 0,
+                    "triggers": [
+                        69789
+                    ]
+                }
+            },
+            "SPELL_LITTLE_OOZE_COMBINE": {
+                "value": 69537,
+                "file": "boss_rotface.cpp",
+                "line": 57,
+                "spell": {
+                    "id": 69537,
+                    "name": "Small Ooze Combine",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69538
+                    ]
+                }
+            },
+            "SPELL_LARGE_OOZE_COMBINE": {
+                "value": 69552,
+                "file": "boss_rotface.cpp",
+                "line": 58,
+                "spell": {
+                    "id": 69552,
+                    "name": "Large Ooze Combine",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69553
+                    ]
+                }
+            },
+            "SPELL_LARGE_OOZE_BUFF_COMBINE": {
+                "value": 69611,
+                "file": "boss_rotface.cpp",
+                "line": 59,
+                "spell": {
+                    "id": 69611,
+                    "name": "Large Ooze Buff Combine",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69610
+                    ]
+                }
+            },
+            "SPELL_OOZE_MERGE": {
+                "value": 69889,
+                "file": "boss_rotface.cpp",
+                "line": 60,
+                "spell": {
+                    "id": 69889,
+                    "name": "Merge",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        69540
+                    ]
+                }
+            },
+            "SPELL_WEAK_RADIATING_OOZE": {
+                "value": 69750,
+                "file": "boss_rotface.cpp",
+                "line": 61,
+                "spell": {
+                    "id": 69750,
+                    "name": "Weak Radiating Ooze",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69751
+                    ]
+                }
+            },
+            "SPELL_RADIATING_OOZE": {
+                "value": 69760,
+                "file": "boss_rotface.cpp",
+                "line": 62,
+                "spell": {
+                    "id": 69760,
+                    "name": "Radiating Ooze",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        69761
+                    ]
+                }
+            },
+            "SPELL_UNSTABLE_OOZE": {
+                "value": 69558,
+                "file": "boss_rotface.cpp",
+                "line": 63,
+                "spell": {
+                    "id": 69558,
+                    "name": "Unstable Ooze",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_GREEN_ABOMINATION_HITTIN__YA_PROC": {
+                "value": 70001,
+                "file": "boss_rotface.cpp",
+                "line": 64,
+                "spell": {
+                    "id": 70001,
+                    "name": "Green Abomination Hittin' Ya Proc",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": -1,
+                    "cooldown": 0,
+                    "triggers": [
+                        70002
+                    ]
+                }
+            },
+            "SPELL_UNSTABLE_OOZE_EXPLOSION": {
+                "value": 69839,
+                "file": "boss_rotface.cpp",
+                "line": 65,
+                "spell": {
+                    "id": 69839,
+                    "name": "Unstable Ooze Explosion",
+                    "client": true,
+                    "castTime": 4000,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        69840,
+                        71441
+                    ]
+                }
+            },
+            "SPELL_STICKY_OOZE": {
+                "value": 69774,
+                "file": "boss_rotface.cpp",
+                "line": 66,
+                "spell": {
+                    "id": 69774,
+                    "name": "Sticky Ooze",
+                    "client": true,
+                    "castTime": 1000,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        69775
+                    ]
+                }
+            },
+            "SPELL_UNSTABLE_OOZE_EXPLOSION_TRIGGER": {
+                "value": 69832,
+                "file": "boss_rotface.cpp",
+                "line": 67,
+                "spell": {
+                    "id": 69832,
+                    "name": "Unstable Ooze Explosion",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": null,
+                    "cooldown": 0,
+                    "triggers": [
+                        69833
+                    ]
+                }
+            },
+            "SPELL_MORTAL_WOUND": {
+                "value": 71127,
+                "file": "boss_rotface.cpp",
+                "line": 70,
+                "spell": {
+                    "id": 71127,
+                    "name": "Mortal Wound",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 15000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_DECIMATE": {
+                "value": 71123,
+                "file": "boss_rotface.cpp",
+                "line": 71,
+                "spell": {
+                    "id": 71123,
+                    "name": "Decimate",
+                    "client": true,
+                    "castTime": 3000,
+                    "duration": 3000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_AWAKEN_PLAGUED_ZOMBIES": {
+                "value": 71159,
+                "file": "boss_rotface.cpp",
+                "line": 72,
+                "spell": {
+                    "id": 71159,
+                    "name": "Awaken Plagued Zombies",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 3000,
+                    "cooldown": 0
+                }
+            },
+            "SPELL_GREEN_BLIGHT_RESIDUE": {
+                "value": 72145,
+                "file": "(shared header)",
+                "line": 0,
+                "spell": {
+                    "id": 72145,
+                    "name": "Green Blight Residue",
+                    "client": true,
+                    "castTime": 0,
+                    "duration": 1800000,
+                    "cooldown": 0
+                }
+            }
+        },
+        "groups": [],
+        "events": {
+            "EVENT_NONE": {
+                "value": 0,
+                "file": "boss_rotface.cpp",
+                "line": 77
+            },
+            "EVENT_UNROOT": {
+                "value": 1,
+                "file": "boss_rotface.cpp",
+                "line": 79
+            },
+            "EVENT_SLIME_SPRAY": {
+                "value": 2,
+                "file": "boss_rotface.cpp",
+                "line": 80
+            },
+            "EVENT_HASTEN_INFECTIONS": {
+                "value": 3,
+                "file": "boss_rotface.cpp",
+                "line": 81
+            },
+            "EVENT_MUTATED_INFECTION": {
+                "value": 4,
+                "file": "boss_rotface.cpp",
+                "line": 82
+            },
+            "EVENT_ROTFACE_OOZE_FLOOD": {
+                "value": 5,
+                "file": "boss_rotface.cpp",
+                "line": 83
+            },
+            "EVENT_ROTFACE_VILE_GAS": {
+                "value": 6,
+                "file": "boss_rotface.cpp",
+                "line": 84
+            },
+            "EVENT_STICKY_OOZE": {
+                "value": 7,
+                "file": "boss_rotface.cpp",
+                "line": 86
+            },
+            "EVENT_DECIMATE": {
+                "value": 8,
+                "file": "boss_rotface.cpp",
+                "line": 89
+            },
+            "EVENT_MORTAL_WOUND": {
+                "value": 9,
+                "file": "boss_rotface.cpp",
+                "line": 90
+            },
+            "EVENT_SUMMON_ZOMBIES": {
+                "value": 10,
+                "file": "boss_rotface.cpp",
+                "line": 91
+            }
+        },
+        "texts": {
+            "SAY_PRECIOUS_DIES": {
+                "value": 0,
+                "file": "boss_rotface.cpp",
+                "line": 28
+            },
+            "SAY_AGGRO": {
+                "value": 1,
+                "file": "boss_rotface.cpp",
+                "line": 29
+            },
+            "EMOTE_SLIME_SPRAY": {
+                "value": 2,
+                "file": "boss_rotface.cpp",
+                "line": 30
+            },
+            "SAY_SLIME_SPRAY": {
+                "value": 3,
+                "file": "boss_rotface.cpp",
+                "line": 31
+            },
+            "EMOTE_UNSTABLE_EXPLOSION": {
+                "value": 4,
+                "file": "boss_rotface.cpp",
+                "line": 32
+            },
+            "SAY_UNSTABLE_EXPLOSION": {
+                "value": 5,
+                "file": "boss_rotface.cpp",
+                "line": 33
+            },
+            "SAY_KILL": {
+                "value": 6,
+                "file": "boss_rotface.cpp",
+                "line": 34
+            },
+            "SAY_BERSERK": {
+                "value": 7,
+                "file": "boss_rotface.cpp",
+                "line": 35
+            },
+            "SAY_DEATH": {
+                "value": 8,
+                "file": "boss_rotface.cpp",
+                "line": 36
+            },
+            "EMOTE_MUTATED_INFECTION": {
+                "value": 9,
+                "file": "boss_rotface.cpp",
+                "line": 37
+            },
+            "SAY_ROTFACE_OOZE_FLOOD": {
+                "value": 2,
+                "file": "boss_rotface.cpp",
+                "line": 39
+            },
+            "EMOTE_PRECIOUS_ZOMBIES": {
+                "value": 0,
+                "file": "boss_rotface.cpp",
+                "line": 41
+            }
+        },
+        "actions": [],
+        "phases": [],
+        "npcs": [],
+        "other": []
+    },
+    "events": [
+        {
+            "event": "EVENT_SLIME_SPRAY",
+            "class": "boss_rotfaceAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_SLIME_SPRAY",
+                    "spellId": 69508,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, NonTankTargetSelector(me))",
+                        "Creature* c = me->SummonCreature(NPC_OOZE_SPRAY_STALKER, *target, TEMPSUMMON_TIMED_DESPAWN, 8000)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 283
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_SLIME_SPRAY",
+                    "say": "%s begins to cast Slime Spray!",
+                    "type": "boss_emote",
+                    "file": "boss_rotface.cpp",
+                    "line": 282
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 160,
+                    "schedule": 0,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 287,
+                    "schedule": 6
+                }
+            ],
+            "triggers": [
+                "EVENT_UNROOT"
+            ],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_HASTEN_INFECTIONS",
+            "class": "boss_rotfaceAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 90000,
+                    "max": 90000,
+                    "conditions": [
+                        "Is25ManRaid()"
+                    ],
+                    "difficulty": [
+                        "25N",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 163,
+                    "schedule": 1,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 90000,
+                    "max": 90000,
+                    "conditions": [
+                        "infectionCooldown >= 8s"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 294,
+                    "schedule": 8
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_MUTATED_INFECTION",
+            "class": "boss_rotfaceAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_MUTATED_INFECTION",
+                    "spellId": 69674,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 298
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 14000,
+                    "max": 14000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 164,
+                    "schedule": 2,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 14000,
+                    "max": 14000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 299,
+                    "schedule": 9
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_ROTFACE_OOZE_FLOOD",
+            "class": "boss_rotfaceAI",
+            "main": true,
+            "spells": [],
+            "talks": [
+                {
+                    "text": "SAY_ROTFACE_OOZE_FLOOD",
+                    "say": null,
+                    "type": null,
+                    "file": "boss_rotface.cpp",
+                    "line": 304
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 8000,
+                    "max": 8000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 165,
+                    "schedule": 3,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 25000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 309,
+                    "schedule": 10
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_ROTFACE_VILE_GAS",
+            "class": "boss_rotfaceAI",
+            "main": true,
+            "spells": [
+                {
+                    "spell": "SPELL_VILE_GAS_H",
+                    "spellId": 69240,
+                    "conditions": [
+                        "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, minDist, true)",
+                        "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 322
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [
+                        "IsHeroic()"
+                    ],
+                    "difficulty": [
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 167,
+                    "schedule": 4,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 20000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 324,
+                    "schedule": 11
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_UNROOT",
+            "class": "boss_rotfaceAI",
+            "main": true,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 0,
+                    "max": 0,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 288,
+                    "schedule": 7,
+                    "from": {
+                        "type": "event",
+                        "method": "UpdateAI",
+                        "label": "EVENT_SLIME_SPRAY"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_STICKY_OOZE",
+            "class": "npc_little_oozeAI",
+            "main": false,
+            "spells": [],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "firstUpdate"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 388,
+                    "schedule": 12,
+                    "from": {
+                        "type": "method",
+                        "method": "UpdateAI"
+                    }
+                },
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [
+                        "events.ExecuteEvent() == EVENT_STICKY_OOZE"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 407,
+                    "schedule": 13,
+                    "from": {
+                        "type": "method",
+                        "method": "UpdateAI"
+                    }
+                }
+            ],
+            "repeat": [],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_STICKY_OOZE",
+            "class": "npc_big_oozeAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_STICKY_OOZE",
+                    "spellId": 69774,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 489
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 5000,
+                    "max": 5000,
+                    "conditions": [
+                        "firstUpdate"
+                    ],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 474,
+                    "schedule": 15,
+                    "from": {
+                        "type": "method",
+                        "method": "UpdateAI"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 15000,
+                    "max": 15000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 490,
+                    "schedule": 16
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": [
+                {
+                    "file": "boss_rotface.cpp",
+                    "line": 460,
+                    "from": {
+                        "type": "method",
+                        "method": "DoAction"
+                    }
+                }
+            ]
+        },
+        {
+            "event": "EVENT_DECIMATE",
+            "class": "npc_precious_iccAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_DECIMATE",
+                    "spellId": 71123,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 871
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 830,
+                    "schedule": 17,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 872,
+                    "schedule": 20
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_MORTAL_WOUND",
+            "class": "npc_precious_iccAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_MORTAL_WOUND",
+                    "spellId": 71127,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 875
+                }
+            ],
+            "talks": [],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 1500,
+                    "max": 2500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 831,
+                    "schedule": 18,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 1500,
+                    "max": 2500,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 876,
+                    "schedule": 21
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        },
+        {
+            "event": "EVENT_SUMMON_ZOMBIES",
+            "class": "npc_precious_iccAI",
+            "main": false,
+            "spells": [
+                {
+                    "spell": "SPELL_AWAKEN_PLAGUED_ZOMBIES",
+                    "spellId": 71159,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "file": "boss_rotface.cpp",
+                    "line": 881
+                }
+            ],
+            "talks": [
+                {
+                    "text": "EMOTE_PRECIOUS_ZOMBIES",
+                    "say": "%s cries out with a loud, baying howl!",
+                    "type": "boss_emote",
+                    "file": "boss_rotface.cpp",
+                    "line": 879
+                }
+            ],
+            "initial": [
+                {
+                    "kind": "schedule",
+                    "min": 25000,
+                    "max": 30000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 832,
+                    "schedule": 19,
+                    "from": {
+                        "type": "engage",
+                        "method": "JustEngagedWith"
+                    }
+                }
+            ],
+            "repeat": [
+                {
+                    "kind": "schedule",
+                    "min": 20000,
+                    "max": 25000,
+                    "conditions": [],
+                    "difficulty": [
+                        "10N",
+                        "25N",
+                        "10H",
+                        "25H"
+                    ],
+                    "retry": false,
+                    "file": "boss_rotface.cpp",
+                    "line": 882,
+                    "schedule": 22
+                }
+            ],
+            "triggers": [],
+            "cancelledAt": []
+        }
+    ],
+    "schedules": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_SLIME_SPRAY",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_SLIME_SPRAY, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 160,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_HASTEN_INFECTIONS",
+            "min": 90000,
+            "max": 90000,
+            "raw": "events.ScheduleEvent(EVENT_HASTEN_INFECTIONS, 90s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "90s",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Is25ManRaid()"
+            ],
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 163,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MUTATED_INFECTION",
+            "min": 14000,
+            "max": 14000,
+            "raw": "events.ScheduleEvent(EVENT_MUTATED_INFECTION, 14s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "14s",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 164,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ROTFACE_OOZE_FLOOD",
+            "min": 8000,
+            "max": 8000,
+            "raw": "events.ScheduleEvent(EVENT_ROTFACE_OOZE_FLOOD, 8s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "8s",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 165,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ROTFACE_VILE_GAS",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_ROTFACE_VILE_GAS, 15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 167,
+            "retry": false
+        },
+        {
+            "kind": "delay",
+            "event": null,
+            "min": 1,
+            "max": 1,
+            "raw": "events.DelayEvents(1ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1ms",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 286,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SLIME_SPRAY",
+            "min": 20000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_SLIME_SPRAY, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 287,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_UNROOT",
+            "min": 0,
+            "max": 0,
+            "raw": "events.ScheduleEvent(EVENT_UNROOT, 0ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "0ms",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 288,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_HASTEN_INFECTIONS",
+            "min": 90000,
+            "max": 90000,
+            "raw": "events.ScheduleEvent(EVENT_HASTEN_INFECTIONS, 90s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "90s",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_HASTEN_INFECTIONS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "infectionCooldown >= 8s"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 294,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MUTATED_INFECTION",
+            "min": 14000,
+            "max": 14000,
+            "raw": "events.ScheduleEvent(EVENT_MUTATED_INFECTION, infectionCooldown)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "infectionCooldown",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MUTATED_INFECTION"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 299,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ROTFACE_OOZE_FLOOD",
+            "min": 25000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_ROTFACE_OOZE_FLOOD, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "25s",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_ROTFACE_OOZE_FLOOD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 309,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ROTFACE_VILE_GAS",
+            "min": 15000,
+            "max": 20000,
+            "raw": "events.ScheduleEvent(EVENT_ROTFACE_VILE_GAS, 15s, 20s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s, 20s",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_ROTFACE_VILE_GAS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 324,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_STICKY_OOZE",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_STICKY_OOZE, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "npc_little_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 388,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_STICKY_OOZE",
+            "min": 15000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_STICKY_OOZE, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "npc_little_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "events.ExecuteEvent() == EVENT_STICKY_OOZE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 407,
+            "retry": false
+        },
+        {
+            "kind": "cancel",
+            "event": "EVENT_STICKY_OOZE",
+            "min": null,
+            "max": null,
+            "raw": "events.CancelEvent(EVENT_STICKY_OOZE)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "class": "npc_big_oozeAI",
+            "method": "DoAction",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "action == EVENT_STICKY_OOZE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 460,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_STICKY_OOZE",
+            "min": 5000,
+            "max": 5000,
+            "raw": "events.ScheduleEvent(EVENT_STICKY_OOZE, 5s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "5s",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 474,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_STICKY_OOZE",
+            "min": 15000,
+            "max": 15000,
+            "raw": "events.ScheduleEvent(EVENT_STICKY_OOZE, 15s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "15s",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_STICKY_OOZE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 490,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DECIMATE",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_DECIMATE, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_precious_iccAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 830,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MORTAL_WOUND",
+            "min": 1500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_MORTAL_WOUND, 1500ms, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1500ms, 2500ms",
+            "class": "npc_precious_iccAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 831,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SUMMON_ZOMBIES",
+            "min": 25000,
+            "max": 30000,
+            "raw": "events.ScheduleEvent(EVENT_SUMMON_ZOMBIES, 25s, 30s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "25s, 30s",
+            "class": "npc_precious_iccAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 832,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_DECIMATE",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_DECIMATE, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DECIMATE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 872,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_MORTAL_WOUND",
+            "min": 1500,
+            "max": 2500,
+            "raw": "events.ScheduleEvent(EVENT_MORTAL_WOUND, 1500ms, 2500ms)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "1500ms, 2500ms",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MORTAL_WOUND"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 876,
+            "retry": false
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_SUMMON_ZOMBIES",
+            "min": 20000,
+            "max": 25000,
+            "raw": "events.ScheduleEvent(EVENT_SUMMON_ZOMBIES, 20s, 25s)",
+            "receiver": "events",
+            "group": null,
+            "phase": null,
+            "time": "20s, 25s",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_ZOMBIES"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 882,
+            "retry": false
+        }
+    ],
+    "casts": [
+        {
+            "spell": "SPELL_MUTATED_INFECTION",
+            "role": "remove",
+            "call": "GetSpellIdForDifficulty",
+            "raw": "instance->DoRemoveAurasDueToSpellOnPlayers(sSpellMgr->GetSpellIdForDifficulty(SPELL_MUTATED_INFECTION, me))",
+            "class": "boss_rotfaceAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 196,
+            "spellId": 69674
+        },
+        {
+            "spell": "SPELL_GREEN_BLIGHT_RESIDUE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "p->CastSpell(p, SPELL_GREEN_BLIGHT_RESIDUE, true)",
+            "class": "boss_rotfaceAI",
+            "method": "SpellHitTarget",
+            "eventCase": [],
+            "case": [
+                "69507",
+                "71213",
+                "73189",
+                "73190"
+            ],
+            "task": null,
+            "conditions": [
+                "Player* p = target->ToPlayer()",
+                "p->GetQuestStatus(QUEST_RESIDUE_RENDEZVOUS_10) == QUEST_STATUS_INCOMPLETE || p->GetQuestStatus(QUEST_RESIDUE_RENDEZVOUS_25) == QUEST_STATUS_INCOMPLETE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 245,
+            "spellId": 72145
+        },
+        {
+            "spell": "SPELL_SLIME_SPRAY",
+            "role": "cast",
+            "call": "DoCastSelf",
+            "raw": "DoCastSelf(SPELL_SLIME_SPRAY)",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, NonTankTargetSelector(me))",
+                "Creature* c = me->SummonCreature(NPC_OOZE_SPRAY_STALKER, *target, TEMPSUMMON_TIMED_DESPAWN, 8000)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 283,
+            "spellId": 69508
+        },
+        {
+            "spell": "SPELL_MUTATED_INFECTION",
+            "role": "cast",
+            "call": "CastCustomSpell",
+            "raw": "me->CastCustomSpell(SPELL_MUTATED_INFECTION, SPELLVALUE_MAX_TARGETS, 1, nullptr, false)",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MUTATED_INFECTION"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 298,
+            "spellId": 69674
+        },
+        {
+            "spell": "SPELL_VILE_GAS_H",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "professor->CastSpell(target, SPELL_VILE_GAS_H, true)",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_ROTFACE_VILE_GAS"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, minDist, true)",
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 322,
+            "spellId": 69240
+        },
+        {
+            "spell": "SPELL_LITTLE_OOZE_COMBINE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_LITTLE_OOZE_COMBINE, true)",
+            "class": "npc_little_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 385,
+            "spellId": 69537
+        },
+        {
+            "spell": "SPELL_WEAK_RADIATING_OOZE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_WEAK_RADIATING_OOZE, true)",
+            "class": "npc_little_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 386,
+            "spellId": 69750
+        },
+        {
+            "spell": "SPELL_STICKY_OOZE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_STICKY_OOZE, false)",
+            "class": "npc_little_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "events.ExecuteEvent() == EVENT_STICKY_OOZE"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 406,
+            "spellId": 69774
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_COMBINE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_LARGE_OOZE_COMBINE, true)",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 468,
+            "spellId": 69552
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_BUFF_COMBINE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_LARGE_OOZE_BUFF_COMBINE, true)",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 469,
+            "spellId": 69611
+        },
+        {
+            "spell": "SPELL_RADIATING_OOZE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_RADIATING_OOZE, true)",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 470,
+            "spellId": 69760
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_UNSTABLE_OOZE, true)",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 471,
+            "spellId": 69558
+        },
+        {
+            "spell": "SPELL_GREEN_ABOMINATION_HITTIN__YA_PROC",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_GREEN_ABOMINATION_HITTIN__YA_PROC, true)",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "firstUpdate"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 472,
+            "spellId": 70001
+        },
+        {
+            "spell": "SPELL_STICKY_OOZE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_STICKY_OOZE, false)",
+            "class": "npc_big_oozeAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_STICKY_OOZE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 489,
+            "spellId": 69774
+        },
+        {
+            "spell": "SPELL_LITTLE_OOZE_COMBINE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_LITTLE_OOZE_COMBINE, SPELL_OOZE_MERGE })",
+            "class": "spell_rotface_little_ooze_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 583,
+            "spellId": 69537
+        },
+        {
+            "spell": "SPELL_OOZE_MERGE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_LITTLE_OOZE_COMBINE, SPELL_OOZE_MERGE })",
+            "class": "spell_rotface_little_ooze_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 583,
+            "spellId": 69889
+        },
+        {
+            "spell": "SPELL_LITTLE_OOZE_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetCaster()->RemoveAurasDueToSpell(SPELL_LITTLE_OOZE_COMBINE)",
+            "class": "spell_rotface_little_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 593,
+            "spellId": 69537
+        },
+        {
+            "spell": "SPELL_LITTLE_OOZE_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetHitCreature()->RemoveAurasDueToSpell(SPELL_LITTLE_OOZE_COMBINE)",
+            "class": "spell_rotface_little_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 594,
+            "spellId": 69537
+        },
+        {
+            "spell": "SPELL_OOZE_MERGE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetHitCreature()->CastSpell(GetCaster(), SPELL_OOZE_MERGE, true)",
+            "class": "spell_rotface_little_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 595,
+            "spellId": 69889
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNSTABLE_OOZE, 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION })",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 613,
+            "spellId": 69558
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_BUFF_COMBINE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNSTABLE_OOZE, 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION })",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 613,
+            "spellId": 69611
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_COMBINE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNSTABLE_OOZE, 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION })",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 613,
+            "spellId": 69552
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE_EXPLOSION",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNSTABLE_OOZE, 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION })",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 613,
+            "spellId": 69839
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE",
+            "role": "ref",
+            "call": "GetAura",
+            "raw": "Aura* casterAura = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 625,
+            "spellId": 69558
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE",
+            "role": "ref",
+            "call": "GetAura",
+            "raw": "Aura* targetAura = GetHitCreature()->GetAura(SPELL_UNSTABLE_OOZE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 628,
+            "spellId": 69558
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_UNSTABLE_OOZE, true)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "!casterAura"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 638,
+            "spellId": 69558
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_BUFF_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetCaster()->RemoveAurasDueToSpell(SPELL_LARGE_OOZE_BUFF_COMBINE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 650,
+            "spellId": 69611
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetCaster()->RemoveAurasDueToSpell(SPELL_LARGE_OOZE_COMBINE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 651,
+            "spellId": 69552
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE_EXPLOSION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_UNSTABLE_OOZE_EXPLOSION, false, nullptr, nullptr, GetCaster()->GetGUID())",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 663,
+            "spellId": 69839
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_BUFF_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetHitCreature()->RemoveAurasDueToSpell(SPELL_LARGE_OOZE_BUFF_COMBINE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 668,
+            "spellId": 69611
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetHitCreature()->RemoveAurasDueToSpell(SPELL_LARGE_OOZE_COMBINE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 669,
+            "spellId": 69552
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_BUFF_COMBINE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION, SPELL_LITTLE_OOZE_COMBINE })",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 685,
+            "spellId": 69611
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_COMBINE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION, SPELL_LITTLE_OOZE_COMBINE })",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 685,
+            "spellId": 69552
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE_EXPLOSION",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION, SPELL_LITTLE_OOZE_COMBINE })",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 685,
+            "spellId": 69839
+        },
+        {
+            "spell": "SPELL_LITTLE_OOZE_COMBINE",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ 69844, SPELL_LARGE_OOZE_BUFF_COMBINE, SPELL_LARGE_OOZE_COMBINE, SPELL_UNSTABLE_OOZE_EXPLOSION, SPELL_LITTLE_OOZE_COMBINE })",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 685,
+            "spellId": 69537
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_BUFF_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetCaster()->RemoveAurasDueToSpell(SPELL_LARGE_OOZE_BUFF_COMBINE)",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 707,
+            "spellId": 69611
+        },
+        {
+            "spell": "SPELL_LARGE_OOZE_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetCaster()->RemoveAurasDueToSpell(SPELL_LARGE_OOZE_COMBINE)",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 708,
+            "spellId": 69552
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE_EXPLOSION",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(GetCaster(), SPELL_UNSTABLE_OOZE_EXPLOSION, false, nullptr, nullptr, GetCaster()->GetGUID())",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 720,
+            "spellId": 69839
+        },
+        {
+            "spell": "SPELL_LITTLE_OOZE_COMBINE",
+            "role": "remove",
+            "call": "RemoveAurasDueToSpell",
+            "raw": "GetHitCreature()->RemoveAurasDueToSpell(SPELL_LITTLE_OOZE_COMBINE)",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 726,
+            "spellId": 69537
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE_EXPLOSION_TRIGGER",
+            "role": "ref",
+            "call": "ValidateSpellInfo",
+            "raw": "return ValidateSpellInfo({ SPELL_UNSTABLE_OOZE_EXPLOSION_TRIGGER })",
+            "class": "spell_rotface_unstable_ooze_explosion_init",
+            "method": "Validate",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 742,
+            "spellId": 69832
+        },
+        {
+            "spell": "SPELL_UNSTABLE_OOZE_EXPLOSION_TRIGGER",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "GetCaster()->CastSpell(dummy, SPELL_UNSTABLE_OOZE_EXPLOSION_TRIGGER, true)",
+            "class": "spell_rotface_unstable_ooze_explosion_init",
+            "method": "HandleCast",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 754,
+            "spellId": 69832
+        },
+        {
+            "spell": "SPELL_DECIMATE",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_DECIMATE, false)",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_DECIMATE"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 871,
+            "spellId": 71123
+        },
+        {
+            "spell": "SPELL_MORTAL_WOUND",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me->GetVictim(), SPELL_MORTAL_WOUND, false)",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_MORTAL_WOUND"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 875,
+            "spellId": 71127
+        },
+        {
+            "spell": "SPELL_AWAKEN_PLAGUED_ZOMBIES",
+            "role": "cast",
+            "call": "CastSpell",
+            "raw": "me->CastSpell(me, SPELL_AWAKEN_PLAGUED_ZOMBIES, true)",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_ZOMBIES"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 881,
+            "spellId": 71159
+        }
+    ],
+    "talks": [
+        {
+            "text": "SAY_AGGRO",
+            "receiver": null,
+            "raw": "Talk(SAY_AGGRO)",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 170,
+            "group": 1,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 1,
+                    "id": 0,
+                    "text": "Weeeeee!",
+                    "type": "yell",
+                    "sound": 16986,
+                    "comment": "Rotface - SAY_AGGRO"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_DEATH",
+            "receiver": null,
+            "raw": "Talk(SAY_DEATH)",
+            "class": "boss_rotfaceAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 198,
+            "group": 8,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 8,
+                    "id": 0,
+                    "text": "Bad news, daddy...",
+                    "type": "yell",
+                    "sound": 16989,
+                    "comment": "Rotface - SAY_DEATH"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_KILL",
+            "receiver": null,
+            "raw": "Talk(SAY_KILL)",
+            "class": "boss_rotfaceAI",
+            "method": "KilledUnit",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "victim->IsPlayer()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 220,
+            "group": 6,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 6,
+                    "id": 0,
+                    "text": "Daddy make new toys out of you!",
+                    "type": "yell",
+                    "sound": 16988,
+                    "comment": "Rotface - SAY_KILL_1"
+                },
+                {
+                    "npcId": 36627,
+                    "group": 6,
+                    "id": 1,
+                    "text": "I brokes-ded it...",
+                    "type": "yell",
+                    "sound": 16987,
+                    "comment": "Rotface - SAY_KILL_2"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_SLIME_SPRAY",
+            "receiver": null,
+            "raw": "Talk(SAY_SLIME_SPRAY)",
+            "class": "boss_rotfaceAI",
+            "method": "SpellHitTarget",
+            "eventCase": [],
+            "case": [
+                "SPELL_SLIME_SPRAY"
+            ],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 237,
+            "group": 3,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 3,
+                    "id": 0,
+                    "text": "Icky sticky!",
+                    "type": "yell",
+                    "sound": 16991,
+                    "comment": "Rotface - SAY_SLIME_SPRAY"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "EMOTE_SLIME_SPRAY",
+            "receiver": null,
+            "raw": "Talk(EMOTE_SLIME_SPRAY)",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SLIME_SPRAY"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Unit* target = SelectTarget(SelectTargetMethod::Random, 0, NonTankTargetSelector(me))",
+                "Creature* c = me->SummonCreature(NPC_OOZE_SPRAY_STALKER, *target, TEMPSUMMON_TIMED_DESPAWN, 8000)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 282,
+            "group": 2,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 2,
+                    "id": 0,
+                    "text": "%s begins to cast Slime Spray!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Rotface - EMOTE_SLIME_SPRAY"
+                }
+            ],
+            "matchedBy": "class"
+        },
+        {
+            "text": "SAY_ROTFACE_OOZE_FLOOD",
+            "receiver": "professor",
+            "raw": "AI()->Talk(SAY_ROTFACE_OOZE_FLOOD)",
+            "class": "boss_rotfaceAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_ROTFACE_OOZE_FLOOD"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 304,
+            "group": 2,
+            "texts": [],
+            "matchedBy": null,
+            "note": "TODO verify: no creature_text row found for this speaker"
+        },
+        {
+            "text": "EMOTE_MUTATED_INFECTION",
+            "receiver": "caster",
+            "raw": "AI()->Talk(EMOTE_MUTATED_INFECTION, target)",
+            "class": "spell_rotface_mutated_infection",
+            "method": "NotifyTargets",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* caster = GetCaster()->ToCreature()",
+                "Unit* target = GetHitUnit()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 547,
+            "group": 9,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 9,
+                    "id": 0,
+                    "text": "|TInterface\\Icons\\ability_creature_disease_02.blp:16|tYou have |cFF00FF00Mutated Infection!|r",
+                    "type": "boss_whisper",
+                    "sound": 0,
+                    "comment": "Rotface - EMOTE_MUTATED_INFECTION"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "EMOTE_UNSTABLE_EXPLOSION",
+            "receiver": "GetCaster()->ToCreature()",
+            "raw": "AI()->Talk(EMOTE_UNSTABLE_EXPLOSION)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5",
+                "rotface->IsAlive()",
+                "GetCaster()->IsCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 657,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 4,
+                    "id": 0,
+                    "text": "|TInterface\\Icons\\spell_shadow_unstableaffliction_2.blp:16|t%s begins to cast |cFFFF0000Unstable Ooze Explosion!|r",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Rotface - EMOTE_UNSTABLE_EXPLOSION"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "SAY_UNSTABLE_EXPLOSION",
+            "receiver": "rotface",
+            "raw": "AI()->Talk(SAY_UNSTABLE_EXPLOSION)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5",
+                "rotface->IsAlive()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 658,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 5,
+                    "id": 0,
+                    "text": "I tink I made an angry poo-poo. It gonna blow!",
+                    "type": "yell",
+                    "sound": 16992,
+                    "comment": "Rotface - SAY_UNSTABLE_EXPLOSION"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "EMOTE_UNSTABLE_EXPLOSION",
+            "receiver": "GetCaster()->ToCreature()",
+            "raw": "AI()->Talk(EMOTE_UNSTABLE_EXPLOSION)",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5",
+                "rotface->IsAlive()",
+                "GetCaster()->IsCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 714,
+            "group": 4,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 4,
+                    "id": 0,
+                    "text": "|TInterface\\Icons\\spell_shadow_unstableaffliction_2.blp:16|t%s begins to cast |cFFFF0000Unstable Ooze Explosion!|r",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Rotface - EMOTE_UNSTABLE_EXPLOSION"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "SAY_UNSTABLE_EXPLOSION",
+            "receiver": "rotface",
+            "raw": "AI()->Talk(SAY_UNSTABLE_EXPLOSION)",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5",
+                "rotface->IsAlive()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 715,
+            "group": 5,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 5,
+                    "id": 0,
+                    "text": "I tink I made an angry poo-poo. It gonna blow!",
+                    "type": "yell",
+                    "sound": 16992,
+                    "comment": "Rotface - SAY_UNSTABLE_EXPLOSION"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "SAY_PRECIOUS_DIES",
+            "receiver": "rotface",
+            "raw": "AI()->Talk(SAY_PRECIOUS_DIES)",
+            "class": "npc_precious_iccAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "InstanceScript* _instance = me->GetInstanceScript()",
+                "Creature* rotface = _instance->GetCreature(DATA_ROTFACE)",
+                "rotface->IsAlive()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 853,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 36627,
+                    "group": 0,
+                    "id": 0,
+                    "text": "What? Precious? Noooooooooo!!!",
+                    "type": "yell",
+                    "sound": 16993,
+                    "comment": "Rotface - SAY_PRECIOUS_DIES"
+                }
+            ],
+            "matchedBy": "comment"
+        },
+        {
+            "text": "EMOTE_PRECIOUS_ZOMBIES",
+            "receiver": null,
+            "raw": "Talk(EMOTE_PRECIOUS_ZOMBIES)",
+            "class": "npc_precious_iccAI",
+            "method": "UpdateAI",
+            "eventCase": [
+                "EVENT_SUMMON_ZOMBIES"
+            ],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 879,
+            "group": 0,
+            "texts": [
+                {
+                    "npcId": 37217,
+                    "group": 0,
+                    "id": 0,
+                    "text": "%s cries out with a loud, baying howl!",
+                    "type": "boss_emote",
+                    "sound": 0,
+                    "comment": "Precious - EMOTE_PRECIOUS_ZOMBIES"
+                }
+            ],
+            "matchedBy": "class"
+        }
+    ],
+    "actions": [
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_ROTFACE_COMBAT"
+            ],
+            "receiver": "professor",
+            "raw": "AI()->DoAction(ACTION_ROTFACE_COMBAT)",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 174
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_OOZE_DANCE_ACHIEVEMENT",
+                "uint32(true)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_OOZE_DANCE_ACHIEVEMENT, uint32(true))",
+            "class": "boss_rotfaceAI",
+            "method": "JustEngagedWith",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 176
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "ACTION_ROTFACE_DEATH"
+            ],
+            "receiver": "professor",
+            "raw": "AI()->DoAction(ACTION_ROTFACE_DEATH)",
+            "class": "boss_rotfaceAI",
+            "method": "JustDied",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Creature* professor = instance->GetCreature(DATA_PROFESSOR_PUTRICIDE)"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 200
+        },
+        {
+            "call": "SetBossState",
+            "args": [
+                "DATA_ROTFACE",
+                "FAIL"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetBossState(DATA_ROTFACE, FAIL)",
+            "class": "boss_rotfaceAI",
+            "method": "JustReachedHome",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 206
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "EVENT_STICKY_OOZE"
+            ],
+            "receiver": "cre",
+            "raw": "AI()->DoAction(EVENT_STICKY_OOZE)",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5",
+                "Creature* cre = GetCaster()->ToCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 662
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_OOZE_DANCE_ACHIEVEMENT",
+                "uint32(false)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_OOZE_DANCE_ACHIEVEMENT, uint32(false))",
+            "class": "spell_rotface_large_ooze_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "newStack >= 5",
+                "InstanceScript* instance = GetCaster()->GetInstanceScript()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 665
+        },
+        {
+            "call": "DoAction",
+            "args": [
+                "EVENT_STICKY_OOZE"
+            ],
+            "receiver": "cre",
+            "raw": "AI()->DoAction(EVENT_STICKY_OOZE)",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5",
+                "Creature* cre = GetCaster()->ToCreature()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 719
+        },
+        {
+            "call": "SetData",
+            "args": [
+                "DATA_OOZE_DANCE_ACHIEVEMENT",
+                "uint32(false)"
+            ],
+            "receiver": "instance",
+            "raw": "instance->SetData(DATA_OOZE_DANCE_ACHIEVEMENT, uint32(false))",
+            "class": "spell_rotface_large_ooze_buff_combine",
+            "method": "HandleScript",
+            "eventCase": [],
+            "case": [],
+            "task": null,
+            "conditions": [
+                "Aura* unstable = GetCaster()->GetAura(SPELL_UNSTABLE_OOZE)",
+                "newStack >= 5",
+                "InstanceScript* instance = GetCaster()->GetInstanceScript()"
+            ],
+            "difficulty": [
+                "10N",
+                "25N",
+                "10H",
+                "25H"
+            ],
+            "file": "boss_rotface.cpp",
+            "line": 722
+        }
+    ],
+    "phaseTransitions": [],
+    "difficultyBranches": [
+        {
+            "kind": "schedule",
+            "event": "EVENT_HASTEN_INFECTIONS",
+            "difficulty": [
+                "25N",
+                "25H"
+            ],
+            "min": 90000,
+            "max": 90000,
+            "conditions": [
+                "Is25ManRaid()"
+            ],
+            "raw": "events.ScheduleEvent(EVENT_HASTEN_INFECTIONS, 90s)",
+            "class": "boss_rotfaceAI",
+            "file": "boss_rotface.cpp",
+            "line": 163
+        },
+        {
+            "kind": "schedule",
+            "event": "EVENT_ROTFACE_VILE_GAS",
+            "difficulty": [
+                "10H",
+                "25H"
+            ],
+            "min": 15000,
+            "max": 20000,
+            "conditions": [
+                "IsHeroic()"
+            ],
+            "raw": "events.ScheduleEvent(EVENT_ROTFACE_VILE_GAS, 15s, 20s)",
+            "class": "boss_rotfaceAI",
+            "file": "boss_rotface.cpp",
+            "line": 167
+        },
+        {
+            "kind": "raid_mode",
+            "values": {
+                "10N": "3",
+                "25N": "8",
+                "10H": "3",
+                "25H": "8"
+            },
+            "raw": "uint32 minTargets = RAID_MODE<uint32>(3, 8, 3, 8)",
+            "class": "boss_rotfaceAI",
+            "file": "boss_rotface.cpp",
+            "line": 314
+        }
+    ],
+    "unparsed": []
+}

@@ -35,6 +35,7 @@ local timerStickyOoze			= mod:NewNextTimer(15, 69774, nil, "Tank", nil, 5, nil, 
 local timerWallSlime			= mod:NewNextTimer(25, 69789) -- Edited.
 local timerSlimeSpray			= mod:NewNextTimer(20, 69508, nil, nil, nil, 3) -- Some instances, timer is not fixed (cause unknown, but self-corrected on the next timer). (25H Lordaeron 2022/07/09 || 10N Icecrown 2022/08/25 || 25H Lordaeron [2023-08-23]@[20:45:25]) - 20.1, 20.0, 20.0, 20.1, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.0 || 20.0, 20.1, 20.0, 20.0 || pull:20.0, 20.0, 20.0, 20.0, 20.0, 20.0, 20.1, 20.0, 21.4, 18.6, 20.0, 20.0
 local timerMutatedInfection		= mod:NewTargetTimer(12, 69674, nil, nil, nil, 5)
+local timerMutatedInfectionCD	= mod:NewCDTimer(14, 69674, nil, nil, nil, 3) -- AC: boss_rotface.cpp:299
 local timerOozeExplosion		= mod:NewCastTimer(4, 69839, nil, nil, nil, 2, nil, DBM_COMMON_L.MYTHIC_ICON, nil, 3)
 local timerVileGasCD			= mod:NewVarTimer("v15-20", 72272, nil, nil, nil, 3) -- AC: 15-20s, cast by Putricide (69240)
 
@@ -45,6 +46,15 @@ mod:AddBoolOption("TankArrow", true, nil, nil, nil, nil, 69674)
 
 local spamOoze = 0
 mod.vb.InfectionIcon = 1
+mod.vb.infectionCD = 14
+
+-- AC: boss_rotface.cpp:291-294. On 25-player the interval drops by 2s every 90s: 14, 12, 10, 8, 6.
+local function hastenInfections(self)
+	if self.vb.infectionCD >= 8 then
+		self.vb.infectionCD = self.vb.infectionCD - 2
+		self:Schedule(90, hastenInfections, self)
+	end
+end
 
 --[[ local function WallSlime(self)
 	self:Unschedule(WallSlime)
@@ -62,6 +72,11 @@ function mod:OnCombatStart(delay)
 	end
 --	self:Schedule(25-delay, WallSlime, self)
 	self.vb.InfectionIcon = 1
+	self.vb.infectionCD = 14
+	timerMutatedInfectionCD:Start(14-delay) -- AC: boss_rotface.cpp:164
+	if self:IsDifficulty("normal25", "heroic25") then
+		self:Schedule(90-delay, hastenInfections, self) -- AC: boss_rotface.cpp:163
+	end
 	spamOoze = 0
 	if self.Options.RangeFrame and self:IsHeroic() then
 		DBM.RangeCheck:Show(10) -- Increased from 8 to 10
@@ -115,6 +130,7 @@ function mod:SPELL_AURA_APPLIED(args)
 		warnUnstableOoze:Show(args.destName, args.amount or 1)
 	elseif args:IsSpellID(69674, 71224, 73022, 73023) then
 		timerMutatedInfection:Start(args.destName)
+		timerMutatedInfectionCD:Start(self.vb.infectionCD)
 		if args:IsPlayer() then
 			specWarnMutatedInfection:Show()
 			specWarnMutatedInfection:Play("movetotank")

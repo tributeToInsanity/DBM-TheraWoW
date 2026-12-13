@@ -23,7 +23,7 @@ mod:RegisterEventsInCombat(
 )
 
 -- General
-local enrageTimer			= mod:NewBerserkTimer(600)
+local enrageTimer			= mod:NewBerserkTimer(600) -- AC: boss_anubarak_trial.cpp:216
 
 -- Stage One: Emerge
 mod:AddTimerLine(DBM_CORE_L.SCENARIO_STAGE:format(1)..": "..GetSpellInfo(65982))
@@ -37,11 +37,12 @@ local warnFreezingSlash		= mod:NewTargetNoFilterAnnounce(66012, 2, nil, "Tank|He
 local specWarnShadowStrike	= mod:NewSpecialWarningSpell(66134, "Tank", nil, 2, 1) --Don't have a good voice for this. Need a "stun mob now"
 local specWarnPCold			= mod:NewSpecialWarningYou(66013, false, nil, nil, 1, 2)
 
-local timerEmerge			= mod:NewNextTimer(62, 65982, nil, nil, nil, 6, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp", DBM_COMMON_L.IMPORTANT_ICON, nil, 1) -- AC: 60s + 2s. Time to Emerge, related to Phase 2, but it's here for better Grouping
-local timerAdds				= mod:NewNextTimer(45, 66332, nil, nil, nil, 1, 45419, DBM_COMMON_L.TANK_ICON) -- AC: 5-8s after pull/emerge, then 45s
-local timerShadowStrike		= mod:NewVarTimer("v30-45", 66134, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON, nil, 3)
-local timerFreezingSlash	= mod:NewCDTimer("v15-20", 66012, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON) -- AC: 7-15s after pull/emerge, then 15-20s
-local timerPCold			= mod:NewBuffActiveTimer(15, 66013, nil, nil, nil, 5, nil, DBM_COMMON_L.HEALER_ICON)
+local timerEmerge			= mod:NewNextTimer(66.3, 65982, nil, nil, nil, 6, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp", DBM_COMMON_L.IMPORTANT_ICON, nil, 1) -- AC: boss_anubarak_trial.cpp:325 + :341 (64.7 s + 1.6 s). Was 62. Time to Emerge, related to Phase 2, but it's here for better Grouping
+local timerAdds				= mod:NewNextTimer(45, 66332, nil, nil, nil, 1, 45419, DBM_COMMON_L.TANK_ICON) -- AC: boss_anubarak_trial.cpp:309; 11 s after pull (:219), 5 s after emerge (:351)
+local timerShadowStrike		= mod:NewNextTimer(30.5, 66134, nil, nil, nil, 3, nil, DBM_COMMON_L.DEADLY_ICON, nil, 3) -- AC: boss_anubarak_trial.cpp:314. Was Var "v30-45", when each Burrower timed its own Shadow Strike; now the boss makes all of them cast.
+local timerFreezingSlash	= mod:NewCDTimer("v21-28", 66012, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON) -- AC: boss_anubarak_trial.cpp:293. Was "v15-20".
+local timerPCold			= mod:NewBuffActiveTimer(18, 66013, nil, nil, nil, 5, nil, DBM_COMMON_L.HEALER_ICON) -- Spell.dbc: 18 s. Was 15.
+local timerPColdCD			= mod:NewCDTimer("v18-26", 66013, nil, "Healer", nil, 5, nil, DBM_COMMON_L.HEALER_ICON, true) -- AC: boss_anubarak_trial.cpp:303 (18-21 s while he is submerged, :301)
 
 mod:AddSetIconOption("SetIconsOnPCold", 66013, true, 7, {1, 2, 3, 4, 5})
 mod:AddBoolOption("AnnouncePColdIcons", false, nil, nil, nil, nil, 66013)
@@ -83,11 +84,12 @@ local function Adds(self)
 	end
 end]]
 
--- AC: each Nerubian Burrower casts Shadow Strike 30-45s after spawn, then every 30-45s
-local function ShadowStrike(self)
-	timerShadowStrike:Restart()
+-- AC: boss_anubarak_trial.cpp:312. Heroic: the boss makes every Burrower cast Shadow Strike, 30 s after the pull
+-- (:222), 35 s after he emerged (:355) and every 30.5 s after that. Upstream timed it per Burrower.
+local function ShadowStrike(self, time)
+	timerShadowStrike:Restart(time)
 	preWarnShadowStrike:Cancel()
-	preWarnShadowStrike:Schedule(25)
+	preWarnShadowStrike:Schedule((time or 30.5) - 5.5)
 end
 
 function mod:AnnouncePcoldIcons(uId, icon)
@@ -106,13 +108,17 @@ end
 function mod:OnCombatStart(delay)
 	self:SetStage(1)
 	self.vb.Burrowed = false
-	timerAdds:Start("v5-8")
+	timerAdds:Start(11-delay) -- AC: boss_anubarak_trial.cpp:219. Was "v5-8".
 --	warnAdds:Schedule(10-delay)
 --	self:Schedule(10-delay, Adds, self)
 	warnSubmergeSoon:Schedule(70-delay)
 	timerSubmerge:Start(-delay)
 	enrageTimer:Start(-delay)
-	timerFreezingSlash:Start("v7-15")
+	timerFreezingSlash:Start("v21-28") -- AC: boss_anubarak_trial.cpp:217. Was "v7-15".
+	timerPColdCD:Start("v17-30") -- AC: boss_anubarak_trial.cpp:218
+	if self:IsHeroic() then
+		ShadowStrike(self, 30-delay) -- AC: boss_anubarak_trial.cpp:222
+	end
 end
 
 function mod:SPELL_CAST_START(args)
@@ -162,6 +168,9 @@ function mod:SPELL_AURA_APPLIED(args)
 		end
 	elseif args:IsSpellID(66013, 67700, 68509, 68510) then		-- Penetrating Cold
 		timerPCold:Show()
+		if self:AntiSpam(5, 2) then
+			timerPColdCD:Start(self.vb.Burrowed and "v18-21" or nil) -- AC: boss_anubarak_trial.cpp:301
+		end
 		if args:IsPlayer() then
 			specWarnPCold:Show()
 			specWarnPCold:Play("targetyou")
@@ -199,7 +208,7 @@ function mod:CHAT_MSG_RAID_BOSS_EMOTE(msg)
 		timerAdds:Cancel()
 		warnAdds:Cancel()
 		warnSubmerge:Show()
-		warnEmergeSoon:Schedule(52)
+		warnEmergeSoon:Schedule(56.3) -- 10 s before he emerges. Was 52.
 		timerEmerge:Start()
 		timerFreezingSlash:Stop()
 		if self:IsHeroic() then
@@ -210,11 +219,14 @@ function mod:CHAT_MSG_RAID_BOSS_EMOTE(msg)
 		self:SetStage(1)
 		self.vb.Burrowed = false
 		timerEmerge:Cancel()
-		timerAdds:Start("v5-8")
+		timerAdds:Start(5) -- AC: boss_anubarak_trial.cpp:351. Was "v5-8".
 		warnEmerge:Show()
-		warnSubmergeSoon:Schedule(70)
-		timerSubmerge:Start()
-		timerFreezingSlash:Start("v7-15")
+		warnSubmergeSoon:Schedule(64.5) -- 10 s before he submerges. Was 70.
+		timerSubmerge:Start(74.5) -- AC: boss_anubarak_trial.cpp:353. Was the 80 s of the pull.
+		timerFreezingSlash:Start("v6-18") -- AC: boss_anubarak_trial.cpp:352. Was "v7-15".
+		if self:IsHeroic() then
+			ShadowStrike(self, 35) -- AC: boss_anubarak_trial.cpp:355
+		end
 	end
 end
 
@@ -228,8 +240,5 @@ function mod:OnSync(msg)
 	if msg == "Adds" and self:IsInCombat() then
 		warnAdds:Show()
 		timerAdds:Start()
-		if self:IsHeroic() and not timerShadowStrike:IsStarted() then
-			ShadowStrike(self)
-		end
 	end
 end

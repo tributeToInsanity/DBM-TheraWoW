@@ -165,4 +165,10 @@ return [
         'Vile Spirits: the client tooltip says they attack after 30 s, the script activates each spirit 15 s after it spawns. Check in game.',
         'How long the raid stays in Frostmourne on heroic depends on Terenas\' 40 s cast plus travel; the script has a 55 s fallback.',
     ],
+    'group' => [
+        'Phase 1: the main tank holds him, the second tank takes the Shambling Horror and the ghouls.',
+        'Transitions: ranged damage dealers kill the ice spheres. With only one, the paladin helps.',
+        'Phases 2 and 3: tank swap on Soul Reaper. Everybody switches to a Val\'kyr carrying a player.',
+        'Sixth player (healer) for Infest and Soul Reaper, seventh (ranged) for spheres and Val\'kyr.',
+    ],
 ];

@@ -70,4 +70,9 @@ return [
         ],
     ],
     'heroic' => 'Bone Spike Graveyard keeps coming during Bone Storm. Impaled players cannot run from him, so spikes have top priority then.',
+    'group' => [
+        'Both tanks stand on the same spot in front of him so Bone Slice is split between them. With one tank the whole hit lands on one player.',
+        'Damage dealers switch to Bone Spikes at once. With two of them in a group of five, every second on a spike counts.',
+        'Works well with five. A sixth or seventh player only makes spikes die faster.',
+    ],
 ];

@@ -330,7 +330,10 @@ final class App
             }
         }
 
-        return $composer->build($raid, $extracts, $texts, $calibration);
+        $file = "{$options['out']}/data/journal/{$raid['key']}/_raid.php";
+        $raidText = is_file($file) ? require $file : [];
+
+        return $composer->build($raid, $extracts, $texts, $calibration, is_array($raidText) ? $raidText : []);
     }
 
     /**

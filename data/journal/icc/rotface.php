@@ -69,4 +69,9 @@ return [
     'verify' => [
         'The script has no enrage timer for Rotface (SAY_BERSERK is declared but never used).',
     ],
+    'group' => [
+        'The main tank holds Rotface in the middle, the second tank kites the Big Ooze along the edge.',
+        'Mutated Infection is a disease: a shaman, paladin or priest removes it once the player reaches the edge.',
+        'Sixth player (healer): keeps the ooze kiter topped up while the first healer handles the middle.',
+    ],
 ];

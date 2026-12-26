@@ -75,6 +75,12 @@ return [
     'verify' => [
         'Add wave intervals are periodic aura timers from spell data that shrink with every tick; only the first spawn times are in the script.',
         'Heroic: the 7 minute event only triggers a yell in the script. Check in game whether anything else happens.',
-        'With one player and bots: check whether healer bots use the portals.',
+        'Current mod-playerbots (December 2026) sends healer bots through the portals when more than one healer is present. TheraWoW\'s module version is unknown: check in game.',
+    ],
+    'group' => [
+        'Healers decide this fight. With one healer that healer stays outside for the raid, so nobody takes the portals and she fills up slowly.',
+        'With two healers one goes through the portals and one stays outside. A druid healer always stays outside.',
+        'Tanks pick up Abominations and Archmages, damage dealers split left and right.',
+        'If you can only bring six, make the sixth a healer for this fight.',
     ],
 ];

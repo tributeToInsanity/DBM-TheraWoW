@@ -70,4 +70,9 @@ return [
         ],
     ],
     'heroic' => 'Enrage after 6 minutes. Beasts gain Scent of Blood 10 s after spawning.',
+    'group' => [
+        'Rune of Blood swap: the second tank taunts on its own; the bots react to every rune with the first assist tank.',
+        'Two Blood Beasts per wave are a lot for a single ranged damage dealer. The paladin stays on the boss; a seventh player (ranged) helps most here.',
+        'Each Mark of the Fallen Champion is one of only five players. Push damage, the fewer marks the better.',
+    ],
 ];

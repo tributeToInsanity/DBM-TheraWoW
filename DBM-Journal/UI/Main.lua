@@ -17,7 +17,7 @@ local CONTENT_WIDTH = RIGHT_WIDTH - SCROLLBAR_WIDTH
 local BOSS_BUTTON_HEIGHT = 24
 local MIN_SCALE, MAX_SCALE = 0.5, 1.5
 
-local TABS = { "overview", "abilities", "strategy", "timers" }
+local TABS = { "overview", "abilities", "strategy", "timers", "group" }
 local FILTERS = { "mine", "all", "tank", "healer", "melee", "ranged" }
 -- Tabs whose content depends on the role filter.
 local FILTERED_TABS = { abilities = true, strategy = true }

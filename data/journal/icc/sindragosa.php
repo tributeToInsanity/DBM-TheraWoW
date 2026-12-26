@@ -125,4 +125,9 @@ return [
         'Flight times to and from the air position are movement driven and not in the script; the 110 s air phase cycle is.',
         'Heroic Backlash hitting nearby players is client knowledge, not in the script. Check in game.',
     ],
+    'group' => [
+        'The main tank faces her away; in phase 3 both tanks alternate and the resting one clears Mystic Buffet behind a tomb.',
+        'Two Frost Beacons in the air phase: two of your five go to their spots, the bots handle the positions.',
+        'Sixth player (healer): phase 3 needs healers who can step out to drop stacks in turns.',
+    ],
 ];

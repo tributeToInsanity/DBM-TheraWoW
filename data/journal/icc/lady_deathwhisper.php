@@ -105,4 +105,10 @@ return [
         ],
     ],
     'heroic' => 'Waves come faster in phase 1 and continue in phase 2. She cannot be taunted in phase 2. Dominate Mind is also used on 10-player.',
+    'group' => [
+        'Phase 1: both tanks pick up cultists, one on each side. Damage goes to empowered or transformed cultists first.',
+        'Phase 2: the tanks swap on Touch of Insignificance.',
+        'Frostbolt interrupts in this setup: the death knight (Mind Freeze) and the shaman (Wind Shear). A paladin has no interrupt in this version of the game.',
+        'Heroic: Dominate Mind takes one of your players for a while. That hurts most in a group of five.',
+    ],
 ];

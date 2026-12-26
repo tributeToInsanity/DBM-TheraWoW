@@ -261,6 +261,47 @@ final class AppTest extends TestCase
         self::assertFileDoesNotExist($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
     }
 
+    public function testJournalCarriesTheGroupSetup(): void
+    {
+        $text = self::festergutText();
+        $text['group'] = ['Two tanks swap.', 'Bring a healer.'];
+        $this->writeJournalText($text);
+        $this->workspace->write('out/data/journal/mini/_raid.php', '<?php return ' . var_export([
+            'group' => [
+                'intro' => 'For small groups.',
+                'sizes' => [6 => ['Second healer.'], 5 => ['Tank.', 'Healer.']],
+                'notes' => ['Mark the main tank.'],
+            ],
+        ], true) . ';');
+
+        self::assertSame(0, $this->runApp(['all', 'mini']), $this->read($this->stderr));
+        $lua = (string) file_get_contents($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
+        self::assertStringContainsString('group = "Two tanks swap.\\nBring a healer."', $lua);
+        $group = self::between($lua, 'intro =', 'bosses = {');
+        self::assertStringContainsString('"For small groups."', $group);
+        self::assertMatchesRegularExpression('/size = 5,\s*lines = "Tank\.\\\\nHealer\."/', $group, 'sizes are sorted');
+        self::assertLessThan(strpos($group, 'size = 6'), strpos($group, 'size = 5'));
+        self::assertStringContainsString('notes = "Mark the main tank."', $group);
+    }
+
+    public function testJournalRefusesABrokenGroupSetup(): void
+    {
+        $this->writeJournalText(self::festergutText());
+        $this->workspace->write('out/data/journal/mini/_raid.php', '<?php return ' . var_export([
+            'group' => ['sizes' => ['five' => ['Tank.'], 6 => []], 'colour' => 'red'],
+            'loot' => [],
+        ], true) . ';');
+
+        self::assertSame(0, $this->runApp(['extract', 'mini']));
+        self::assertSame(1, $this->runApp(['journal', 'mini']));
+        $errors = $this->read($this->stderr);
+        self::assertStringContainsString("_raid: unknown key 'loot'", $errors);
+        self::assertStringContainsString("_raid: unknown group key 'colour'", $errors);
+        self::assertStringContainsString("group size 'five' must be a number of players", $errors);
+        self::assertStringContainsString('group size 6 is empty', $errors);
+        self::assertStringContainsString('group.sizes is empty', $errors);
+    }
+
     public function testJournalNeedsATextFilePerBoss(): void
     {
         self::assertSame(0, $this->runApp(['all', 'mini']), 'without texts "all" skips the journal');

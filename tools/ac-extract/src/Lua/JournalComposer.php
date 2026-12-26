@@ -16,6 +16,10 @@ use AcExtract\Report\Calibration;
  *                                    abilities are shown, roles, texts, strategy
  *   data/ac/<raid>/<boss>.json       the extract: timer values and their sources
  *
+ * An optional data/journal/<raid>/_raid.php holds raid-wide texts: the
+ * suggested group setup ('group') that the journal shows next to the per-boss
+ * 'group' notes.
+ *
  * The hand-written file never contains a timer value. It names the AzerothCore
  * event (and, where an event is scheduled from several places, the source
  * line), and the value is looked up in the extract. That keeps every number in
@@ -55,9 +59,10 @@ final class JournalComposer
      * @param array<string,array<string,mixed>> $extracts boss key => extract
      * @param array<string,array<string,mixed>> $texts    boss key => hand-written data
      * @param array<string,array<string,mixed>> $calibration boss key => data/calibration/<raid>/<boss>.json
+     * @param array<string,mixed> $raidText data/journal/<raid>/_raid.php
      * @return array<string,mixed>
      */
-    public function build(array $raid, array $extracts, array $texts, array $calibration = []): array
+    public function build(array $raid, array $extracts, array $texts, array $calibration = [], array $raidText = []): array
     {
         $this->errors = [];
         $bosses = [];
@@ -74,13 +79,62 @@ final class JournalComposer
             $bosses[] = $this->boss($boss, $extracts[$key], $texts[$key]);
         }
 
+        $this->context = '_raid';
+        foreach (array_diff(array_keys($raidText), ['group']) as $unknown) {
+            $this->error("unknown key '$unknown'");
+        }
+
         return [
             'name' => $raid['name'],
             'zone' => $raid['zone'] ?? $raid['name'],
             'mapId' => $raid['mapId'] ?? null,
             'order' => $raid['order'] ?? 0,
             'source' => ['repo' => 'azerothcore/azerothcore-wotlk', 'commit' => $commit],
+            'group' => isset($raidText['group']) ? $this->raidGroup($raidText['group']) : null,
             'bosses' => $bosses,
+        ];
+    }
+
+    /**
+     * The suggested group setup: an intro, the slots per group size (each size
+     * lists what it adds to the smaller one) and general notes.
+     *
+     * @return array<string,mixed>
+     */
+    private function raidGroup(mixed $in): array
+    {
+        if (!is_array($in)) {
+            $this->error('group must be a table');
+
+            return [];
+        }
+        foreach (array_diff(array_keys($in), ['intro', 'sizes', 'notes']) as $unknown) {
+            $this->error("unknown group key '$unknown'");
+        }
+        $sizes = [];
+        foreach ((array) ($in['sizes'] ?? []) as $size => $lines) {
+            if (!is_int($size) || $size < 1 || $size > 40) {
+                $this->error("group size '$size' must be a number of players");
+                continue;
+            }
+            $text = self::lines($lines);
+            if ($text === '') {
+                $this->error("group size $size is empty");
+                continue;
+            }
+            $sizes[] = ['size' => $size, 'lines' => $text];
+        }
+        if ($sizes === []) {
+            $this->error('group.sizes is empty');
+        }
+        usort($sizes, fn (array $a, array $b): int => $a['size'] <=> $b['size']);
+        $intro = self::lines($in['intro'] ?? '');
+        $notes = self::lines($in['notes'] ?? '');
+
+        return [
+            'intro' => $intro === '' ? null : $intro,
+            'sizes' => $sizes,
+            'notes' => $notes === '' ? null : $notes,
         ];
     }
 
@@ -92,7 +146,7 @@ final class JournalComposer
      */
     private function boss(array $boss, array $extract, array $text): array
     {
-        $known = ['summary', 'phases', 'strategy', 'heroic', 'verify'];
+        $known = ['summary', 'phases', 'strategy', 'heroic', 'group', 'verify'];
         foreach (array_diff(array_keys($text), $known) as $unknown) {
             $this->error("unknown key '$unknown'");
         }
@@ -141,6 +195,7 @@ final class JournalComposer
             'phases' => $phases,
             'strategy' => $strategy,
             'difficulty' => ['heroic' => self::lines($text['heroic'] ?? '')],
+            'group' => self::lines($text['group'] ?? '') ?: null,
             'verify' => array_values(array_unique($verify)),
         ];
     }

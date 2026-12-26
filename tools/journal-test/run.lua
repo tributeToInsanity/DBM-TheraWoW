@@ -230,7 +230,7 @@ test("the journal window opens, renders every boss on every tab and closes", fun
 			ns.Main:Select(ns.byKey[boss.key])
 			eq(ns.Main:GetSelection().boss, boss)
 			eq(ns.Main.bossTitle:GetText(), boss.name)
-			for _, tab in ipairs({ "overview", "abilities", "strategy", "timers" }) do
+			for _, tab in ipairs({ "overview", "abilities", "strategy", "timers", "group" }) do
 				for _, filter in ipairs({ "mine", "all", "tank", "healer", "melee", "ranged" }) do
 					for _, size in ipairs({ 10, 25 }) do
 						for _, heroic in ipairs({ false, true }) do
@@ -245,7 +245,7 @@ test("the journal window opens, renders every boss on every tab and closes", fun
 			end
 		end
 	end
-	eq(renders, 17 * 4 * 6 * 2 * 2)
+	eq(renders, 17 * 5 * 6 * 2 * 2)
 	slash("")
 	assert(not frame:IsShown(), "window is closed")
 end)
@@ -288,6 +288,41 @@ test("window controls change the view", function()
 	-- Boss list
 	ns.Main.bossButtons[12]:Click()
 	eq(ns.Main:GetSelection().boss.key, "LichKing")
+	ns.Main.frame:Hide()
+end)
+
+-- Text of every visible text block in the journal's scroll area, in order.
+local function renderedText()
+	local pool = ns.Main.layout.pools.text
+	local lines = {}
+	for i = 1, pool and pool.used or 0 do
+		tinsert(lines, pool.items[i]:GetText())
+	end
+	return table.concat(lines, "\n")
+end
+
+test("the group tab shows the boss notes and the suggested group", function()
+	ns.db.main.tab = "overview"
+	ns.Main:Open(ns.byNpc[MARROWGAR])
+	ns.Main:Select(ns.byNpc[MARROWGAR])
+	ns.Main.tabButtons.group:Click()
+	eq(ns.db.main.tab, "group")
+	assert(not ns.Main.filterBar:IsShown(), "no role filter on the group tab")
+	local text = renderedText()
+	local raid = ns:GetRaid("IcecrownCitadel")
+	assert(raid.group and #raid.group.sizes == 3, "ICC has setups for three group sizes")
+	for index, entry in ipairs(raid.group.sizes) do
+		local label = (index == 1 and L.GROUP_SIZE or L.GROUP_SIZE_MORE):format(entry.size)
+		assert(text:find(label, 1, true), "shows " .. label)
+	end
+	local firstNote = ns.byNpc[MARROWGAR].boss.group:match("^[^\n]+")
+	assert(text:find(firstNote, 1, true), "shows the boss's own notes")
+	assert(text:find(L.GROUP_BOSS, 1, true) < text:find(L.GROUP_SETUP, 1, true), "boss notes come first")
+
+	-- Trial of the Crusader has no group data yet.
+	ns.Main:Select(ns.byNpc[GORMOK])
+	eq(renderedText(), "|cff999999" .. L.GROUP_NONE .. "|r")
+	ns.db.main.tab = "overview"
 	ns.Main.frame:Hide()
 end)
 

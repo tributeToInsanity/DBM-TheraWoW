@@ -81,6 +81,12 @@ return [
     'heroic' => 'Adds get a further rank that enrages them, so long-lived adds become dangerous. Rocket packs and cannons work the same.',
     'verify' => [
         'Captain timers are identical for both factions in the script; the journal shows the values of the Alliance captain AI, which is the enemy of a Horde raid.',
-        'With one player and four bots: check in game whether bots use the cannons and rocket packs.',
+        'Current mod-playerbots (December 2026) puts damage-dealer bots into the cannons and gives them rocket packs. TheraWoW\'s module version is unknown: check in game.',
+    ],
+    'group' => [
+        'Damage dealers man the two cannons; the bots climb in by themselves.',
+        'The second tank stays on your deck and holds the boarding parties, the main tank jumps over to the enemy captain.',
+        'With five, the healer covers both decks from the edge of your own ship.',
+        'Sixth player (healer): can jump with the main tank. Seventh (ranged): shoots the enemy riflemen.',
     ],
 ];

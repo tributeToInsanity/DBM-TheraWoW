@@ -368,6 +368,37 @@ function Tabs.overview(layout, context)
 	layout:Space(8)
 end
 
+-- Suggested group setup: the boss's own notes first, then the raid-wide slots
+-- per group size and the general notes. Not filtered by role.
+function Tabs.group(layout, context)
+	local boss, group = context.boss, context.raid.group
+	if not group and not boss.group then
+		layout:Text(GREY .. L.GROUP_NONE .. "|r")
+		layout:Space(8)
+		return
+	end
+	if boss.group then
+		layout:Header(L.GROUP_BOSS)
+		layout:Lines(boss.group)
+	end
+	if group then
+		layout:Header(L.GROUP_SETUP)
+		if group.intro then
+			layout:Text(group.intro, nil, 0, 8)
+		end
+		for index, entry in ipairs(group.sizes or {}) do
+			local label = index == 1 and L.GROUP_SIZE or L.GROUP_SIZE_MORE
+			layout:Text("|cffffd100" .. label:format(entry.size) .. "|r", nil, 0, 4)
+			layout:Lines(entry.lines, nil, 8)
+		end
+		if group.notes then
+			layout:Header(L.GROUP_NOTES)
+			layout:Lines(group.notes)
+		end
+	end
+	layout:Space(8)
+end
+
 function Tabs.abilities(layout, context)
 	local shown = 0
 	for _, phase in ipairs(context.boss.phases) do

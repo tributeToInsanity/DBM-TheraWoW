@@ -45,6 +45,19 @@ were replaced. It touches nothing outside `Interface/AddOns` and `_backup`.
 tools/package.sh                # dist/DBM-TheraWoW-<version>.zip, addon folders only
 ```
 
+Release zips leave out DBM-Core's four retail music tracks (`--exclude 'DBM-Core/sounds/RetailSupport/MUS_*.mp3'`),
+which halves the zip from 22 MB to about 10 MB. They are optional boss and dungeon music, off by default; choosing
+"Anduin Part 1 B", "Anduin Part 2 B", "Nightsong" or "Invincible" in DBM's sound options then plays nothing.
+
+Publishing a release:
+
+```sh
+git tag -a therawow-vX.Y.Z -m "..." && git push origin therawow-vX.Y.Z
+tools/package.sh --exclude 'DBM-Core/sounds/RetailSupport/MUS_*.mp3' --out dist/DBM-TheraWoW-vX.Y.Z.zip
+```
+
+then create the GitHub release for the tag and attach the zip.
+
 Back up the `DBM-*` folders in `Interface/AddOns`, delete them, and unpack the zip there.
 
 ### In game

@@ -3,7 +3,12 @@
 # be unpacked into Interface/AddOns of a WoW 3.3.5a client.
 #
 # Usage:
-#   tools/package.sh [--only "DBM-Core DBM-Icecrown DBM-Journal"] [--out FILE]
+#   tools/package.sh [--only "DBM-Core DBM-Icecrown DBM-Journal"] [--exclude GLOB]... [--out FILE]
+#
+# --exclude leaves out tracked files whose path matches GLOB (shell-style, may
+# be given several times). Releases leave out DBM-Core's four retail music
+# tracks, 12 MB of optional boss and dungeon music that is off by default:
+#   tools/package.sh --exclude 'DBM-Core/sounds/RetailSupport/MUS_*.mp3'
 #
 # Default output: dist/DBM-TheraWoW-<git describe>.zip
 #
@@ -23,13 +28,16 @@ die() { echo "package: $*" >&2; exit 1; }
 
 only=""
 out=""
+excludes=()
 while [[ $# -gt 0 ]]; do
 	case "$1" in
 		--only=*) only="${1#*=}" ;;
 		--only) shift; only="${1:-}" ;;
+		--exclude=*) excludes+=("${1#*=}") ;;
+		--exclude) shift; excludes+=("${1:-}") ;;
 		--out=*) out="${1#*=}" ;;
 		--out) shift; out="${1:-}" ;;
-		-h|--help) sed -n '2,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+		-h|--help) sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
 		*) die "unknown option '$1'" ;;
 	esac
 	shift
@@ -62,10 +70,17 @@ if [[ -n "$(git -C "$ROOT" status --porcelain -- "${addons[@]}")" ]]; then
 fi
 
 git -C "$ROOT" ls-files -z -- "${addons[@]}" | python3 -c '
-import os, sys, zipfile
+import fnmatch, os, sys, zipfile
 
-root, out = sys.argv[1], sys.argv[2]
+root, out, excludes = sys.argv[1], sys.argv[2], sys.argv[3:]
 paths = sorted(p for p in sys.stdin.buffer.read().decode("utf-8").split("\0") if p)
+left_out = [p for p in paths if any(fnmatch.fnmatchcase(p, g) for g in excludes)]
+paths = [p for p in paths if p not in set(left_out)]
+for g in excludes:
+    if not any(fnmatch.fnmatchcase(p, g) for p in left_out):
+        sys.exit("package: --exclude %r matches no tracked file" % g)
+if left_out:
+    print("package: left out %d files (--exclude)" % len(left_out))
 tmp = out + ".tmp"
 count = 0
 with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
@@ -77,4 +92,4 @@ with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive
 os.replace(tmp, out)
 folders = sorted({p.split("/", 1)[0] for p in paths})
 print("package: %d files in %d addon folders -> %s (%.1f MB)" % (count, len(folders), out, os.path.getsize(out) / 1e6))
-' "$ROOT" "$out"
+' "$ROOT" "$out" ${excludes[@]+"${excludes[@]}"}

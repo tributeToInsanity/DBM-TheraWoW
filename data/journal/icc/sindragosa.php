@@ -129,10 +129,12 @@ return [
         'all' => [
             'The main tank faces her away; in phase 3 both tanks alternate and the resting one clears Mystic Buffet behind a tomb.',
             'Two Frost Beacons in the air phase: two of your five go to their spots, the bots handle the positions.',
+            'Frost resistance helps everyone: a paladin\'s Frost Resistance Aura or a shaman\'s Frost Resistance Totem.',
+            'Unchained Magic punishes long chains of casts: healers who work with shields and heal-over-time spells (Discipline priest, restoration druid) cope best.',
             'Sixth player (healer): phase 3 needs healers who can step out to drop stacks in turns.',
         ],
         'tank' => [
-            'Phase 3: hand her to the second tank bot when your Mystic Buffet stacks get high, then hide behind a tomb.',
+            'Phase 3: hand her to the second tank when your Mystic Buffet stacks get high, then hide behind a tomb.',
         ],
     ],
 ];

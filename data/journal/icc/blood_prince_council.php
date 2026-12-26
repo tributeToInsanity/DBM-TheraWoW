@@ -90,6 +90,7 @@ return [
         'all' => [
             'The second tank takes Keleseth and collects the Dark Nuclei, the main tank holds Valanar and Taldaram.',
             'Only ranged damage dealers take Kinetic Bombs, healers do not. One ranged player can fall behind; a seventh player (ranged) fixes that.',
+            'Damage only ever counts on the empowered prince: classes that switch targets without losing damage (rogue, warrior, mage) do best.',
         ],
         'melee' => [
             'Stay on whichever prince is empowered.',

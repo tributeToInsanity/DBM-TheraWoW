@@ -80,10 +80,11 @@ return [
         'all' => [
             'Two spore carriers in a group of five: everyone gathers at a carrier. The bots do this by themselves, tanks stay put.',
             'The Gastric Bloat swap needs both tanks.',
+            'Pungent Blight and the room gas are shadow damage: a priest\'s Shadow Protection or a paladin\'s Shadow Resistance Aura takes the edge off.',
             'Damage race: a seventh damage dealer is worth more here than an extra healer.',
         ],
         'tank' => [
-            'Taunt back from the second tank bot before you reach nine stacks yourself.',
+            'Hand him to the second tank before you reach nine stacks.',
         ],
     ],
 ];

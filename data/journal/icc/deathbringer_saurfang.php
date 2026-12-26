@@ -75,7 +75,7 @@ return [
         'setupSize' => 10,
         'all' => [
             'On 10-player one tank is enough. Rune of Blood then stays on that tank: the healer covers it.',
-            'Two Blood Beasts per wave: if you can, make the extra damage dealer a ranged one.',
+            'Two Blood Beasts per wave. A hunter is the best extra damage dealer here: Frost Trap, Concussive Shot and Misdirection keep them away from everyone. Frost mages and death knights (Chains of Ice) slow them too.',
             'Each Mark of the Fallen Champion is one of only five players. Push damage, the fewer marks the better.',
             'On 25-player bring the second tank and swap on every Rune of Blood; the bots do it with the first assist tank.',
         ],

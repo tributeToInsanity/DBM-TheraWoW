@@ -111,11 +111,12 @@ return [
         'all' => [
             'On 10-player one tank is enough: it picks up the cultists in phase 1 and holds her in phase 2.',
             'Without a second tank nobody can take over on Touch of Insignificance: damage dealers ease off when the stacks on the tank build up.',
-            'Frostbolt has to be interrupted: the shaman (Wind Shear), a death knight (Mind Freeze), a mage, rogue or warrior. A paladin has no interrupt in this version of the game.',
-            'Heroic: Dominate Mind takes one of your players for a while. That hurts most in a group of five.',
+            'Frostbolt has to be interrupted. Classes with an interrupt: shaman (Wind Shear), death knight (Mind Freeze), mage (Counterspell), rogue (Kick) and warrior (Pummel). Paladins have none in this version of the game.',
+            'Area damage clears the cultist waves fastest; a mage, warlock or death knight is a good extra damage dealer here.',
+            'Heroic: Dominate Mind takes one of your players for a while. Crowd control (Polymorph, Hex, Fear) keeps the controlled player harmless.',
         ],
         'melee' => [
-            'As a death knight, Mind Freeze every Frostbolt you can reach.',
+            'Interrupt Frostbolt if your class can; you stand closest to her.',
         ],
         'ranged' => [
             'If your class can interrupt, Frostbolt is yours; stay in range of her.',

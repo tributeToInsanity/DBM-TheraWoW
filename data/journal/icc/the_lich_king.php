@@ -168,12 +168,14 @@ return [
     'group' => [
         'all' => [
             'Phase 1: the main tank holds him, the second tank takes the Shambling Horror and the ghouls.',
+            'Necrotic Plague is a disease: priests, paladins and shamans can remove it once its carrier stands at the adds.',
             'Transitions: ranged damage dealers kill the ice spheres.',
             'Phases 2 and 3: tank swap on Soul Reaper. Everybody switches to a Val\'kyr carrying a player.',
+            'Infest stops once a player is above 90 %: shields and heal-over-time spells (Discipline priest, restoration druid) get there fastest.',
             'Sixth player (healer) for Infest and Soul Reaper, seventh (ranged) for spheres and Val\'kyr.',
         ],
         'melee' => [
-            'With only one ranged bot, help with the ice spheres; a death knight reaches them with Icy Touch and Howling Blast.',
+            'With only one ranged damage dealer, help with the ice spheres using whatever ranged attacks your class has.',
         ],
         'ranged' => [
             'Ice spheres are your first target in every transition.',

@@ -89,6 +89,7 @@ return [
         'all' => [
             'On 10-player one tank is enough: it stays on your deck with the boarding parties. The boarding team kills the mage and comes straight back.',
             'There are two cannons. Damage-dealer bots climb in by themselves.',
+            'A hunter\'s Misdirection hands each boarding party to the tank as it lands.',
             'Sixth player (healer): covers your deck while the first one follows the boarding team. Seventh (ranged): shoots the enemy riflemen.',
         ],
         'tank' => [

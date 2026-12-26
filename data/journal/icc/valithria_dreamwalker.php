@@ -84,7 +84,8 @@ return [
             7 => ['Add a third healer (then two go through the portals) or a ranged damage dealer.'],
         ],
         'all' => [
-            'Two healers even at five: the second tank\'s slot goes to a second healer. One goes through the portals, the other stays outside for the raid; a druid healer always stays outside.',
+            'Two healers even at five: the second tank\'s slot goes to a second healer. One goes through the portals, the other stays outside for the raid.',
+            'The bots always keep a druid healer outside, so a restoration druid plus a priest, paladin or shaman splits the jobs cleanly.',
             'With only one healer bot, that healer stays outside and nobody takes the portals: she fills up far too slowly.',
             'The single tank picks up Abominations and Archmages, damage dealers split left and right.',
         ],

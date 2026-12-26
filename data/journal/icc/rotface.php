@@ -72,7 +72,8 @@ return [
     'group' => [
         'all' => [
             'The main tank holds Rotface in the middle, the second tank kites the Big Ooze along the edge.',
-            'Mutated Infection is a disease: a shaman, paladin or priest removes it once the player reaches the edge.',
+            'A death knight or paladin makes the best ooze tank: Death Grip and Hand of Reckoning or Avenger\'s Shield pick up new Little Oozes at range.',
+            'Mutated Infection is a disease: priests, paladins and shamans remove it once the player reaches the edge.',
             'Sixth player (healer): keeps the ooze kiter topped up while the first healer handles the middle.',
         ],
         'healer' => [

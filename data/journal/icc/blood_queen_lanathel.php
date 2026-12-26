@@ -94,6 +94,7 @@ return [
         'all' => [
             'Tanks are never bitten, so a group of five has three players to bite. When every vampire still needs a fresh target and none is left, one loses control: kill her before that, or bring a sixth and seventh player as extra bite targets.',
             'The bots bite and handle Pact of the Darkfallen by themselves.',
+            'The air phase fear lasts 4 s: a priest\'s Fear Ward or a shaman\'s Tremor Totem shortens it.',
             'The second tank stands on top of the main tank for Blood Mirror.',
         ],
         'melee' => [

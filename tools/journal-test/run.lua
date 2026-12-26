@@ -342,9 +342,10 @@ test("the group follows the player's role", function()
 		eq(#mine, 1, role .. ": exactly one slot is the player's")
 		eq(mine[1].role, role, role .. ": the player's slot matches the role")
 	end
-	-- A melee player gets the second tank written for that case, a ranged player the default.
-	eq(ns:GetGroupSlots(raid.group, "melee")[2].text, raid.group.slots[2].bot.melee)
-	eq(ns:GetGroupSlots(raid.group, "ranged")[2].text, raid.group.slots[2].bot.default)
+	-- Bot texts can be written per player role, with a default for the others.
+	local custom = { slots = { { id = "a", role = "tank", name = "T", bot = { default = "any", melee = "for melee" } } } }
+	eq(ns:GetGroupSlots(custom, "melee")[1].text, "for melee")
+	eq(ns:GetGroupSlots(custom, "ranged")[1].text, "any")
 	-- A tank takes the first tank slot; the second stays a bot.
 	local asTank = ns:GetGroupSlots(raid.group, "tank")
 	assert(asTank[1].mine and not asTank[2].mine, "tank player is the main tank")

@@ -75,7 +75,7 @@ return [
         'setupSize' => 10,
         'all' => [
             'On 10-player one tank is enough; the second tank\'s slot goes to another damage dealer.',
-            'Damage dealers switch to Bone Spikes at once. With so few players every second on a spike counts.',
+            'Damage dealers switch to Bone Spikes at once. With so few players every second on a spike counts, so classes with quick burst (rogue, warrior, mage) shine here.',
             'On 25-player bring the second tank: both stand on the same spot so Bone Slice is shared.',
         ],
         'tank' => [

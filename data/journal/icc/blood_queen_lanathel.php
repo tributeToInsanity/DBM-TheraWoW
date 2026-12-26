@@ -91,8 +91,16 @@ return [
         'Essence and Bloodthirst durations are client spell data, not script: Essence 60-75 s depending on difficulty, Bloodthirst 15 s on 10-player and 10 s on 25-player. Check in game.',
     ],
     'group' => [
-        'Tanks are never bitten, so a group of five has three players to bite. When every vampire still needs a fresh target and none is left, one loses control: kill her before that, or bring a sixth and seventh player as extra bite targets.',
-        'The bots bite and handle Pact of the Darkfallen by themselves.',
-        'The second tank stands on top of the main tank for Blood Mirror.',
+        'all' => [
+            'Tanks are never bitten, so a group of five has three players to bite. When every vampire still needs a fresh target and none is left, one loses control: kill her before that, or bring a sixth and seventh player as extra bite targets.',
+            'The bots bite and handle Pact of the Darkfallen by themselves.',
+            'The second tank stands on top of the main tank for Blood Mirror.',
+        ],
+        'melee' => [
+            'You are a likely first bite target: as a vampire, bite the next player on time.',
+        ],
+        'ranged' => [
+            'You are a likely first bite target: as a vampire, bite the next player on time.',
+        ],
     ],
 ];

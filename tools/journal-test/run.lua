@@ -308,20 +308,103 @@ test("the group tab shows the boss notes and the suggested group", function()
 	ns.Main.tabButtons.group:Click()
 	eq(ns.db.main.tab, "group")
 	assert(not ns.Main.filterBar:IsShown(), "no role filter on the group tab")
-	local text = renderedText()
 	local raid = ns:GetRaid("IcecrownCitadel")
-	assert(raid.group and #raid.group.sizes == 3, "ICC has setups for three group sizes")
-	for index, entry in ipairs(raid.group.sizes) do
-		local label = (index == 1 and L.GROUP_SIZE or L.GROUP_SIZE_MORE):format(entry.size)
-		assert(text:find(label, 1, true), "shows " .. label)
+	assert(raid.group and #raid.group.slots == raid.group.base, "ICC has one slot per player of the core group")
+	local text = renderedText()
+	for _, entry in ipairs(raid.group.sizes) do
+		assert(text:find(L.GROUP_SIZE_MORE:format(entry.size), 1, true), "shows the additions for " .. entry.size)
 	end
-	local firstNote = ns.byNpc[MARROWGAR].boss.group:match("^[^\n]+")
-	assert(text:find(firstNote, 1, true), "shows the boss's own notes")
+	local firstNote = ns.byNpc[MARROWGAR].boss.group.all:match("^[^\n]+")
+	assert(text:find(firstNote, 1, true), "shows the boss's shared notes")
 	assert(text:find(L.GROUP_BOSS, 1, true) < text:find(L.GROUP_SETUP, 1, true), "boss notes come first")
+	ns.Main.frame:Hide()
 
 	-- Trial of the Crusader has no group data yet.
+	ns.Main:Open(ns.byNpc[GORMOK])
 	ns.Main:Select(ns.byNpc[GORMOK])
 	eq(renderedText(), "|cff999999" .. L.GROUP_NONE .. "|r")
+	ns.db.main.tab = "overview"
+	ns.Main.frame:Hide()
+end)
+
+test("the group follows the player's role", function()
+	local raid = ns:GetRaid("IcecrownCitadel")
+	local saved = ns.db.role
+	for _, role in ipairs(ns.ROLES) do
+		local slots = ns:GetGroupSlots(raid.group, role)
+		local mine = {}
+		for index, slot in ipairs(slots) do
+			assert(slot.text and slot.text ~= "", role .. ": slot " .. index .. " has a text")
+			if slot.mine then
+				tinsert(mine, slot)
+			end
+		end
+		eq(#mine, 1, role .. ": exactly one slot is the player's")
+		eq(mine[1].role, role, role .. ": the player's slot matches the role")
+	end
+	-- A melee player gets the second tank written for that case, a ranged player the default.
+	eq(ns:GetGroupSlots(raid.group, "melee")[2].text, raid.group.slots[2].bot.melee)
+	eq(ns:GetGroupSlots(raid.group, "ranged")[2].text, raid.group.slots[2].bot.default)
+	-- A tank takes the first tank slot; the second stays a bot.
+	local asTank = ns:GetGroupSlots(raid.group, "tank")
+	assert(asTank[1].mine and not asTank[2].mine, "tank player is the main tank")
+
+	-- The rendered tab: role notes for the chosen role only, and a role change re-renders it.
+	ns.db.main.tab = "group"
+	ns.Main:Open(ns.byNpc[MARROWGAR])
+	ns.Main:Select(ns.byNpc[LICH_KING])
+	ns:SetRole("melee")
+	local lk = ns.byNpc[LICH_KING].boss.group
+	local text = renderedText()
+	assert(text:find(L.GROUP_FOR_YOU:format(L.ROLE_melee), 1, true), "melee notes are shown")
+	assert(text:find(lk.melee:match("^[^\n]+"), 1, true), "melee note text")
+	assert(not text:find(lk.ranged:match("^[^\n]+"), 1, true), "no ranged notes for a melee player")
+	assert(text:find("|cff40ff40" .. raid.group.slots[4].name, 1, true), "the melee slot is marked as the player's")
+	ns:SetRole("ranged")
+	text = renderedText()
+	assert(text:find(lk.ranged:match("^[^\n]+"), 1, true), "role change shows the ranged notes")
+	assert(text:find("|cff40ff40" .. raid.group.slots[5].name, 1, true), "and marks the ranged slot")
+	ns:SetRole(saved)
+	ns.db.main.tab = "overview"
+	ns.Main.frame:Hide()
+end)
+
+test("bosses swap core slots for their fight", function()
+	local raid = ns:GetRaid("IcecrownCitadel")
+	local function slotNames(boss, role, size)
+		local names = {}
+		for _, slot in ipairs(ns:GetGroupSlots(raid.group, role, ns.byKey[boss].boss.group, size)) do
+			tinsert(names, (slot.swapped and "*" or "") .. slot.name .. (slot.mine and "!" or ""))
+		end
+		return table.concat(names, " | ")
+	end
+	local damage, healer2 = raid.group.swaps.damage.name, raid.group.swaps.healer2.name
+	-- The first four bosses need one tank on 10-player only.
+	for _, boss in ipairs({ "LordMarrowgar", "Deathwhisper", "GunshipBattle", "Deathbringer" }) do
+		local ten, twentyFive = slotNames(boss, "melee", 10), slotNames(boss, "melee", 25)
+		assert(ten:find("*" .. damage, 1, true), boss .. ": extra damage instead of the second tank on 10-player")
+		assert(not twentyFive:find(damage, 1, true), boss .. ": two tanks on 25-player")
+		assert(ten:find(raid.group.slots[4].name .. "!", 1, true), boss .. ": the melee player keeps the melee slot")
+	end
+	-- Valithria: a second healer on every size; a healer player is the first healer.
+	for _, size in ipairs({ 10, 25 }) do
+		local names = slotNames("Valithria", "healer", size)
+		assert(names:find("*" .. healer2, 1, true), "Valithria: second healer on " .. size)
+		assert(names:find(raid.group.slots[3].name .. "!", 1, true), "Valithria: the healer player is the first healer")
+		assert(not names:find(healer2 .. "!", 1, true), "Valithria: the second healer is a bot")
+	end
+	-- Bosses without a setup keep the core group.
+	eq(slotNames("Rotface", "melee", 10), slotNames("Rotface", "melee", 25))
+	assert(not slotNames("Rotface", "melee", 10):find("*", 1, true), "Rotface keeps both tanks")
+	-- Valithria replaces what a 6th and 7th player add.
+	ns.db.main.tab = "group"
+	ns.db.main.size = 10
+	ns.Main:Open(ns.byKey.Valithria)
+	ns.Main:Select(ns.byKey.Valithria)
+	local text = renderedText()
+	local vdw = ns.byKey.Valithria.boss.group
+	assert(text:find(vdw.sizes[1].lines, 1, true), "Valithria's own 6th player")
+	assert(not text:find(raid.group.sizes[1].lines, 1, true), "not the raid's 6th player")
 	ns.db.main.tab = "overview"
 	ns.Main.frame:Hide()
 end)

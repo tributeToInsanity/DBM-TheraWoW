@@ -84,9 +84,24 @@ return [
         'Current mod-playerbots (December 2026) puts damage-dealer bots into the cannons and gives them rocket packs. TheraWoW\'s module version is unknown: check in game.',
     ],
     'group' => [
-        'Damage dealers man the two cannons; the bots climb in by themselves.',
-        'The second tank stays on your deck and holds the boarding parties, the main tank jumps over to the enemy captain.',
-        'With five, the healer covers both decks from the edge of your own ship.',
-        'Sixth player (healer): can jump with the main tank. Seventh (ranged): shoots the enemy riflemen.',
+        'setup' => ['ot' => 'damage'],
+        'setupSize' => 10,
+        'all' => [
+            'On 10-player one tank is enough: it stays on your deck with the boarding parties. The boarding team kills the mage and comes straight back.',
+            'There are two cannons. Damage-dealer bots climb in by themselves.',
+            'Sixth player (healer): covers your deck while the first one follows the boarding team. Seventh (ranged): shoots the enemy riflemen.',
+        ],
+        'tank' => [
+            'Stay on your deck and pick up every boarding party as it lands.',
+        ],
+        'healer' => [
+            'With five you heal from the edge of your own ship, so you reach the boarding team too.',
+        ],
+        'melee' => [
+            'Take a cannon if one is free, otherwise board with the team when the cannons freeze.',
+        ],
+        'ranged' => [
+            'Take a cannon if one is free, otherwise shoot the riflemen from your deck.',
+        ],
     ],
 ];

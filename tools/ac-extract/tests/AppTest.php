@@ -261,45 +261,85 @@ final class AppTest extends TestCase
         self::assertFileDoesNotExist($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
     }
 
+    /** @return array<string,mixed> */
+    private static function raidGroup(): array
+    {
+        return [
+            'intro' => 'For small groups.',
+            'base' => 5,
+            'slots' => [
+                ['id' => 'mt', 'role' => 'tank', 'name' => 'Main tank', 'you' => 'you.', 'bot' => 'a bear.'],
+                ['id' => 'ot', 'role' => 'tank', 'name' => 'Second tank', 'bot' => ['default' => 'a knight.', 'melee' => 'a paladin.']],
+                ['id' => 'healer', 'role' => 'healer', 'name' => 'Healer', 'you' => 'you.', 'bot' => 'a shaman.'],
+                ['id' => 'melee', 'role' => 'melee', 'name' => 'Melee', 'you' => 'you.', 'bot' => 'a paladin.'],
+                ['id' => 'ranged', 'role' => 'ranged', 'name' => 'Ranged', 'you' => 'you.', 'bot' => 'a mage.'],
+            ],
+            'swaps' => ['damage' => ['role' => 'ranged', 'name' => 'Extra damage', 'bot' => 'a hunter.']],
+            'sizes' => [7 => ['Ranged.'], 6 => ['Second healer.']],
+            'notes' => ['Mark the main tank.'],
+        ];
+    }
+
     public function testJournalCarriesTheGroupSetup(): void
     {
         $text = self::festergutText();
-        $text['group'] = ['Two tanks swap.', 'Bring a healer.'];
+        $text['group'] = [
+            'setup' => ['ot' => 'damage'], 'setupSize' => 10, 'sizes' => [6 => 'A tank.'],
+            'all' => ['Two tanks swap.', 'Bring a healer.'], 'melee' => 'Hit it.',
+        ];
         $this->writeJournalText($text);
-        $this->workspace->write('out/data/journal/mini/_raid.php', '<?php return ' . var_export([
-            'group' => [
-                'intro' => 'For small groups.',
-                'sizes' => [6 => ['Second healer.'], 5 => ['Tank.', 'Healer.']],
-                'notes' => ['Mark the main tank.'],
-            ],
-        ], true) . ';');
+        $this->workspace->write('out/data/journal/mini/_raid.php', '<?php return ' . var_export(['group' => self::raidGroup()], true) . ';');
 
         self::assertSame(0, $this->runApp(['all', 'mini']), $this->read($this->stderr));
         $lua = (string) file_get_contents($this->workspace->path('out/DBM-Journal/Data/MiniRaid.lua'));
-        self::assertStringContainsString('group = "Two tanks swap.\\nBring a healer."', $lua);
+        $boss = self::between($lua, 'key = "Festergut"', 'verify =');
+        self::assertMatchesRegularExpression('/setup = \{ ot = "damage" \},\s*setupSize = 10,\s*sizes = \{\s*\{ size = 6, lines = "A tank\." \},?\s*\},\s*all = "Two tanks swap\.\\\\nBring a healer\.",\s*melee = "Hit it\.",?\s*\}/', $boss);
+
         $group = self::between($lua, 'intro =', 'bosses = {');
-        self::assertStringContainsString('"For small groups."', $group);
-        self::assertMatchesRegularExpression('/size = 5,\s*lines = "Tank\.\\\\nHealer\."/', $group, 'sizes are sorted');
-        self::assertLessThan(strpos($group, 'size = 6'), strpos($group, 'size = 5'));
+        self::assertStringContainsString('base = 5', $group);
+        self::assertMatchesRegularExpression('/role = "tank",\s*name = "Main tank",\s*you = "you\.",\s*bot = \{\s*default = "a bear\."/', $group);
+        self::assertMatchesRegularExpression('/name = "Second tank",\s*bot = \{\s*default = "a knight\.",\s*melee = "a paladin\."/', $group, 'no "you" text, bot text per role');
+        self::assertMatchesRegularExpression('/swaps = \{\s*damage = \{\s*role = "ranged",\s*name = "Extra damage",\s*bot = \{ default = "a hunter\." \}/', $group);
+        self::assertLessThan(strpos($group, 'size = 7'), strpos($group, 'size = 6'), 'sizes are sorted');
         self::assertStringContainsString('notes = "Mark the main tank."', $group);
     }
 
     public function testJournalRefusesABrokenGroupSetup(): void
     {
-        $this->writeJournalText(self::festergutText());
-        $this->workspace->write('out/data/journal/mini/_raid.php', '<?php return ' . var_export([
-            'group' => ['sizes' => ['five' => ['Tank.'], 6 => []], 'colour' => 'red'],
-            'loot' => [],
-        ], true) . ';');
+        $text = self::festergutText();
+        $text['group'] = ['all' => 'Fine.', 'dps' => 'Wrong role.', 'healer' => [], 'setup' => ['xt' => 'damage', 'mt' => 'nothing'], 'setupSize' => 15];
+        $this->writeJournalText($text);
+        $group = self::raidGroup();
+        $group['colour'] = 'red';
+        $group['sizes'] = ['five' => ['Tank.'], 6 => []];
+        $group['slots'][1]['bot'] = ['healer' => 'only a variant'];
+        $group['slots'][2] = ['role' => 'dps', 'name' => '', 'bot' => 'x', 'extra' => 1];
+        $group['slots'][3]['id'] = 'mt';
+        $group['swaps']['broken'] = ['role' => 'tank', 'name' => 'X', 'bot' => 'y', 'you' => 'not here'];
+        unset($group['slots'][4]['you']);
+        $this->workspace->write('out/data/journal/mini/_raid.php', '<?php return ' . var_export(['group' => $group, 'loot' => []], true) . ';');
 
         self::assertSame(0, $this->runApp(['extract', 'mini']));
         self::assertSame(1, $this->runApp(['journal', 'mini']));
         $errors = $this->read($this->stderr);
+        self::assertStringContainsString("festergut: unknown group key 'dps'", $errors);
+        self::assertStringContainsString('festergut: group.healer is empty', $errors);
         self::assertStringContainsString("_raid: unknown key 'loot'", $errors);
         self::assertStringContainsString("_raid: unknown group key 'colour'", $errors);
+        self::assertStringContainsString('group slot 2: bot.default is empty', $errors);
+        self::assertStringContainsString('group slot 3: role must be one of tank, healer, melee, ranged', $errors);
+        self::assertStringContainsString('group slot 3: empty name', $errors);
+        self::assertStringContainsString("group slot 3: unknown key 'extra'", $errors);
+        self::assertStringContainsString("no slot with a 'you' text for role healer", $errors);
+        self::assertStringContainsString("no slot with a 'you' text for role ranged", $errors);
+        self::assertStringContainsString('group slot 3: empty id', $errors);
+        self::assertStringContainsString("group slot 4: duplicate id 'mt'", $errors);
+        self::assertStringContainsString("group swap 'broken': unknown key 'you'", $errors);
+        self::assertStringContainsString("festergut: group.setup: no core slot 'xt'", $errors);
+        self::assertStringContainsString("festergut: group.setup: no swap 'nothing'", $errors);
+        self::assertStringContainsString('festergut: group.setupSize must be 10 or 25', $errors);
         self::assertStringContainsString("group size 'five' must be a number of players", $errors);
         self::assertStringContainsString('group size 6 is empty', $errors);
-        self::assertStringContainsString('group.sizes is empty', $errors);
     }
 
     public function testJournalNeedsATextFilePerBoss(): void

@@ -12,12 +12,66 @@ DBMJ_Data["IcecrownCitadel"] = {
 	order = 20,
 	source = { repo = "azerothcore/azerothcore-wotlk", commit = "1aea2d10804eb0c0b94e825a394e6724bb2ecffd" },
 	group = {
-		intro = "Suggested setup for a small bot group in the 10-player versions. The bots' own ICC logic hands out jobs by role, so the first five slots cover every role it expects.",
-		sizes = {
+		intro = "Suggested setup for a small bot group in the 10-player versions. The bots' own ICC logic hands out jobs by role, so the five core slots cover every role it expects. You fill the slot of your current role, bots fill the rest.",
+		base = 5,
+		slots = {
 			{
-				size = 5,
-				lines = "Main tank: your feral druid in bear form.\nSecond tank: a death knight (Blood, or any spec in Frost Presence) or another tank class.\nHealer: a restoration shaman (Bloodlust, Chain Heal, removes diseases and curses). A holy paladin also works.\nMelee damage: your retribution paladin.\nRanged damage: a hunter, mage, warlock or shadow priest.",
+				id = "mt",
+				role = "tank",
+				name = "Main tank",
+				you = "you. Mark yourself with /mt so the bots know who holds the boss.",
+				bot = { default = "your feral druid in bear form. Mark it with /mt." },
 			},
+			{
+				id = "ot",
+				role = "tank",
+				name = "Second tank",
+				bot = {
+					default = "your death knight (Blood, or any spec in Frost Presence), or a protection paladin or warrior.",
+					tank = "your other tank: the druid in bear form or the death knight in Blood or Frost Presence, whichever you are not playing.",
+					melee = "your paladin in Protection, or a protection warrior.",
+				},
+			},
+			{
+				id = "healer",
+				role = "healer",
+				name = "Healer",
+				you = "you. With five players you are the only healer, so a second healer is the first player worth adding.",
+				bot = {
+					default = "a restoration shaman (Bloodlust, Chain Heal, removes diseases and curses). A holy paladin also works.",
+				},
+			},
+			{
+				id = "melee",
+				role = "melee",
+				name = "Melee damage",
+				you = "you. As a death knight stay in Blood or Unholy Presence: in Frost Presence the bots, and this journal, count you as a tank.",
+				bot = { default = "your retribution paladin." },
+			},
+			{
+				id = "ranged",
+				role = "ranged",
+				name = "Ranged damage",
+				you = "you. Kinetic Bombs, ice spheres and the gunship riflemen are your jobs, the bots expect a ranged player there.",
+				bot = { default = "a hunter, mage, warlock or shadow priest." },
+			},
+		},
+		swaps = {
+			damage = {
+				role = "ranged",
+				name = "Extra damage (no second tank needed)",
+				bot = {
+					default = "your second tank in a damage spec (the paladin in Retribution, the death knight out of Frost Presence), or a hunter, mage, warlock or shadow priest. Ranged helps most here.",
+					melee = "your paladin in Retribution, or a hunter, mage, warlock or shadow priest. Ranged helps most here.",
+				},
+			},
+			healer2 = {
+				role = "healer",
+				name = "Second healer (instead of the second tank)",
+				bot = { default = "a Discipline or Holy priest, or a holy paladin." },
+			},
+		},
+		sizes = {
 			{
 				size = 6,
 				lines = "Add a second healer: a Discipline or Holy priest, or a holy paladin. It matters most on Valithria, Putricide, Sindragosa and the Lich King.",
@@ -132,7 +186,12 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Bone Spike Graveyard keeps coming during Bone Storm. Impaled players cannot run from him, so spikes have top priority then.",
 			},
-			group = "Both tanks stand on the same spot in front of him so Bone Slice is split between them. With one tank the whole hit lands on one player.\nDamage dealers switch to Bone Spikes at once. With two of them in a group of five, every second on a spike counts.\nWorks well with five. A sixth or seventh player only makes spikes die faster.",
+			group = {
+				setup = { ot = "damage" },
+				setupSize = 10,
+				all = "On 10-player one tank is enough; the second tank's slot goes to another damage dealer.\nDamage dealers switch to Bone Spikes at once. With so few players every second on a spike counts.\nOn 25-player bring the second tank: both stand on the same spot so Bone Slice is shared.",
+				tank = "Alone you take every Bone Slice. It returns 10 s after each Bone Storm: pick him up quickly.",
+			},
 			verify = {},
 		},
 		{
@@ -335,7 +394,13 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Waves come faster in phase 1 and continue in phase 2. She cannot be taunted in phase 2. Dominate Mind is also used on 10-player.",
 			},
-			group = "Phase 1: both tanks pick up cultists, one on each side. Damage goes to empowered or transformed cultists first.\nPhase 2: the tanks swap on Touch of Insignificance.\nFrostbolt interrupts in this setup: the death knight (Mind Freeze) and the shaman (Wind Shear). A paladin has no interrupt in this version of the game.\nHeroic: Dominate Mind takes one of your players for a while. That hurts most in a group of five.",
+			group = {
+				setup = { ot = "damage" },
+				setupSize = 10,
+				all = "On 10-player one tank is enough: it picks up the cultists in phase 1 and holds her in phase 2.\nWithout a second tank nobody can take over on Touch of Insignificance: damage dealers ease off when the stacks on the tank build up.\nFrostbolt has to be interrupted: the shaman (Wind Shear), a death knight (Mind Freeze), a mage, rogue or warrior. A paladin has no interrupt in this version of the game.\nHeroic: Dominate Mind takes one of your players for a while. That hurts most in a group of five.",
+				melee = "As a death knight, Mind Freeze every Frostbolt you can reach.",
+				ranged = "If your class can interrupt, Frostbolt is yours; stay in range of her.",
+			},
 			verify = {},
 		},
 		{
@@ -469,7 +534,15 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Adds get a further rank that enrages them, so long-lived adds become dangerous. Rocket packs and cannons work the same.",
 			},
-			group = "Damage dealers man the two cannons; the bots climb in by themselves.\nThe second tank stays on your deck and holds the boarding parties, the main tank jumps over to the enemy captain.\nWith five, the healer covers both decks from the edge of your own ship.\nSixth player (healer): can jump with the main tank. Seventh (ranged): shoots the enemy riflemen.",
+			group = {
+				setup = { ot = "damage" },
+				setupSize = 10,
+				all = "On 10-player one tank is enough: it stays on your deck with the boarding parties. The boarding team kills the mage and comes straight back.\nThere are two cannons. Damage-dealer bots climb in by themselves.\nSixth player (healer): covers your deck while the first one follows the boarding team. Seventh (ranged): shoots the enemy riflemen.",
+				tank = "Stay on your deck and pick up every boarding party as it lands.",
+				healer = "With five you heal from the edge of your own ship, so you reach the boarding team too.",
+				melee = "Take a cannon if one is free, otherwise board with the team when the cannons freeze.",
+				ranged = "Take a cannon if one is free, otherwise shoot the riflemen from your deck.",
+			},
 			verify = {
 				"Captain timers are identical for both factions in the script; the journal shows the values of the Alliance captain AI, which is the enemy of a Horde raid.",
 				"Current mod-playerbots (December 2026) puts damage-dealer bots into the cannons and gives them rocket packs. TheraWoW's module version is unknown: check in game.",
@@ -593,7 +666,14 @@ DBMJ_Data["IcecrownCitadel"] = {
 				ranged = "Spread out. On every beast spawn: slow, knock back or stun, then kill.",
 			},
 			difficulty = { heroic = "Enrage after 6 minutes. Beasts gain Scent of Blood 10 s after spawning." },
-			group = "Rune of Blood swap: the second tank taunts on its own; the bots react to every rune with the first assist tank.\nTwo Blood Beasts per wave are a lot for a single ranged damage dealer. The paladin stays on the boss; a seventh player (ranged) helps most here.\nEach Mark of the Fallen Champion is one of only five players. Push damage, the fewer marks the better.",
+			group = {
+				setup = { ot = "damage" },
+				setupSize = 10,
+				all = "On 10-player one tank is enough. Rune of Blood then stays on that tank: the healer covers it.\nTwo Blood Beasts per wave: if you can, make the extra damage dealer a ranged one.\nEach Mark of the Fallen Champion is one of only five players. Push damage, the fewer marks the better.\nOn 25-player bring the second tank and swap on every Rune of Blood; the bots do it with the first assist tank.",
+				tank = "Alone you keep every Rune of Blood. Face him away and keep the beasts off you.",
+				melee = "Stay on the boss: melee never touches the beasts.",
+				ranged = "The beasts are yours: slow them and kill them before they reach anyone.",
+			},
 			verify = {},
 		},
 		{
@@ -722,7 +802,10 @@ DBMJ_Data["IcecrownCitadel"] = {
 				ranged = "Stay spread out for Vile Gas, stack on the ranged spore carrier for the last seconds of each spore.\nA third carrier on 25-player goes wherever a group has none.",
 			},
 			difficulty = { heroic = "Putricide adds Malleable Goo from the balcony every 15-20 s." },
-			group = "Two spore carriers in a group of five: everyone gathers at a carrier; the bots do this by themselves, tanks stay put.\nThe Gastric Bloat swap needs both tanks.\nDamage race: a seventh damage dealer is worth more here than an extra healer.",
+			group = {
+				all = "Two spore carriers in a group of five: everyone gathers at a carrier. The bots do this by themselves, tanks stay put.\nThe Gastric Bloat swap needs both tanks.\nDamage race: a seventh damage dealer is worth more here than an extra healer.",
+				tank = "Taunt back from the second tank bot before you reach nine stacks yourself.",
+			},
 			verify = {},
 		},
 		{
@@ -834,7 +917,10 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Putricide throws Vile Gas at ranged players every 15-20 s, so the ranged group can no longer stack.",
 			},
-			group = "The main tank holds Rotface in the middle, the second tank kites the Big Ooze along the edge.\nMutated Infection is a disease: a shaman, paladin or priest removes it once the player reaches the edge.\nSixth player (healer): keeps the ooze kiter topped up while the first healer handles the middle.",
+			group = {
+				all = "The main tank holds Rotface in the middle, the second tank kites the Big Ooze along the edge.\nMutated Infection is a disease: a shaman, paladin or priest removes it once the player reaches the edge.\nSixth player (healer): keeps the ooze kiter topped up while the first healer handles the middle.",
+				healer = "Cleanse Mutated Infection only once the player stands at the edge.",
+			},
 			verify = { "The script has no enrage timer for Rotface (SAY_BERSERK is declared but never used)." },
 		},
 		{
@@ -1036,7 +1122,10 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Unbound Plague from the start. Transitions have no stun and release both adds at once; on 25-player the raid is split into an ooze half and a gas half.",
 			},
-			group = "The second tank drives the abomination. The bots only do that with a second tank in the group; without one nobody eats the puddles.\nPhase 3: both tanks swap on Mutated Plague.\nWith so few players every add counts: all damage dealers on the ooze or the cloud first, then back to the boss.\nSixth player (healer): phase 3 raid damage grows with every plague stack; two healers make the end much safer.",
+			group = {
+				all = "The second tank drives the abomination. The bots only do that with a second tank in the group; without one nobody eats the puddles.\nPhase 3: both tanks swap on Mutated Plague.\nWith so few players every add counts: all damage dealers on the ooze or the cloud first, then back to the boss.\nSixth player (healer): phase 3 raid damage grows with every plague stack; two healers make the end much safer.",
+				tank = "As main tank you stay on the boss; leave the abomination to the second tank bot.",
+			},
 			verify = {
 				"The length of the drink casts (Create Concoction, Guzzle Potions) is taken from spell data at run time and is not in the script.",
 			},
@@ -1204,7 +1293,11 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Shadow Prison punishes every second of movement, which makes the spreading and the flame ball soak much tighter.",
 			},
-			group = "The second tank takes Keleseth and collects the Dark Nuclei, the main tank holds Valanar and Taldaram.\nOnly ranged damage dealers take Kinetic Bombs, healers do not. One ranged player can fall behind; a seventh player (ranged) fixes that.\nThe paladin stays on whichever prince is empowered.",
+			group = {
+				all = "The second tank takes Keleseth and collects the Dark Nuclei, the main tank holds Valanar and Taldaram.\nOnly ranged damage dealers take Kinetic Bombs, healers do not. One ranged player can fall behind; a seventh player (ranged) fixes that.",
+				melee = "Stay on whichever prince is empowered.",
+				ranged = "Keep every Kinetic Bomb in the air together with the ranged bots, then back to the empowered prince.",
+			},
 			verify = {},
 		},
 		{
@@ -1369,7 +1462,11 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Same mechanics with higher damage; Pact of the Darkfallen hits harder the longer it lasts.",
 			},
-			group = "Tanks are never bitten, so a group of five has three players to bite. When every vampire still needs a fresh target and none is left, one loses control: kill her before that, or bring a sixth and seventh player as extra bite targets.\nThe bots bite and handle Pact of the Darkfallen by themselves.\nThe second tank stands on top of the main tank for Blood Mirror.",
+			group = {
+				all = "Tanks are never bitten, so a group of five has three players to bite. When every vampire still needs a fresh target and none is left, one loses control: kill her before that, or bring a sixth and seventh player as extra bite targets.\nThe bots bite and handle Pact of the Darkfallen by themselves.\nThe second tank stands on top of the main tank for Blood Mirror.",
+				melee = "You are a likely first bite target: as a vampire, bite the next player on time.",
+				ranged = "You are a likely first bite target: as a vampire, bite the next player on time.",
+			},
 			verify = {
 				"Essence and Bloodthirst durations are client spell data, not script: Essence 60-75 s depending on difficulty, Bloodthirst 15 s on 10-player and 10 s on 25-player. Check in game.",
 			},
@@ -1491,7 +1588,18 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Nightmare Portals instead of Dream Portals: the buff stacks damage the healer who carries them. After 7 minutes she yells a warning; the script casts no enrage spell at that point.",
 			},
-			group = "Healers decide this fight. With one healer that healer stays outside for the raid, so nobody takes the portals and she fills up slowly.\nWith two healers one goes through the portals and one stays outside. A druid healer always stays outside.\nTanks pick up Abominations and Archmages, damage dealers split left and right.\nIf you can only bring six, make the sixth a healer for this fight.",
+			group = {
+				setup = { ot = "healer2" },
+				sizes = {
+					{ size = 6, lines = "Add the second tank back: Abominations and Archmages are easier with two." },
+					{
+						size = 7,
+						lines = "Add a third healer (then two go through the portals) or a ranged damage dealer.",
+					},
+				},
+				all = "Two healers even at five: the second tank's slot goes to a second healer. One goes through the portals, the other stays outside for the raid; a druid healer always stays outside.\nWith only one healer bot, that healer stays outside and nobody takes the portals: she fills up far too slowly.\nThe single tank picks up Abominations and Archmages, damage dealers split left and right.",
+				healer = "You choose your own job. Watch which job the healer bot picks: if it stays outside, you take the portals.",
+			},
 			verify = {
 				"Add wave intervals are periodic aura timers from spell data that shrink with every tick; only the first spawn times are in the script.",
 				"Heroic: the 7 minute event only triggers a yell in the script. Check in game whether anything else happens.",
@@ -1707,7 +1815,10 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Six tombs per air phase on 25-player. Unchained Magic Backlash also hits players near the caster, so marked casters stand apart.",
 			},
-			group = "The main tank faces her away; in phase 3 both tanks alternate and the resting one clears Mystic Buffet behind a tomb.\nTwo Frost Beacons in the air phase: two of your five go to their spots, the bots handle the positions.\nSixth player (healer): phase 3 needs healers who can step out to drop stacks in turns.",
+			group = {
+				all = "The main tank faces her away; in phase 3 both tanks alternate and the resting one clears Mystic Buffet behind a tomb.\nTwo Frost Beacons in the air phase: two of your five go to their spots, the bots handle the positions.\nSixth player (healer): phase 3 needs healers who can step out to drop stacks in turns.",
+				tank = "Phase 3: hand her to the second tank bot when your Mystic Buffet stacks get high, then hide behind a tomb.",
+			},
 			verify = {
 				"Flight times to and from the air position are movement driven and not in the script; the 110 s air phase cycle is.",
 				"Heroic Backlash hitting nearby players is client knowledge, not in the script. Check in game.",
@@ -2049,7 +2160,11 @@ DBMJ_Data["IcecrownCitadel"] = {
 			difficulty = {
 				heroic = "Shadow Trap in phase 1, Val'kyr that survive to 50 % and siphon life, and Harvest Souls taking the whole raid into Frostmourne in phase 3. Raging Spirits and Pain and Suffering come faster.",
 			},
-			group = "Phase 1: the main tank holds him, the second tank takes the Shambling Horror and the ghouls.\nTransitions: ranged damage dealers kill the ice spheres. With only one, the paladin helps.\nPhases 2 and 3: tank swap on Soul Reaper. Everybody switches to a Val'kyr carrying a player.\nSixth player (healer) for Infest and Soul Reaper, seventh (ranged) for spheres and Val'kyr.",
+			group = {
+				all = "Phase 1: the main tank holds him, the second tank takes the Shambling Horror and the ghouls.\nTransitions: ranged damage dealers kill the ice spheres.\nPhases 2 and 3: tank swap on Soul Reaper. Everybody switches to a Val'kyr carrying a player.\nSixth player (healer) for Infest and Soul Reaper, seventh (ranged) for spheres and Val'kyr.",
+				melee = "With only one ranged bot, help with the ice spheres; a death knight reaches them with Icy Touch and Howling Blast.",
+				ranged = "Ice spheres are your first target in every transition.",
+			},
 			verify = {
 				"The walk to the middle before each Remorseless Winter is movement driven; transition timers are counted from the cast, not from 70 % / 40 %.",
 				"Vile Spirits: the client tooltip says they attack after 30 s, the script activates each spirit 15 s after it spawns. Check in game.",

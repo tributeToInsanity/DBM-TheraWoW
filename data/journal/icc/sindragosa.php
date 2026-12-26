@@ -126,8 +126,13 @@ return [
         'Heroic Backlash hitting nearby players is client knowledge, not in the script. Check in game.',
     ],
     'group' => [
-        'The main tank faces her away; in phase 3 both tanks alternate and the resting one clears Mystic Buffet behind a tomb.',
-        'Two Frost Beacons in the air phase: two of your five go to their spots, the bots handle the positions.',
-        'Sixth player (healer): phase 3 needs healers who can step out to drop stacks in turns.',
+        'all' => [
+            'The main tank faces her away; in phase 3 both tanks alternate and the resting one clears Mystic Buffet behind a tomb.',
+            'Two Frost Beacons in the air phase: two of your five go to their spots, the bots handle the positions.',
+            'Sixth player (healer): phase 3 needs healers who can step out to drop stacks in turns.',
+        ],
+        'tank' => [
+            'Phase 3: hand her to the second tank bot when your Mystic Buffet stacks get high, then hide behind a tomb.',
+        ],
     ],
 ];

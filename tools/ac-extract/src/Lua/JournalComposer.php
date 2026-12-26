@@ -39,6 +39,12 @@ final class JournalComposer
 
     private string $context = '';
 
+    /** @var list<string> ids of the raid's core group slots */
+    private array $slotIds = [];
+
+    /** @var list<string> keys of the raid's group swaps */
+    private array $swapKeys = [];
+
     /** @var array<string,mixed> calibration data of the boss being built */
     private array $calibration = [];
 
@@ -65,6 +71,14 @@ final class JournalComposer
     public function build(array $raid, array $extracts, array $texts, array $calibration = [], array $raidText = []): array
     {
         $this->errors = [];
+        // The raid's group comes first: boss setups are checked against it.
+        $this->context = '_raid';
+        foreach (array_diff(array_keys($raidText), ['group']) as $unknown) {
+            $this->error("unknown key '$unknown'");
+        }
+        $this->slotIds = $this->swapKeys = [];
+        $group = isset($raidText['group']) ? $this->raidGroup($raidText['group']) : null;
+
         $bosses = [];
         $commit = null;
         foreach ($raid['bosses'] as $boss) {
@@ -79,10 +93,6 @@ final class JournalComposer
             $bosses[] = $this->boss($boss, $extracts[$key], $texts[$key]);
         }
 
-        $this->context = '_raid';
-        foreach (array_diff(array_keys($raidText), ['group']) as $unknown) {
-            $this->error("unknown key '$unknown'");
-        }
 
         return [
             'name' => $raid['name'],
@@ -90,14 +100,15 @@ final class JournalComposer
             'mapId' => $raid['mapId'] ?? null,
             'order' => $raid['order'] ?? 0,
             'source' => ['repo' => 'azerothcore/azerothcore-wotlk', 'commit' => $commit],
-            'group' => isset($raidText['group']) ? $this->raidGroup($raidText['group']) : null,
+            'group' => $group,
             'bosses' => $bosses,
         ];
     }
 
     /**
-     * The suggested group setup: an intro, the slots per group size (each size
-     * lists what it adds to the smaller one) and general notes.
+     * The suggested group setup: an intro, the core slots (the player fills
+     * the first slot of their role, bots the rest), what larger groups add and
+     * general notes.
      *
      * @return array<string,mixed>
      */
@@ -108,11 +119,93 @@ final class JournalComposer
 
             return [];
         }
-        foreach (array_diff(array_keys($in), ['intro', 'sizes', 'notes']) as $unknown) {
+        foreach (array_diff(array_keys($in), ['intro', 'base', 'slots', 'swaps', 'sizes', 'notes']) as $unknown) {
             $this->error("unknown group key '$unknown'");
         }
+
+        $slots = [];
+        foreach ((array) ($in['slots'] ?? []) as $i => $slot) {
+            $where = 'group slot ' . ((int) $i + 1);
+            $slot = $this->groupSlot($slot, $where, true);
+            if (isset($slot['id']) && in_array($slot['id'], array_column($slots, 'id'), true)) {
+                $this->error("$where: duplicate id '{$slot['id']}'");
+            }
+            $slots[] = $slot;
+        }
+        $swaps = [];
+        foreach ((array) ($in['swaps'] ?? []) as $key => $slot) {
+            $swaps[(string) $key] = $this->groupSlot($slot, "group swap '$key'", false);
+        }
+        $this->slotIds = array_values(array_filter(array_column($slots, 'id')));
+        $this->swapKeys = array_keys($swaps);
+        $covered = array_unique(array_column(array_filter($slots, fn ($s) => $s['you'] !== null), 'role'));
+        foreach (array_diff(self::ROLES, $covered) as $role) {
+            $this->error("group.slots: no slot with a 'you' text for role $role");
+        }
+
+        $sizes = $this->groupSizes($in['sizes'] ?? []);
+        $intro = self::lines($in['intro'] ?? '');
+        $notes = self::lines($in['notes'] ?? '');
+
+        return [
+            'intro' => $intro === '' ? null : $intro,
+            'base' => isset($in['base']) ? (int) $in['base'] : count($slots),
+            'slots' => $slots,
+            'swaps' => $swaps === [] ? null : $swaps,
+            'sizes' => $sizes,
+            'notes' => $notes === '' ? null : $notes,
+        ];
+    }
+
+    /**
+     * One group slot: role, name, the text for the player ('you', core slots
+     * only) and the bot text, plain or per player role with a 'default'.
+     *
+     * @return array<string,mixed>
+     */
+    private function groupSlot(mixed $slot, string $where, bool $core): array
+    {
+        $slot = is_array($slot) ? $slot : [];
+        $allowed = $core ? ['id', 'role', 'name', 'you', 'bot'] : ['role', 'name', 'bot'];
+        foreach (array_diff(array_keys($slot), $allowed) as $unknown) {
+            $this->error("$where: unknown key '$unknown'");
+        }
+        if ($core && trim((string) ($slot['id'] ?? '')) === '') {
+            $this->error("$where: empty id");
+        }
+        if (!in_array($slot['role'] ?? null, self::ROLES, true)) {
+            $this->error("$where: role must be one of " . implode(', ', self::ROLES));
+        }
+        if (trim((string) ($slot['name'] ?? '')) === '') {
+            $this->error("$where: empty name");
+        }
+        $bot = is_array($slot['bot'] ?? null) ? $slot['bot'] : ['default' => $slot['bot'] ?? ''];
+        foreach (array_diff(array_keys($bot), ['default', ...self::ROLES]) as $unknown) {
+            $this->error("$where: unknown bot key '$unknown'");
+        }
+        if (trim((string) ($bot['default'] ?? '')) === '') {
+            $this->error("$where: bot.default is empty");
+        }
+        $you = self::lines($slot['you'] ?? '');
+
+        return [
+            'id' => $core ? (string) ($slot['id'] ?? '') : null,
+            'role' => (string) ($slot['role'] ?? ''),
+            'name' => (string) ($slot['name'] ?? ''),
+            'you' => $you === '' ? null : $you,
+            'bot' => array_map(fn ($t): string => self::lines($t), $bot),
+        ];
+    }
+
+    /**
+     * What larger groups add: group size => lines, sorted by size.
+     *
+     * @return list<array{size:int,lines:string}>
+     */
+    private function groupSizes(mixed $in): array
+    {
         $sizes = [];
-        foreach ((array) ($in['sizes'] ?? []) as $size => $lines) {
+        foreach ((array) $in as $size => $lines) {
             if (!is_int($size) || $size < 1 || $size > 40) {
                 $this->error("group size '$size' must be a number of players");
                 continue;
@@ -124,18 +217,70 @@ final class JournalComposer
             }
             $sizes[] = ['size' => $size, 'lines' => $text];
         }
-        if ($sizes === []) {
-            $this->error('group.sizes is empty');
-        }
         usort($sizes, fn (array $a, array $b): int => $a['size'] <=> $b['size']);
-        $intro = self::lines($in['intro'] ?? '');
-        $notes = self::lines($in['notes'] ?? '');
 
-        return [
-            'intro' => $intro === '' ? null : $intro,
-            'sizes' => $sizes,
-            'notes' => $notes === '' ? null : $notes,
-        ];
+        return $sizes;
+    }
+
+    /**
+     * Per-boss group notes: a plain list for everyone, or lists keyed by
+     * "all" and role, plus an optional 'setup' (core slot id => swap key,
+     * checked against the raid's group), 'setupSize' (10 or 25:
+     * the setup applies to that raid size only) and 'sizes' (replaces what
+     * the raid says larger groups add).
+     *
+     * @return array<string,string>|null
+     */
+    private function bossGroup(mixed $in): ?array
+    {
+        if ($in === null || $in === '' || $in === []) {
+            return null;
+        }
+        if (!is_array($in) || array_is_list($in)) {
+            $in = ['all' => $in];
+        }
+        $out = [];
+        foreach ($in as $key => $value) {
+            if ($key === 'setup') {
+                $out['setup'] = [];
+                foreach ((array) $value as $slot => $swap) {
+                    if (!in_array((string) $slot, $this->slotIds, true)) {
+                        $this->error("group.setup: no core slot '$slot'");
+                    }
+                    if (!in_array((string) $swap, $this->swapKeys, true)) {
+                        $this->error("group.setup: no swap '$swap'");
+                    }
+                    $out['setup'][(string) $slot] = (string) $swap;
+                }
+                continue;
+            }
+            if ($key === 'setupSize') {
+                if (!in_array($value, [10, 25], true)) {
+                    $this->error('group.setupSize must be 10 or 25');
+                }
+                $out['setupSize'] = (int) $value;
+                continue;
+            }
+            if ($key === 'sizes') {
+                $out['sizes'] = $this->groupSizes($value);
+                continue;
+            }
+            if (!in_array($key, ['all', ...self::ROLES], true)) {
+                $this->error("unknown group key '$key'");
+                continue;
+            }
+            $text = self::lines($value);
+            if ($text === '') {
+                $this->error("group.$key is empty");
+                continue;
+            }
+            $out[$key] = $text;
+        }
+        if (isset($out['setupSize']) && !isset($out['setup'])) {
+            $this->error('group.setupSize without group.setup');
+        }
+
+        return $out === [] ? null : $out;
     }
 
     /**
@@ -195,7 +340,7 @@ final class JournalComposer
             'phases' => $phases,
             'strategy' => $strategy,
             'difficulty' => ['heroic' => self::lines($text['heroic'] ?? '')],
-            'group' => self::lines($text['group'] ?? '') ?: null,
+            'group' => $this->bossGroup($text['group'] ?? null),
             'verify' => array_values(array_unique($verify)),
         ];
     }

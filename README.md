@@ -45,7 +45,7 @@ The content has five tabs:
 | **Abilities** | Every ability, sorted by phase: icon, name, what it does and what to do about it, which roles it concerns, and its timer. Important abilities have an orange bar on the left and a gold name. |
 | **Strategy** | Instructions for everyone, then for your role (or for every role). |
 | **Timers** | When each ability is cast according to the server's script: the first time after the pull and how often after that, in seconds, with the script line it comes from. The "Seen" column shows what the journal measured in your own fights. |
-| **Group** | A suggested group for a small bot party (Icecrown Citadel only so far): what this fight needs from each slot, then the setup for 5 players and what a 6th and 7th player add, with notes on how the bots split the work. |
+| **Group** | A suggested group for a small bot party (Icecrown Citadel only so far), seen from your current role: what this fight needs plus notes for your role, then the five-player setup for this fight with your own slot marked and bots in the others (one tank is enough for the first four bosses on 10-player, Valithria takes a second healer), what a 6th and 7th player add, and how the bots split the work. |
 
 Hover over an ability icon for the spell tooltip and its spell ID; Shift-click it to link the spell in chat. Drag
 the title bar to move the window and the corner grip to scale it.

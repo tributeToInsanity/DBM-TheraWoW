@@ -12,6 +12,9 @@ ns.Tabs = Tabs
 
 local HEROIC_COLOR = "|cffff8040"
 local GREY = "|cff999999"
+local GOLD = "|cffffd100"
+local YOU_COLOR = "|cff40ff40"
+local SWAP_COLOR = "|cff66ccff"
 
 ---------------------------------------------------------------------------
 --  Layout
@@ -368,27 +371,72 @@ function Tabs.overview(layout, context)
 	layout:Space(8)
 end
 
--- Suggested group setup: the boss's own notes first, then the raid-wide slots
--- per group size and the general notes. Not filtered by role.
+-- The core group slots seen from the player's role: the first slot of that
+-- role is the player's own ("you" text), every other slot is filled by a bot,
+-- with the bot text written for the player's role where there is one.
+-- bossGroup may swap core slots for this fight ("setup"), optionally for one
+-- raid size only ("setupSize").
+function ns:GetGroupSlots(group, myRole, bossGroup, size)
+	local setup = bossGroup and bossGroup.setup
+	if setup and bossGroup.setupSize and bossGroup.setupSize ~= size then
+		setup = nil
+	end
+	local list, placed = {}, false
+	for _, core in ipairs(group and group.slots or {}) do
+		local swap = setup and setup[core.id] and group.swaps and group.swaps[setup[core.id]]
+		local slot = swap or core
+		local mine = not placed and slot.role == myRole and slot.you ~= nil
+		if mine then
+			placed = true
+		end
+		local bot = slot.bot or {}
+		tinsert(list, {
+			name = slot.name,
+			role = slot.role,
+			mine = mine,
+			swapped = swap ~= nil,
+			text = mine and slot.you or bot[myRole] or bot.default,
+		})
+	end
+	return list
+end
+
+-- Suggested group setup: the boss's own notes (shared, then for the player's
+-- role), then the core slots for this fight with the player in their role's
+-- slot, what larger groups add and the general notes. Follows the player's
+-- role and the raid size, not the role filter.
 function Tabs.group(layout, context)
-	local boss, group = context.boss, context.raid.group
+	local boss, group, myRole = context.boss, context.raid.group, context.myRole
 	if not group and not boss.group then
 		layout:Text(GREY .. L.GROUP_NONE .. "|r")
 		layout:Space(8)
 		return
 	end
-	if boss.group then
+	local roleName = L["ROLE_" .. myRole]
+	local notes = boss.group
+	if notes then
 		layout:Header(L.GROUP_BOSS)
-		layout:Lines(boss.group)
+		if notes.all then
+			layout:Lines(notes.all)
+		end
+		if notes[myRole] then
+			layout:Text(YOU_COLOR .. L.GROUP_FOR_YOU:format(roleName) .. "|r", nil, 0, 4)
+			layout:Lines(notes[myRole], nil, 8)
+		end
 	end
 	if group then
 		layout:Header(L.GROUP_SETUP)
 		if group.intro then
 			layout:Text(group.intro, nil, 0, 8)
 		end
-		for index, entry in ipairs(group.sizes or {}) do
-			local label = index == 1 and L.GROUP_SIZE or L.GROUP_SIZE_MORE
-			layout:Text("|cffffd100" .. label:format(entry.size) .. "|r", nil, 0, 4)
+		layout:Text(GOLD .. L.GROUP_SIZE:format(group.base) .. "|r  " .. GREY .. L.GROUP_AS:format(roleName:lower()) .. "|r", nil, 0, 4)
+		for _, slot in ipairs(ns:GetGroupSlots(group, myRole, notes, context.size)) do
+			local name = (slot.mine and YOU_COLOR or slot.swapped and SWAP_COLOR or GOLD) .. slot.name .. "|r"
+			layout:Text("- " .. name .. ": " .. slot.text, nil, 8, 4)
+		end
+		layout:Space(2)
+		for _, entry in ipairs(notes and notes.sizes or group.sizes or {}) do
+			layout:Text(GOLD .. L.GROUP_SIZE_MORE:format(entry.size) .. "|r", nil, 0, 4)
 			layout:Lines(entry.lines, nil, 8)
 		end
 		if group.notes then

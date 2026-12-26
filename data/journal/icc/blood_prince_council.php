@@ -87,8 +87,15 @@ return [
     ],
     'heroic' => 'Shadow Prison punishes every second of movement, which makes the spreading and the flame ball soak much tighter.',
     'group' => [
-        'The second tank takes Keleseth and collects the Dark Nuclei, the main tank holds Valanar and Taldaram.',
-        'Only ranged damage dealers take Kinetic Bombs, healers do not. One ranged player can fall behind; a seventh player (ranged) fixes that.',
-        'The paladin stays on whichever prince is empowered.',
+        'all' => [
+            'The second tank takes Keleseth and collects the Dark Nuclei, the main tank holds Valanar and Taldaram.',
+            'Only ranged damage dealers take Kinetic Bombs, healers do not. One ranged player can fall behind; a seventh player (ranged) fixes that.',
+        ],
+        'melee' => [
+            'Stay on whichever prince is empowered.',
+        ],
+        'ranged' => [
+            'Keep every Kinetic Bomb in the air together with the ranged bots, then back to the empowered prince.',
+        ],
     ],
 ];

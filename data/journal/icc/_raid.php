@@ -6,18 +6,62 @@
 // The setup follows how the ICC logic of mod-playerbots splits the work by
 // role (src/Ai/Raid/ICC in mod-playerbots, read on 2026-12-26): it needs a
 // main tank, one assist tank, healers and at least one ranged damage dealer.
+//
+// 'slots' is the five-player core. The journal puts the player into the first
+// slot of their current role and shows the 'you' text there; every other slot
+// shows 'bot', or the variant of 'bot' for the player's role. A boss can swap
+// a slot for one of 'swaps' ('setup' in its group notes, optionally only for
+// one raid size with 'setupSize').
 
 return [
     'group' => [
-        'intro' => 'Suggested setup for a small bot group in the 10-player versions. The bots\' own ICC logic hands out jobs by role, so the first five slots cover every role it expects.',
-        'sizes' => [
-            5 => [
-                'Main tank: your feral druid in bear form.',
-                'Second tank: a death knight (Blood, or any spec in Frost Presence) or another tank class.',
-                'Healer: a restoration shaman (Bloodlust, Chain Heal, removes diseases and curses). A holy paladin also works.',
-                'Melee damage: your retribution paladin.',
-                'Ranged damage: a hunter, mage, warlock or shadow priest.',
+        'intro' => 'Suggested setup for a small bot group in the 10-player versions. The bots\' own ICC logic hands out jobs by role, so the five core slots cover every role it expects. You fill the slot of your current role, bots fill the rest.',
+        'base' => 5,
+        'slots' => [
+            [
+                'id' => 'mt', 'role' => 'tank', 'name' => 'Main tank',
+                'you' => 'you. Mark yourself with /mt so the bots know who holds the boss.',
+                'bot' => 'your feral druid in bear form. Mark it with /mt.',
             ],
+            [
+                'id' => 'ot', 'role' => 'tank', 'name' => 'Second tank',
+                'bot' => [
+                    'default' => 'your death knight (Blood, or any spec in Frost Presence), or a protection paladin or warrior.',
+                    'tank' => 'your other tank: the druid in bear form or the death knight in Blood or Frost Presence, whichever you are not playing.',
+                    'melee' => 'your paladin in Protection, or a protection warrior.',
+                ],
+            ],
+            [
+                'id' => 'healer', 'role' => 'healer', 'name' => 'Healer',
+                'you' => 'you. With five players you are the only healer, so a second healer is the first player worth adding.',
+                'bot' => 'a restoration shaman (Bloodlust, Chain Heal, removes diseases and curses). A holy paladin also works.',
+            ],
+            [
+                'id' => 'melee', 'role' => 'melee', 'name' => 'Melee damage',
+                'you' => 'you. As a death knight stay in Blood or Unholy Presence: in Frost Presence the bots, and this journal, count you as a tank.',
+                'bot' => 'your retribution paladin.',
+            ],
+            [
+                'id' => 'ranged', 'role' => 'ranged', 'name' => 'Ranged damage',
+                'you' => 'you. Kinetic Bombs, ice spheres and the gunship riflemen are your jobs, the bots expect a ranged player there.',
+                'bot' => 'a hunter, mage, warlock or shadow priest.',
+            ],
+        ],
+        // Bosses can put one of these into a core slot ('setup' in their group notes).
+        'swaps' => [
+            'damage' => [
+                'role' => 'ranged', 'name' => 'Extra damage (no second tank needed)',
+                'bot' => [
+                    'default' => 'your second tank in a damage spec (the paladin in Retribution, the death knight out of Frost Presence), or a hunter, mage, warlock or shadow priest. Ranged helps most here.',
+                    'melee' => 'your paladin in Retribution, or a hunter, mage, warlock or shadow priest. Ranged helps most here.',
+                ],
+            ],
+            'healer2' => [
+                'role' => 'healer', 'name' => 'Second healer (instead of the second tank)',
+                'bot' => 'a Discipline or Holy priest, or a holy paladin.',
+            ],
+        ],
+        'sizes' => [
             6 => [
                 'Add a second healer: a Discipline or Holy priest, or a holy paladin. It matters most on Valithria, Putricide, Sindragosa and the Lich King.',
             ],

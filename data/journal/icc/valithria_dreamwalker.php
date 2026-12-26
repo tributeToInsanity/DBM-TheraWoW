@@ -78,9 +78,18 @@ return [
         'Current mod-playerbots (December 2026) sends healer bots through the portals when more than one healer is present. TheraWoW\'s module version is unknown: check in game.',
     ],
     'group' => [
-        'Healers decide this fight. With one healer that healer stays outside for the raid, so nobody takes the portals and she fills up slowly.',
-        'With two healers one goes through the portals and one stays outside. A druid healer always stays outside.',
-        'Tanks pick up Abominations and Archmages, damage dealers split left and right.',
-        'If you can only bring six, make the sixth a healer for this fight.',
+        'setup' => ['ot' => 'healer2'],
+        'sizes' => [
+            6 => ['Add the second tank back: Abominations and Archmages are easier with two.'],
+            7 => ['Add a third healer (then two go through the portals) or a ranged damage dealer.'],
+        ],
+        'all' => [
+            'Two healers even at five: the second tank\'s slot goes to a second healer. One goes through the portals, the other stays outside for the raid; a druid healer always stays outside.',
+            'With only one healer bot, that healer stays outside and nobody takes the portals: she fills up far too slowly.',
+            'The single tank picks up Abominations and Archmages, damage dealers split left and right.',
+        ],
+        'healer' => [
+            'You choose your own job. Watch which job the healer bot picks: if it stays outside, you take the portals.',
+        ],
     ],
 ];

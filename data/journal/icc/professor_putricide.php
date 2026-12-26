@@ -115,9 +115,14 @@ return [
         'The length of the drink casts (Create Concoction, Guzzle Potions) is taken from spell data at run time and is not in the script.',
     ],
     'group' => [
-        'The second tank drives the abomination. The bots only do that with a second tank in the group; without one nobody eats the puddles.',
-        'Phase 3: both tanks swap on Mutated Plague.',
-        'With so few players every add counts: all damage dealers on the ooze or the cloud first, then back to the boss.',
-        'Sixth player (healer): phase 3 raid damage grows with every plague stack; two healers make the end much safer.',
+        'all' => [
+            'The second tank drives the abomination. The bots only do that with a second tank in the group; without one nobody eats the puddles.',
+            'Phase 3: both tanks swap on Mutated Plague.',
+            'With so few players every add counts: all damage dealers on the ooze or the cloud first, then back to the boss.',
+            'Sixth player (healer): phase 3 raid damage grows with every plague stack; two healers make the end much safer.',
+        ],
+        'tank' => [
+            'As main tank you stay on the boss; leave the abomination to the second tank bot.',
+        ],
     ],
 ];

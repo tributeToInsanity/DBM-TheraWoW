@@ -2,7 +2,7 @@
 ## Title: |cffffe00a<|r|cffff7d0aDBM|r|cffffe00a>|r |cff69ccf0Boss Journal|r
 ## Notes: Boss journal with abilities, strategy and AzerothCore timers. Open with /dbmj.
 ## Author: DBM TheraWoW fork
-## Version: 0.4.0
+## Version: 0.4.1
 ## Dependencies: DBM-Core
 ## SavedVariables: DBMJ_DB
 ## DefaultState: enabled

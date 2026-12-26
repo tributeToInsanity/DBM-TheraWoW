@@ -9,10 +9,9 @@ same. The fork adds:
 - **Timers that follow the server's scripts**: the Icecrown Citadel and Trial of the Crusader modules use the values
   from the AzerothCore boss scripts instead of values measured on other servers.
 
-[Download](https://github.com/tributeToInsanity/DBM-TheraWoW/archive/refs/heads/therawow.zip): close the game, then
-copy every `DBM-*` folder from the zip into `Interface/AddOns`. Replace any older DBM folders there; your settings
-in the `WTF` folder are kept. The folders `data`, `docs`, `reports` and `tools` are not addons and do not belong in
-the game folder.
+**[Download the latest release](https://github.com/tributeToInsanity/DBM-TheraWoW/releases/latest)**: close the
+game and unpack the zip into `Interface/AddOns`. It holds only the `DBM-*` addon folders. Delete older DBM folders
+there first; your settings in the `WTF` folder are kept.
 
 Installation with backups, the tooling behind the timers and how the values were checked:
 [README-THERAWOW.md](README-THERAWOW.md). Every change to upstream files: [CHANGES-THERAWOW.md](CHANGES-THERAWOW.md).

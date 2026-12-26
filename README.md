@@ -1,4 +1,126 @@
+# DBM for TheraWoW
 
+Deadly Boss Mods for WoW 3.3.5a, adjusted for the private server TheraWoW (AzerothCore with Playerbots). This is a
+fork of [DBM-Chromiecraft](https://github.com/5Buttons/DBM-Chromiecraft); everything upstream offers still works the
+same. The fork adds:
+
+- **Boss Journal** (`DBM-Journal`): an in-game guide for every boss of Icecrown Citadel and Trial of the Crusader,
+  explained below.
+- **Timers that follow the server's scripts**: the Icecrown Citadel and Trial of the Crusader modules use the values
+  from the AzerothCore boss scripts instead of values measured on other servers.
+
+[Download](https://github.com/tributeToInsanity/DBM-TheraWoW/archive/refs/heads/therawow.zip): close the game, then
+copy every `DBM-*` folder from the zip into `Interface/AddOns`. Replace any older DBM folders there; your settings
+in the `WTF` folder are kept. The folders `data`, `docs`, `reports` and `tools` are not addons and do not belong in
+the game folder.
+
+Installation with backups, the tooling behind the timers and how the values were checked:
+[README-THERAWOW.md](README-THERAWOW.md). Every change to upstream files: [CHANGES-THERAWOW.md](CHANGES-THERAWOW.md).
+
+## The Boss Journal
+
+The journal explains each fight before you pull it and reminds you of what matters for your role during it. It
+covers the twelve bosses of Icecrown Citadel and the five encounters of Trial of the Crusader, on 10- and 25-player,
+normal and heroic.
+
+### Opening it
+
+- Type `/dbmj`, or right-click DBM's minimap icon (left-click still opens DBM's own options).
+- Or use `/dbm` → "Boss Journal" → "Open journal".
+
+The journal opens on the boss you have targeted. When you have just entered Icecrown Citadel or the Trial of the
+Crusader it opens on that raid's first boss; otherwise on whatever you looked at last.
+
+### The window
+
+On the left you pick the raid and the boss. On the right, above the content, are two checkboxes, "Heroic" and
+"25-player". Inside a raid they follow the difficulty you are in; outside they let you read up on any difficulty.
+Abilities that do not exist on the chosen difficulty are left out, and the abilities show their heroic notes only
+on heroic.
+
+The content has four tabs:
+
+| Tab | What it shows |
+|---|---|
+| **Overview** | A short summary of the fight, the abilities that matter most for your role, the phases and what starts each one, and what heroic mode changes. |
+| **Abilities** | Every ability, sorted by phase: icon, name, what it does and what to do about it, which roles it concerns, and its timer. Important abilities have an orange bar on the left and a gold name. |
+| **Strategy** | Instructions for everyone, then for your role (or for every role). |
+| **Timers** | When each ability is cast according to the server's script: the first time after the pull and how often after that, in seconds, with the script line it comes from. The "Seen" column shows what the journal measured in your own fights. |
+
+Hover over an ability icon for the spell tooltip and its spell ID; Shift-click it to link the spell in chat. Drag
+the title bar to move the window and the corner grip to scale it.
+
+### Your role
+
+The journal tailors what it shows to your role: tank, healer, melee or ranged.
+
+- By default it detects the role from the talent tree with the most points. Feral druids and death knights count as
+  tanks when their talents or their current form say so.
+- Set it by hand with `/dbmj role tank`, `healer`, `melee` or `ranged`; `/dbmj role auto` goes back to detection.
+  The options panel has the same setting.
+- On the Abilities and Strategy tabs a "Role:" filter switches between "Mine", "All" and each single role. That is
+  handy for reading up on what your healers or tanks have to do.
+
+### Compact panel
+
+A small panel with the boss summary and the few abilities that are most important for your role (five at most).
+It opens by itself when you target a boss and when a boss fight starts. It closes again when the fight ends, or
+when you drop the target outside combat. In combat it shrinks to icons and names by default, so it does not cover the screen. Clicking its
+title opens the full journal on that boss. `/dbmj compact` opens it by hand for the selected boss; a panel opened
+that way stays until you close it.
+
+In the options you can turn the automatic panel off, choose whether targeting or the pull opens it, and pick what
+it does in combat: keep it as it is, shrink it, or hide it.
+
+### Focus mode
+
+DBM shows a lot of warnings and bars that do not concern every role. With Focus mode on (`/dbmj focus on`, or the
+checkbox in the options) the journal switches off DBM's warnings and timers for abilities that it does not mark as
+important for your role.
+
+- Berserk, pull and phase timers always stay on, and so does everything the journal has no entry for.
+- While Focus mode is active, the affected switches show as unchecked in DBM's boss options.
+- `/dbmj focus off` turns all of them back on. At logout they are put back as well, so DBM always saves your own
+  settings. If the game crashes, they are restored at the next login.
+
+### Arrows
+
+For some abilities you have to run to or away from a marked player: Gas Spore on Festergut, Pact of the Darkfallen
+on Blood-Queen Lana'thel, Volatile Ooze Adhesive (run to the victim) and Gaseous Bloat (keep away) on Professor
+Putricide, Frost Beacon on Sindragosa, Legion Flame on Lord Jaraxxus and Pursued by Anub'arak. While a raid member carries such a debuff, DBM's arrow
+points you to them or away from them. The ability's tooltip in the journal says which. An arrow that a DBM boss
+module shows itself always takes precedence. Turn arrows off with `/dbmj arrows off`.
+
+### Measured timers
+
+During your own boss fights the journal notes when each ability was actually cast. The Timers tab shows this in the
+"Seen" column: the first cast after the pull, then the shortest to the longest gap between casts and how many gaps
+were measured. This shows quickly whether the server behaves like its script. Values marked "calibrated" come from
+recorded fights that were analysed with the repository's tools. "Forget seen values" below the table clears the
+measurements for that boss; the options panel can switch measuring off entirely.
+
+### ElvUI
+
+With ElvUI loaded, the journal and the compact panel take on ElvUI's look. `/dbmj skin off` and a `/reload` bring
+back the plain look. Without ElvUI nothing changes.
+
+### Commands
+
+| Command | Does |
+|---|---|
+| `/dbmj` | open or close the journal |
+| `/dbmj compact` | show the compact panel for the selected boss |
+| `/dbmj role tank\|healer\|melee\|ranged\|auto` | set your role |
+| `/dbmj focus [on\|off]` | Focus mode |
+| `/dbmj arrows [on\|off]` | arrows to or away from marked players |
+| `/dbmj scale <0.5-1.5>` | scale the journal window |
+| `/dbmj skin [on\|off]` | ElvUI look (needs a `/reload`) |
+| `/dbmj reset` | reset window positions and scale |
+| `/dbmj options` | open the options panel |
+
+`/dbmjournal` works as well. All settings are also in `/dbm` → "Boss Journal".
+
+---
 
 ## DBM for Chromiecraft/Azerothcore
 

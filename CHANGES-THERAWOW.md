@@ -98,7 +98,9 @@ module uses both.
 ## Root files
 
 - `.luacheckrc`: new, 3.3.5a globals for `luacheck DBM-Journal data/generated tools/journal-test`.
-- `README-THERAWOW.md`, `CHANGES-THERAWOW.md`: new. Upstream's `README.md` is unchanged.
+- `README-THERAWOW.md`, `CHANGES-THERAWOW.md`: new.
+- `README.md`: a TheraWoW section (download, Boss Journal guide) is put in front of upstream's text, which is
+  unchanged below the `---` line. On a merge conflict keep both parts.
 - `.gitignore`: new entries for `.refs/`, `dist/`, `tools/deploy.local` and the Composer and PHPUnit files of `tools/ac-extract`.
 
 ## Merging upstream
